@@ -1,6 +1,7 @@
 import * as React from "react"
 import { Tabs } from "radix-ui"
 
+import { playSfx } from "@/lib/fantasi-sfx"
 import { cn } from "@/lib/utils"
 
 const tones = {
@@ -11,9 +12,22 @@ const tones = {
   gold: "bg-gold text-ink",
 }
 
-function GrimoireTabs({ className, ...props }: React.ComponentProps<typeof Tabs.Root>) {
+function GrimoireTabs({
+  ref,
+  className,
+  onValueChange,
+  ...props
+}: React.ComponentProps<typeof Tabs.Root>) {
+  const root = React.useRef<HTMLDivElement>(null)
+  React.useImperativeHandle(ref, () => root.current!)
+
   return (
     <Tabs.Root
+      ref={root}
+      onValueChange={(value) => {
+        playSfx("page", root.current)
+        onValueChange?.(value)
+      }}
       data-slot="fantasi-grimoire-tabs"
       className={cn(
         "realm-round relative w-full border border-border border-t-4 border-t-wood bg-card text-card-foreground [--notch:5px] shadow-[4px_4px_0_var(--muted),5px_5px_0_var(--border)]",

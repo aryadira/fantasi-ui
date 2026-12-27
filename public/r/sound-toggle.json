@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sound-toggle",
+  "title": "Sound Toggle",
+  "description": "Terompet untuk menyalakan dan membisukan semua efek suara. Pilihannya diingat browser.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@fantasi/theme",
+    "@fantasi/sfx"
+  ],
+  "files": [
+    {
+      "path": "src/components/fantasi/sound-toggle.tsx",
+      "content": "import * as React from \"react\"\n\nimport { playSfx, useSfx } from \"@/lib/fantasi-sfx\"\nimport { cn } from \"@/lib/utils\"\n\n/** Mutes and unmutes every Fantasi sound on the page. */\nfunction SoundToggle({\n  label = \"Sound effects\",\n  className,\n  onClick,\n  ...props\n}: Omit<React.ComponentProps<\"button\">, \"children\"> & { label?: string }) {\n  const [enabled, setEnabled] = useSfx()\n\n  return (\n    <button\n      type=\"button\"\n      data-slot=\"fantasi-sound-toggle\"\n      aria-label={label}\n      aria-pressed={enabled}\n      onClick={(event) => {\n        setEnabled(!enabled)\n        if (!enabled) playSfx(\"restore\", event.currentTarget)\n        onClick?.(event)\n      }}\n      className={cn(\n        \"grid size-9 shrink-0 cursor-pointer place-items-center rounded-sm text-metal-ink outline-none hover:brightness-110 focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50\",\n        className\n      )}\n      {...props}\n    >\n      <svg aria-hidden viewBox=\"0 0 32 32\" className=\"size-7 overflow-visible fill-none stroke-current\" strokeWidth=\"1.5\" strokeLinecap=\"round\" strokeLinejoin=\"round\">\n        {/* A herald's trumpet with a banner */}\n        <path d=\"M2 12h16c4 0 6-2 8-5v14c-2-3-4-5-8-5H2z\" className=\"fill-metal\" />\n        <path d=\"M6 16v11l3.5-3 3.5 3V16\" className=\"fill-vermilion\" />\n        <g\n          className={cn(\n            \"transition-opacity duration-200 motion-reduce:transition-none\",\n            enabled ? \"opacity-100\" : \"opacity-0\"\n          )}\n        >\n          <path d=\"M29 10l2.5-2M29.5 14H33M29 18l2.5 2\" />\n        </g>\n        <path\n          d=\"M5 3l22 25\"\n          pathLength={1}\n          className={cn(\n            \"stroke-vermilion-ink stroke-[2.5] transition-[stroke-dashoffset,opacity] duration-200 [stroke-dasharray:1] motion-reduce:transition-none\",\n            enabled ? \"opacity-0 [stroke-dashoffset:1]\" : \"opacity-100 [stroke-dashoffset:0]\"\n          )}\n        />\n      </svg>\n    </button>\n  )\n}\n\nexport { SoundToggle }\n",
+      "type": "registry:component",
+      "target": "components/fantasi/sound-toggle.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

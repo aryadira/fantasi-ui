@@ -26,7 +26,7 @@ Butuh proyek React dengan Tailwind CSS 4 dan shadcn yang sudah di-init.
 
 ## Tema
 
-Tema mengubah warna, huruf, bentuk sudut, hiasan, dan tempo gerak. Kode komponennya tetap sama. Semua tema punya mode terang dan gelap (class `.dark`).
+Tema mengubah warna, huruf, bentuk sudut, hiasan, suara, dan tempo gerak. Kode komponennya tetap sama. Semua tema punya mode terang dan gelap (class `.dark`).
 
 | Tema | Perintah | `data-realm` |
 | --- | --- | --- |
@@ -47,6 +47,26 @@ Id tema Dark adalah `grim` supaya tidak tertukar dengan mode gelap.
 
 Tema Manuskrip hanya menambah warna yang dibutuhkan komponen. Untuk mengganti warna dasar shadcn milikmu juga, jalankan `npx shadcn@latest add @fantasi/realm`.
 
+## Suara
+
+Komponen yang bisa disentuh punya efek suara, dan karakternya mengikuti tema. Suaranya dibuat dengan Web Audio, jadi tidak ada file audio. Suara menyala secara bawaan.
+
+```tsx
+import { SoundToggle } from "@/components/fantasi/sound-toggle"
+import { playSfx, setSfxEnabled, setSfxVolume } from "@/lib/fantasi-sfx"
+
+<SoundToggle />                          // tombol bisu untuk pengguna
+<Button sfx="cast">Rapal</Button>        // ganti suara tombol
+<Button sfx={false}>Diam</Button>        // tombol tanpa suara
+<ResourceBar label="HP" value={hp} sound /> // bunyi saat nilainya berubah
+
+setSfxEnabled(false)                     // matikan semua suara
+setSfxVolume(0.3)                        // 0 sampai 1
+playSfx("complete", element)             // putar sendiri, dengan suara tema di sekitar element
+```
+
+`Potion` dan `ResourceBar` diam kecuali diberi `sound`, karena nilainya sering berubah tanpa aksi pengguna.
+
 ## Pakai
 
 ```tsx
@@ -63,6 +83,7 @@ import { Potion } from "@/components/fantasi/potion"
 | `rarity-badge` | Label kelangkaan dari biasa sampai legendaris. Jumlah permata ikut menandai tingkatnya, jadi tidak bergantung pada warna. |
 | `frame` | Kartu berbingkai ganda dengan permata di tiap sudut. |
 | `divider` | Pemisah bagian berbentuk permata atau pedang. |
+| `sound-toggle` | Terompet untuk menyalakan dan membisukan semua efek suara. Pilihannya diingat browser. |
 | `inscription-input` | Input dengan garis tinta yang tergores saat difokuskan. |
 | `torch-switch` | Saklar yang menyalakan dan memadamkan obor. |
 | `grimoire-tabs` | Tab berupa pita pembatas buku. Pita yang aktif menjulur lebih panjang. |
@@ -89,6 +110,7 @@ npm run dev
 | Lokasi | Isi |
 | --- | --- |
 | `src/components/fantasi` | Kode komponen |
+| `src/lib/fantasi-sfx.ts` | Resep dan mesin suara |
 | `src/demos` | Contoh yang tampil di docs |
 | `scripts/theme.mjs` | Warna, bentuk, hiasan, dan animasi tiap tema |
 | `scripts/realms.json` | Daftar tema untuk docs dan registry |

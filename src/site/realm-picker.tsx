@@ -2,6 +2,7 @@ import { Divider } from "@/components/fantasi/divider"
 import { Frame, FrameDescription, FrameTitle } from "@/components/fantasi/frame"
 import { Potion } from "@/components/fantasi/potion"
 import { RarityBadge } from "@/components/fantasi/rarity-badge"
+import { playSfx } from "@/lib/fantasi-sfx"
 import { cn } from "@/lib/utils"
 import realms from "../../scripts/realms.json"
 
@@ -34,7 +35,10 @@ export function RealmPicker({
               name="realm"
               value={realm.id}
               checked={selected}
-              onChange={() => onValueChange(realm.id)}
+              onChange={(event) => {
+                playSfx("complete", event.currentTarget)
+                onValueChange(realm.id)
+              }}
               className="sr-only"
             />
             <Frame className="flex flex-1 flex-col items-center p-7 text-center">

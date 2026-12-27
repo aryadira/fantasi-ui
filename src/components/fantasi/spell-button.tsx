@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { playSfx } from "@/lib/fantasi-sfx"
 import { cn } from "@/lib/utils"
 
 const tones = {
@@ -32,6 +33,7 @@ function SpellButton({
 }) {
   const [readyAt, setReadyAt] = React.useState(0)
   const [remaining, setRemaining] = React.useState(0)
+  const face = React.useRef<HTMLSpanElement>(null)
   const cooling = remaining > 0
 
   React.useEffect(() => {
@@ -39,13 +41,18 @@ function SpellButton({
     const interval = window.setInterval(() => {
       const left = Math.max(0, readyAt - Date.now())
       setRemaining(left)
-      if (left === 0) window.clearInterval(interval)
+      if (left === 0) {
+        window.clearInterval(interval)
+        playSfx("ready", face.current, { auto: true })
+      }
     }, 100)
     return () => window.clearInterval(interval)
   }, [readyAt])
 
   function cast() {
-    if (cooling || disabled) return
+    if (disabled) return
+    if (cooling) return void playSfx("denied", face.current)
+    playSfx("cast", face.current)
     onCast?.()
     if (cooldown > 0) {
       setReadyAt(Date.now() + cooldown)
@@ -92,7 +99,7 @@ function SpellButton({
       )}
       {...props}
     >
-      <span aria-hidden className={cn("grid size-full place-items-center", cooling && "opacity-25")}>
+      <span ref={face} aria-hidden className={cn("grid size-full place-items-center", cooling && "opacity-25")}>
         {children}
       </span>
       {cooling ? (

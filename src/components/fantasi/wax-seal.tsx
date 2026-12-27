@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { playSfx } from "@/lib/fantasi-sfx"
 import { cn } from "@/lib/utils"
 
 const BLOB =
@@ -31,14 +32,24 @@ function WaxSeal({
   const [innerSealed, setInnerSealed] = React.useState(defaultSealed)
   const [holding, setHolding] = React.useState(false)
   const timer = React.useRef<number | undefined>(undefined)
+  const stopMelting = React.useRef<() => void>(undefined)
   const sealed = sealedProp ?? innerSealed
 
-  React.useEffect(() => () => window.clearTimeout(timer.current), [])
+  React.useEffect(
+    () => () => {
+      window.clearTimeout(timer.current)
+      stopMelting.current?.()
+    },
+    []
+  )
 
-  function start() {
+  function start(element: Element) {
     if (sealed || disabled || holding) return
     setHolding(true)
+    stopMelting.current = playSfx("melt", element)
     timer.current = window.setTimeout(() => {
+      stopMelting.current?.()
+      playSfx("stamp", element)
       setHolding(false)
       setInnerSealed(true)
       onSeal?.()
@@ -47,6 +58,7 @@ function WaxSeal({
 
   function cancel() {
     window.clearTimeout(timer.current)
+    stopMelting.current?.()
     setHolding(false)
   }
 
@@ -59,7 +71,7 @@ function WaxSeal({
       data-state={sealed ? "sealed" : holding ? "holding" : "idle"}
       disabled={disabled}
       aria-disabled={sealed || undefined}
-      onPointerDown={(event) => event.button === 0 && start()}
+      onPointerDown={(event) => event.button === 0 && start(event.currentTarget)}
       onPointerUp={cancel}
       onPointerLeave={cancel}
       onPointerCancel={cancel}
@@ -68,7 +80,7 @@ function WaxSeal({
       onKeyDown={(event) => {
         if (event.key !== " " && event.key !== "Enter") return
         event.preventDefault()
-        if (!event.repeat) start()
+        if (!event.repeat) start(event.currentTarget)
       }}
       onKeyUp={(event) => {
         if (event.key === " " || event.key === "Enter") cancel()

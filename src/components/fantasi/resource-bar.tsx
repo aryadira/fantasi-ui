@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { playSfx } from "@/lib/fantasi-sfx"
 import { cn } from "@/lib/utils"
 
 const tones = {
@@ -15,6 +16,7 @@ function ResourceBar({
   max = 100,
   tone = "health",
   segments = 0,
+  sound = false,
   className,
   ...props
 }: Omit<React.ComponentProps<"div">, "children"> & {
@@ -24,7 +26,18 @@ function ResourceBar({
   tone?: keyof typeof tones
   /** Number of equal divisions drawn over the bar. */
   segments?: number
+  /** Play a sound when the value rises or falls. */
+  sound?: boolean
 }) {
+  const bar = React.useRef<HTMLDivElement>(null)
+  const previous = React.useRef(value)
+
+  React.useEffect(() => {
+    if (sound && value !== previous.current)
+      playSfx(value > previous.current ? "heal" : "hit", bar.current, { auto: true })
+    previous.current = value
+  }, [sound, value])
+
   const labelId = React.useId()
   const amount = Math.min(Math.max(value, 0), max)
   const width = `${max > 0 ? (amount / max) * 100 : 0}%`
@@ -40,6 +53,7 @@ function ResourceBar({
         </span>
       </div>
       <div
+        ref={bar}
         role="meter"
         aria-labelledby={labelId}
         aria-valuemin={0}

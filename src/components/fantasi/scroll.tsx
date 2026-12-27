@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { playSfx } from "@/lib/fantasi-sfx"
 import { cn } from "@/lib/utils"
 
 function Rod({ className }: { className?: string }) {
@@ -30,7 +31,8 @@ function Scroll({
   const open = openProp ?? innerOpen
   const contentId = React.useId()
 
-  function toggle() {
+  function toggle(event: React.MouseEvent) {
+    playSfx(open ? "rollup" : "unroll", event.currentTarget)
     setInnerOpen(!open)
     onOpenChange?.(!open)
   }

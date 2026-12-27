@@ -17,6 +17,7 @@ const STAR = "M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5
 export const manuscript = {
   fonts: ["@fontsource-variable/grenze-gotisch"],
   structure: {
+    "realm-voice": "manuscript",
     "realm-font-display": '"Grenze Gotisch Variable", "Iowan Old Style", Georgia, serif',
     "realm-font-body": '"Grenze", "Iowan Old Style", Georgia, serif',
     // Corners are described per diagonal: a = top-left/bottom-right, b = the other two.
@@ -108,6 +109,7 @@ export const manuscript = {
 export const epic = {
   fonts: ["@fontsource/uncial-antiqua", "@fontsource-variable/alegreya"],
   structure: {
+    "realm-voice": "epic",
     "realm-font-display": '"Uncial Antiqua", "Iowan Old Style", Georgia, serif',
     "realm-font-body": '"Alegreya Variable", "Iowan Old Style", Georgia, serif',
     "realm-scoop": "0",
@@ -202,6 +204,7 @@ export const celestial = {
     "@fontsource-variable/nunito",
   ],
   structure: {
+    "realm-voice": "celestial",
     "realm-font-display": '"Philosopher", "Trebuchet MS", sans-serif',
     "realm-font-body": '"Nunito Variable", "Trebuchet MS", sans-serif',
     "realm-scoop": "0",
@@ -297,6 +300,7 @@ export const grim = {
     "@fontsource/spectral/600.css",
   ],
   structure: {
+    "realm-voice": "grim",
     "realm-font-display": '"Metamorphous", "Palatino Linotype", Palatino, serif',
     "realm-font-body": '"Spectral", "Palatino Linotype", Palatino, serif',
     "realm-scoop": "0",

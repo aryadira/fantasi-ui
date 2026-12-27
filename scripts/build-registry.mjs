@@ -114,6 +114,15 @@ const registry = {
         files: [],
       }
     }),
+    {
+      name: "sfx",
+      type: "registry:lib",
+      title: "Fantasi sound effects",
+      description: "Synthesized sound effects with a different voice for every realm. No audio files.",
+      files: [
+        { path: "src/lib/fantasi-sfx.ts", type: "registry:lib", target: "lib/fantasi-sfx.ts" },
+      ],
+    },
     ...items.map(({ name, title, description, dependencies = [], uses = [] }) => ({
       name,
       type: "registry:component",

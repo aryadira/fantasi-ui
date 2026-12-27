@@ -1,9 +1,10 @@
 import * as React from "react"
 import { Switch } from "radix-ui"
 
+import { playSfx } from "@/lib/fantasi-sfx"
 import { cn } from "@/lib/utils"
 
-function TorchSwitch({ className, ...props }: React.ComponentProps<typeof Switch.Root>) {
+function TorchSwitch({ className, onClick, ...props }: React.ComponentProps<typeof Switch.Root>) {
   return (
     <Switch.Root
       data-slot="fantasi-torch-switch"
@@ -11,6 +12,12 @@ function TorchSwitch({ className, ...props }: React.ComponentProps<typeof Switch
         "group relative inline-flex h-8 w-16 shrink-0 cursor-pointer items-center rounded-full border border-input bg-muted outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-metal-ink data-[state=checked]:bg-[color-mix(in_oklab,var(--gold)_45%,var(--card))]",
         className
       )}
+      onClick={(event) => {
+        // Runs before the state changes.
+        const lit = event.currentTarget.dataset.state === "checked"
+        playSfx(lit ? "extinguish" : "ignite", event.currentTarget)
+        onClick?.(event)
+      }}
       {...props}
     >
       <Switch.Thumb className="pointer-events-none relative block size-7 translate-x-0.5 transition-transform duration-300 ease-out data-[state=checked]:translate-x-[34px] motion-reduce:transition-none">

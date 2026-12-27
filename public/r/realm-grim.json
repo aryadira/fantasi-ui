@@ -20,6 +20,7 @@
     "[data-realm=\"grim\"]": {
       "font-family": "var(--realm-font-body)",
       "font-synthesis-weight": "none",
+      "--realm-voice": "grim",
       "--realm-font-display": "\"Metamorphous\", \"Palatino Linotype\", Palatino, serif",
       "--realm-font-body": "\"Spectral\", \"Palatino Linotype\", Palatino, serif",
       "--realm-scoop": "0",

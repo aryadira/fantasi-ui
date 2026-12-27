@@ -32,6 +32,7 @@
       "animate-fantasi-cooldown": "fantasi-cooldown 3s linear forwards"
     },
     "light": {
+      "realm-voice": "manuscript",
       "realm-font-display": "\"Grenze Gotisch Variable\", \"Iowan Old Style\", Georgia, serif",
       "realm-font-body": "\"Grenze\", \"Iowan Old Style\", Georgia, serif",
       "realm-scoop": "1",

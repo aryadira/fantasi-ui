@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { playSfx } from "@/lib/fantasi-sfx"
 import { cn } from "@/lib/utils"
 
 function SpellSlots({
@@ -23,8 +24,9 @@ function SpellSlots({
   const [innerValue, setInnerValue] = React.useState(defaultValue)
   const value = valueProp ?? innerValue
 
-  function toggle(index: number) {
+  function toggle(index: number, element: Element) {
     const next = index < value ? index : index + 1
+    playSfx(next > value ? "restore" : "spend", element)
     setInnerValue(next)
     onValueChange?.(next)
   }
@@ -61,7 +63,7 @@ function SpellSlots({
             type="button"
             aria-label={`${label} ${i + 1}`}
             aria-pressed={i < value}
-            onClick={() => toggle(i)}
+            onClick={(event) => toggle(i, event.currentTarget)}
             className="cursor-pointer rounded-sm p-0.5 outline-none hover:brightness-110 focus-visible:ring-2 focus-visible:ring-ring"
           >
             {gem(i < value)}

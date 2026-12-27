@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { playSfx } from "@/lib/fantasi-sfx"
 import { cn } from "@/lib/utils"
 
 const shapes = {
@@ -31,6 +32,7 @@ function Potion({
   shape = "flask",
   tone = "health",
   label,
+  sound = false,
   className,
   ...props
 }: Omit<React.ComponentProps<"div">, "children"> & {
@@ -40,7 +42,18 @@ function Potion({
   tone?: keyof typeof tones
   /** Accessible name, e.g. "Upload progress". */
   label: string
+  /** Play a sound when the level rises or falls. */
+  sound?: boolean
 }) {
+  const drawing = React.useRef<SVGSVGElement>(null)
+  const previous = React.useRef(value)
+
+  React.useEffect(() => {
+    if (sound && value !== previous.current)
+      playSfx(value > previous.current ? "fill" : "drink", drawing.current, { auto: true })
+    previous.current = value
+  }, [sound, value])
+
   const clipId = React.useId()
   const { path, top, bottom, shine } = shapes[shape]
   const amount = Math.min(Math.max(value, 0), max)
@@ -58,7 +71,7 @@ function Potion({
       className={cn("inline-block w-28", className)}
       {...props}
     >
-      <svg aria-hidden viewBox="0 0 120 160" className="block h-auto w-full">
+      <svg ref={drawing} aria-hidden viewBox="0 0 120 160" className="block h-auto w-full">
         <clipPath id={clipId}>
           <path d={path} />
         </clipPath>
