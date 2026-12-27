@@ -30,7 +30,7 @@ function ItemCard({
     <div
       data-slot="fantasi-item-card"
       className={cn(
-        "realm-round realm-gleam mat-metal relative w-72 bg-(--pigment) p-[5px] text-left shadow-[0_10px_24px_rgb(0_0_0/0.35),0_0_30px_-6px_var(--pigment)] transition-[rotate,translate] duration-200 ease-out [--notch:8px] [transform:perspective(700px)_rotateX(calc(var(--tilt-y,0)*-7deg))_rotateY(calc(var(--tilt-x,0)*9deg))] hover:-translate-y-1",
+        "realm-round realm-gleam mat-metal relative w-72 bg-(--pigment) p-[var(--realm-frame-w,4px)] text-left shadow-[0_10px_24px_rgb(0_0_0/0.35),0_0_30px_-6px_var(--pigment)] transition-[rotate,translate] duration-200 ease-out [--notch:8px] [transform:perspective(700px)_rotateX(calc(var(--tilt-y,0)*-7deg))_rotateY(calc(var(--tilt-x,0)*9deg))] hover:-translate-y-1",
         rarityInk[rarity],
         className
       )}
@@ -43,10 +43,10 @@ function ItemCard({
         {icon ? (
           <div
             aria-hidden
-            className="relative grid h-36 place-items-center overflow-hidden bg-[radial-gradient(circle_at_50%_60%,color-mix(in_oklab,var(--pigment)_60%,var(--popover)),color-mix(in_oklab,var(--pigment)_12%,var(--ink))_72%)] shadow-[inset_0_-1px_0_var(--pigment)]"
+            className="relative grid h-36 place-items-center overflow-hidden bg-[linear-gradient(140deg,color-mix(in_oklab,var(--pigment)_32%,var(--ink)),color-mix(in_oklab,var(--pigment)_82%,var(--ink)))] shadow-[inset_0_-1px_0_var(--pigment)]"
           >
             <span className="absolute size-72 animate-fantasi-turn bg-[repeating-conic-gradient(rgb(255_255_255/0.16)_0_9deg,transparent_9deg_24deg)] [mask:radial-gradient(#000,transparent_62%)] motion-reduce:animate-none" />
-            <span className="relative animate-fantasi-float text-(--pigment) drop-shadow-[0_10px_6px_rgb(0_0_0/0.45)] [transform:translate(calc(var(--tilt-x,0)*8px),calc(var(--tilt-y,0)*8px))] motion-reduce:animate-none [&_svg]:size-20">
+            <span className="relative animate-fantasi-float text-[color-mix(in_oklab,var(--pigment)_70%,white)] drop-shadow-[0_10px_6px_rgb(0_0_0/0.45)] [transform:translate(calc(var(--tilt-x,0)*8px),calc(var(--tilt-y,0)*8px))] motion-reduce:animate-none [&_svg]:size-20">
               {icon}
             </span>
           </div>

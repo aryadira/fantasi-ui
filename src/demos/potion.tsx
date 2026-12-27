@@ -8,7 +8,7 @@ export default function PotionDemo() {
 
   return (
     <div className="flex flex-col items-center gap-6">
-      <div className="flex items-end gap-4">
+      <div className="flex items-end gap-2 sm:gap-4">
         <Potion label="Ramuan darah" value={value} sound />
         <Potion label="Ramuan mana" value={value} tone="mana" shape="vial" />
         <Potion label="Ramuan hutan" value={value} tone="stamina" />

@@ -1,4 +1,4 @@
-import type * as React from "react"
+import * as React from "react"
 
 export type Item = {
   name: string
@@ -7,22 +7,26 @@ export type Item = {
   description: string
   /** Takes the full width of the gallery. */
   wide?: boolean
+  /** A whole game screen assembled from other components. */
+  set?: boolean
+  uses?: string[]
 }
 
-const byName = <T,>(modules: Record<string, T>) =>
-  Object.fromEntries(
-    Object.entries(modules).map(([path, value]) => [path.replace(/^.*\/|\.tsx$/g, ""), value])
-  ) as Record<string, T>
-
-export const items = Object.entries(
+export const all = Object.entries(
   import.meta.glob<Item[]>("../../scripts/components/*.json", { eager: true, import: "default" })
 )
   .sort(([a], [b]) => a.localeCompare(b))
   .flatMap(([, list]) => list)
 
-export const demos = byName(
-  import.meta.glob<React.ComponentType>("../demos/*.tsx", { eager: true, import: "default" })
+export const items = all.filter((item) => !item.set)
+export const sets = all.filter((item) => item.set)
+export const groups = [...new Set(items.map((item) => item.group))]
+
+const modules = import.meta.glob<{ default: React.ComponentType }>("../demos/*.tsx")
+const sources = import.meta.glob<string>("../demos/*.tsx", { import: "default", query: "?raw" })
+const path = (name: string) => `../demos/${name}.tsx`
+
+export const demos = Object.fromEntries(
+  all.map(({ name }) => [name, React.lazy(modules[path(name)] ?? (async () => ({ default: () => null })))])
 )
-export const sources = byName(
-  import.meta.glob<string>("../demos/*.tsx", { eager: true, import: "default", query: "?raw" })
-)
+export const loadSource = (name: string) => sources[path(name)]?.() ?? Promise.resolve("")

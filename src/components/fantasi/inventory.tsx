@@ -5,7 +5,7 @@ import { playFx, pop } from "@/lib/fantasi-fx"
 import { playSfx } from "@/lib/fantasi-sfx"
 import { cn } from "@/lib/utils"
 import { ItemCard, type ItemStat } from "@/components/fantasi/item-card"
-import { rarityInk, rarityPigment, type Rarity } from "@/components/fantasi/rarity-badge"
+import { rarityGems, rarityPigment, type Rarity } from "@/components/fantasi/rarity-badge"
 
 type InventoryItem = {
   id: string
@@ -37,14 +37,20 @@ function Inventory({
   slots,
   onSlotsChange,
   columns = 5,
+  selected,
+  onSelect,
   messages,
   className,
   ...props
-}: Omit<React.ComponentProps<"div">, "children"> & {
+}: Omit<React.ComponentProps<"div">, "children" | "onSelect"> & {
   label: string
   slots: InventorySlots
   onSlotsChange: (slots: InventorySlots) => void
   columns?: number
+  /** The highlighted slot when `onSelect` is used. */
+  selected?: number
+  /** Turns the bag into a picker: slots select an item instead of moving it. */
+  onSelect?: (index: number) => void
   messages?: Partial<typeof defaultMessages>
 }) {
   const text = { ...defaultMessages, ...messages }
@@ -71,6 +77,11 @@ function Inventory({
 
   function choose(index: number) {
     const item = slots[index]
+    if (onSelect) {
+      if (!item) return
+      playSfx("press", buttons.current[index])
+      return onSelect(index)
+    }
     if (held !== null) return move(held, index)
     if (!item) return
     playSfx("pickup", buttons.current[index])
@@ -112,8 +123,8 @@ function Inventory({
                 type="button"
                 tabIndex={index === active ? 0 : -1}
                 aria-label={text.slot(index + 1, item)}
-                aria-pressed={held === index}
-                draggable={item !== null}
+                aria-pressed={onSelect ? selected === index : held === index}
+                draggable={item !== null && !onSelect}
                 onFocus={() => setActive(index)}
                 onClick={() => choose(index)}
                 onKeyDown={(event) => onKeyDown(event, index)}
@@ -138,28 +149,37 @@ function Inventory({
                 }}
                 style={{ "--pigment": `var(--${rarityPigment[item?.rarity ?? "common"]})` } as React.CSSProperties}
                 className={cn(
-                  "realm-round relative grid aspect-square place-items-center mat-pit border-2 bg-muted outline-none [--notch:4px] transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&_svg]:size-3/5",
+                  "realm-round relative flex aspect-[5/6] flex-col overflow-hidden outline-none [--notch:4px] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                   item
-                    ? cn("cursor-grab border-current bg-[radial-gradient(color-mix(in_oklab,var(--pigment)_50%,var(--muted)),var(--muted)_75%)] transition-[translate] hover:-translate-y-0.5 active:cursor-grabbing", rarityInk[item.rarity ?? "common"])
-                    : "border-border",
-                  held !== null && held !== index && "cursor-pointer hover:bg-accent",
+                    ? "cursor-grab bg-vellum text-ink shadow-[0_2px_5px_rgb(0_0_0/0.3)] transition-[translate,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_0_2px_var(--metal),0_6px_12px_rgb(0_0_0/0.35)] active:cursor-grabbing motion-reduce:transition-none"
+                    : "mat-pit border border-border bg-muted",
+                  held !== null && held !== index && "cursor-pointer hover:shadow-[0_0_0_2px_var(--metal)]",
+                  onSelect && "cursor-pointer",
+                  onSelect && selected === index && "shadow-[0_0_0_3px_var(--metal),0_0_16px_var(--metal)]",
                   held === index && "opacity-45",
-                  over === index && held !== index && "bg-accent"
+                  over === index && held !== index && "shadow-[0_0_0_2px_var(--metal)]"
                 )}
               >
-                {item?.icon}
-                {item?.quantity ? (
-                  <span
-                    aria-hidden
-                    className="absolute bottom-0.5 right-1 rounded-sm bg-ink/85 px-1 py-0.5 text-xs font-bold tabular-nums leading-none text-white"
-                  >
-                    {item.quantity}
-                  </span>
+                {item ? (
+                  <>
+                    <span
+                      aria-hidden
+                      className="grid w-full flex-1 place-items-center rounded-br-[34%] bg-[linear-gradient(145deg,color-mix(in_oklab,var(--pigment)_38%,var(--ink)),color-mix(in_oklab,var(--pigment)_88%,var(--ink)))] text-[color-mix(in_oklab,var(--pigment)_45%,white)] [&_svg]:size-[62%] [&_svg]:drop-shadow-[0_3px_3px_rgb(0_0_0/0.4)]"
+                    >
+                      {item.icon}
+                    </span>
+                    <span aria-hidden className="flex h-[24%] w-full items-center justify-center gap-px text-xs font-bold tabular-nums leading-none">
+                      {item.quantity ??
+                        Array.from({ length: rarityGems[item.rarity ?? "common"] }, (_, i) => (
+                          <span key={i} className="realm-pip size-2.5 bg-[color-mix(in_oklab,var(--gold)_55%,var(--ink))]" />
+                        ))}
+                    </span>
+                  </>
                 ) : null}
               </button>
             )
 
-            if (!item) return slot
+            if (!item || onSelect) return slot
 
             return (
               <Tooltip.Root key={index} open={held === null ? undefined : false}>

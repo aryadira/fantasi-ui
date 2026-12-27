@@ -21,6 +21,11 @@ const rarityPigment: Record<Rarity, string> = {
   legendary: "gold",
 }
 
+/** How many stars each rarity earns, from 1 to 5. */
+const rarityGems = Object.fromEntries(
+  Object.entries(rarities).map(([name, { gems }]) => [name, gems])
+) as Record<Rarity, number>
+
 /** Text and border colors matching each rarity, for use in other components. */
 const rarityInk: Record<Rarity, string> = {
   common: "text-muted-foreground",
@@ -65,4 +70,4 @@ function RarityBadge({
   )
 }
 
-export { RarityBadge, rarityInk, rarityPigment, type Rarity }
+export { RarityBadge, rarityGems, rarityInk, rarityPigment, type Rarity }

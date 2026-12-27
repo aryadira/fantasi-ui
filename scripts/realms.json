@@ -1,6 +1,6 @@
 [
-  { "id": "manuscript", "item": "realm", "title": "Manuskrip", "description": "Naskah kuno dan kedai RPG. Huruf patah, daun emas, sudut lekuk." },
-  { "id": "epic", "item": "realm-epic", "title": "Epic", "description": "Hutan tua dan ukiran perak. Sulur daun, bentuk melengkung seperti daun." },
-  { "id": "celestial", "item": "realm-celestial", "title": "Celestial", "description": "Langit cerah dan emas lembut. Bintang di sudut, bentuk membulat." },
-  { "id": "grim", "item": "realm-grim", "title": "Dark", "description": "Abu, besi, dan emas pudar. Sudut tajam, gerak yang pelan." }
+  {"id": "celestial", "item": "realm-celestial", "title": "Celestial", "description": "Petualangan di langit luas. Panel kaca, garis emas tipis, dan bintang."},
+  {"id": "manuscript", "item": "realm-manuscript", "title": "Manuskrip", "description": "Naskah kuno dan kedai RPG. Huruf patah, daun emas, sudut lekuk."},
+  {"id": "epic", "item": "realm-epic", "title": "Epic", "description": "Hutan tua dan ukiran perak. Sulur daun, bentuk melengkung seperti daun."},
+  {"id": "grim", "item": "realm-grim", "title": "Dark", "description": "Abu, besi, dan emas pudar. Sudut tajam, gerak yang pelan."}
 ]

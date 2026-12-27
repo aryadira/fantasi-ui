@@ -1,0 +1,22 @@
+[
+  { "name": "portal-dialog", "title": "Portal Dialog", "group": "Panel", "description": "Dialog yang muncul dari pusaran portal, lengkap dengan lingkaran rune yang berputar.", "dependencies": ["radix-ui"], "uses": ["sfx", "fx"] },
+  { "name": "raven-toast", "title": "Raven Toast", "group": "Panel", "description": "Notifikasi yang diantar gagak. Suratnya jatuh dan gagaknya terbang pergi saat ditutup.", "dependencies": ["radix-ui"], "uses": ["sfx", "fx"] },
+  { "name": "parchment-tooltip", "title": "Parchment Tooltip", "group": "Panel", "description": "Secarik perkamen berpin bintang untuk penjelasan singkat.", "dependencies": ["radix-ui"], "uses": ["sfx"] },
+  { "name": "tavern-menu", "title": "Tavern Menu", "group": "Panel", "description": "Menu dropdown berupa papan yang turun dan berayun dari dua rantai.", "dependencies": ["radix-ui"], "uses": ["sfx", "glyph"] },
+  { "name": "portcullis-accordion", "title": "Portcullis Accordion", "group": "Panel", "description": "Akordeon bergerbang jeruji. Roda kereknya berputar saat jeruji naik.", "dependencies": ["radix-ui"], "uses": ["sfx", "fx"] },
+  { "name": "treasure-chest", "title": "Treasure Chest", "group": "Panel", "description": "Peti yang memancarkan cahaya dan mengangkat isinya saat dibuka. Bisa juga dikunci.", "uses": ["sfx", "fx"] },
+  { "name": "castle-door", "title": "Castle Door", "group": "Panel", "description": "Pintu ganda melengkung yang terbuka ke dalam untuk memperlihatkan isinya.", "uses": ["sfx", "fx"] },
+  { "name": "spellbook", "title": "Spellbook", "group": "Panel", "description": "Buku terbuka dengan halaman yang benar-benar terbalik. Menjadi satu halaman di layar sempit.", "uses": ["sfx", "fx"], "wide": true },
+  { "name": "letter", "title": "Letter", "group": "Panel", "description": "Amplop bersegel lilin. Pecahkan segelnya dan suratnya meluncur keluar.", "uses": ["sfx", "fx"] },
+  { "name": "banner-drawer", "title": "Banner Drawer", "group": "Panel", "description": "Panel samping berupa panji yang terurai dari tiangnya.", "dependencies": ["radix-ui"], "uses": ["sfx", "glyph"] },
+  { "name": "path-steps", "title": "Path Steps", "group": "Panel", "description": "Tahapan di sepanjang jalan berkelok. Garis emas menandai yang sudah dilewati.", "uses": ["sfx", "fx", "glyph"], "wide": true },
+  { "name": "milestone-pagination", "title": "Milestone Pagination", "group": "Panel", "description": "Nomor halaman di deretan batu penanda jalan. Batu yang aktif berdiri lebih tinggi.", "uses": ["sfx", "fx"] },
+  { "name": "signpost", "title": "Signpost", "group": "Panel", "description": "Navigasi berupa papan panah di satu tiang, yang berayun saat disentuh.", "uses": ["sfx", "glyph"] },
+  { "name": "notice-board", "title": "Notice Board", "group": "Panel", "description": "Papan pengumuman dengan catatan berpin yang agak miring dan bisa diambil.", "uses": ["sfx", "fx"], "wide": true },
+  { "name": "tarot-card", "title": "Tarot Card", "group": "Panel", "description": "Kartu arcana bergambar yang miring mengikuti kursor dan terbalik saat diklik.", "uses": ["sfx", "fx", "glyph"], "wide": true },
+  { "name": "card-fan", "title": "Card Fan", "group": "Panel", "description": "Kipas kartu di tangan. Klik pertama mengangkat kartu, klik kedua memainkannya.", "uses": ["sfx", "fx", "glyph"], "wide": true },
+  { "name": "portrait", "title": "Portrait", "group": "Panel", "description": "Potret bundar dengan cincin kemajuan, tingkat, dan status.", "uses": ["glyph"] },
+  { "name": "ribbon-banner", "title": "Ribbon Banner", "group": "Panel", "description": "Judul di atas pita terlipat yang terbentang saat muncul." },
+  { "name": "crystal-ball", "title": "Crystal Ball", "group": "Panel", "description": "Bola kristal berkabut yang berputar lalu menampilkan jawaban.", "uses": ["sfx", "fx"] },
+  { "name": "bookshelf", "title": "Bookshelf", "group": "Panel", "description": "Navigasi berupa punggung buku. Buku yang dipilih menonjol dari barisan.", "uses": ["sfx", "glyph"], "wide": true }
+]

@@ -11,7 +11,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        gilded: "notch-metal text-ink [text-shadow:0_1px_0_rgb(255_255_255/0.35)] [--edge:var(--metal-ink)] [--fill:var(--metal)]",
+        gilded: "notch-metal [text-shadow:0_1px_0_rgb(255_255_255/0.35)] [--edge:var(--metal-ink)] [--fill:var(--button)] text-button-ink",
         vermilion: "notch-enamel text-white [--edge:var(--vermilion-ink)] [--fill:var(--vermilion)]",
         verdigris: "notch-enamel text-white [--edge:var(--verdigris-ink)] [--fill:var(--verdigris)]",
         lapis: "notch-enamel text-white [--edge:var(--lapis-ink)] [--fill:var(--lapis)]",
@@ -40,6 +40,8 @@ function Button({
   asChild = false,
   sfx = "press",
   fx = false,
+  seal,
+  children,
   onClick,
   onPointerMove,
   ...props
@@ -48,6 +50,8 @@ function Button({
     asChild?: boolean
     /** Sound played on click, or false for a silent button. */
     sfx?: SfxName | false
+    /** An icon in a dark disc at the start of the button, for main actions. */
+    seal?: React.ReactNode
     /** Particles thrown on click. Keep it for the actions that matter. */
     fx?: FxName | false
   }) {
@@ -70,7 +74,17 @@ function Button({
         onPointerMove?.(event)
       }}
       {...props}
-    />
+    >
+      {seal ? (
+        <span
+          aria-hidden
+          className="-ml-[0.9em] grid aspect-square h-[calc(100%-10px)] place-items-center rounded-full bg-ink text-gold shadow-[0_0_0_1px_var(--metal),inset_0_1px_3px_rgb(0_0_0/0.5)] [&_svg]:size-[58%]"
+        >
+          {seal}
+        </span>
+      ) : null}
+      <Slot.Slottable>{children}</Slot.Slottable>
+    </Comp>
   )
 }
 

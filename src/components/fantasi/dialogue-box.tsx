@@ -17,6 +17,7 @@ function DialogueBox({
   speed = 28,
   nextLabel = "Next",
   skipLabel = "Skip",
+  variant = "box",
   className,
   ...props
 }: Omit<React.ComponentProps<"div">, "children"> & {
@@ -30,6 +31,8 @@ function DialogueBox({
   onEnd?: () => void
   /** Milliseconds per character. */
   speed?: number
+  /** "cinematic" drops the frame and centers the words over a scene. */
+  variant?: "box" | "cinematic"
   nextLabel?: string
   skipLabel?: string
 }) {
@@ -75,6 +78,63 @@ function DialogueBox({
   const showChoices = done && last && choices.length > 0
   const showAdvance = !done || !last || (choices.length === 0 && onEnd !== undefined)
 
+  if (variant === "cinematic")
+    return (
+      <div
+        ref={paper}
+        role="group"
+        aria-label={speaker}
+        data-slot="fantasi-dialogue-box"
+        className={cn(
+          "relative flex w-full flex-col items-center gap-4 bg-[linear-gradient(transparent,rgb(10_14_24/0.82)_45%)] px-6 pb-6 pt-16 text-center text-white",
+          className
+        )}
+        {...props}
+      >
+        {showChoices ? (
+          <ul className="grid w-full max-w-md gap-2 sm:absolute sm:bottom-full sm:right-6 sm:max-w-sm">
+            {choices.map((choice, i) => (
+              <li key={choice.value} className="animate-fantasi-arrive motion-reduce:animate-none" style={{ animationDelay: `${i * 70}ms` }}>
+                <button
+                  type="button"
+                  onPointerMove={gleam}
+                  onClick={() => {
+                    playSfx("choose", paper.current)
+                    onChoice?.(choice.value)
+                  }}
+                  className="realm-gleam relative flex w-full cursor-pointer items-center gap-3 overflow-hidden rounded-full border border-white/25 bg-[rgb(28_34_50/0.86)] py-2 pl-4 pr-6 text-left leading-snug outline-none transition-[background,color,translate] duration-200 hover:-translate-x-1 hover:bg-button hover:text-button-ink focus-visible:-translate-x-1 focus-visible:bg-button focus-visible:text-button-ink focus-visible:ring-2 focus-visible:ring-gold motion-reduce:transition-none"
+                >
+                  <span aria-hidden className="realm-pip size-3 shrink-0 bg-gold" />
+                  {choice.label}
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        <p className="font-display text-2xl font-bold leading-none text-[color-mix(in_oklab,var(--gold)_75%,white)]">{speaker}</p>
+        <span aria-hidden className="realm-divider h-4 w-32 bg-[color-mix(in_oklab,var(--gold)_60%,transparent)]" />
+        <p className="min-h-[4.2em] max-w-2xl text-xl leading-snug [text-shadow:0_1px_4px_rgb(0_0_0/0.7)]">
+          <span aria-live="polite" className="sr-only">{lines[index]}</span>
+          <span aria-hidden>
+            {characters.slice(0, shown).join("")}
+            <span className="invisible">{characters.slice(shown).join("")}</span>
+          </span>
+        </p>
+        {showAdvance ? (
+          <button
+            type="button"
+            onClick={advance}
+            aria-label={done ? nextLabel : skipLabel}
+            className="grid size-10 cursor-pointer place-items-center rounded-full text-gold outline-none hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-gold"
+          >
+            <span className={cn("realm-pip size-5 bg-current", done && "animate-fantasi-float motion-reduce:animate-none")} />
+          </button>
+        ) : (
+          <span aria-hidden className="h-10" />
+        )}
+      </div>
+    )
+
   return (
     <div
       role="group"
@@ -86,7 +146,7 @@ function DialogueBox({
       <p className="mat-metal absolute left-5 top-0 z-10 realm-round bg-metal px-5 py-1 font-display text-2xl font-semibold leading-tight text-ink [--notch:7px] [clip-path:polygon(0_0,100%_0,calc(100%-var(--realm-banner,10px))_50%,100%_100%,0_100%,var(--realm-banner,10px)_50%)]">
         {speaker}
       </p>
-      <div ref={paper} className="notch mat-metal notch-panel [--edge-w:4px] [--edge:var(--metal)] [--fill:var(--card)] [--notch:14px]">
+      <div ref={paper} className="notch mat-metal notch-panel [--edge-w:var(--realm-frame-w,4px)] [--edge:var(--metal)] [--fill:var(--card)] [--notch:14px]">
         <div className="flex gap-5 px-6 pb-5 pt-8">
           {portrait ? <div ref={face} className="hidden shrink-0 origin-bottom sm:block">{portrait}</div> : null}
           <div className="min-w-0 flex-1">

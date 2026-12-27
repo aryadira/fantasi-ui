@@ -21,7 +21,7 @@ const query = new URLSearchParams(location.search)
 const root = createRoot(document.getElementById("root")!)
 
 if (import.meta.env.DEV && query.has("sheet")) {
-  document.documentElement.dataset.realm = query.get("realm") ?? "manuscript"
+  document.documentElement.dataset.realm = query.get("realm") ?? "celestial"
   document.documentElement.classList.toggle("dark", query.get("mode") !== "light")
   const { Sheet } = await import("./site/sheet")
   root.render(<Sheet query={query} />)

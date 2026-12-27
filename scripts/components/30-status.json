@@ -1,0 +1,225 @@
+[
+  {
+    "name": "life-orb",
+    "title": "Life Orb",
+    "group": "Status",
+    "description": "Bola kaca berisi darah atau mana, diapit sepasang sayap ramping. Cairannya berombak, naik turun, dan berdenyut saat hampir habis.",
+    "uses": [
+      "sfx",
+      "fx"
+    ]
+  },
+  {
+    "name": "heart-row",
+    "title": "Heart Row",
+    "group": "Status",
+    "description": "Deretan hati permata yang bisa penuh atau separuh. Retak saat terluka, menyatu lagi saat sembuh.",
+    "uses": [
+      "sfx",
+      "fx"
+    ]
+  },
+  {
+    "name": "hourglass",
+    "title": "Hourglass",
+    "group": "Status",
+    "description": "Penghitung waktu dengan pasir yang benar-benar jatuh. Klik untuk membaliknya, dan waktu ikut berbalik.",
+    "uses": [
+      "sfx",
+      "fx"
+    ]
+  },
+  {
+    "name": "candle",
+    "title": "Candle",
+    "group": "Status",
+    "description": "Lilin yang memendek seiring nilainya, atau terbakar sendiri selama durasi tertentu, lalu padam berasap.",
+    "uses": [
+      "sfx",
+      "fx"
+    ]
+  },
+  {
+    "name": "boss-bar",
+    "title": "Boss Bar",
+    "group": "Status",
+    "description": "Bilah darah bos yang ramping dengan nama, julukan, dan bintang untuk tiap fase.",
+    "uses": [
+      "sfx",
+      "fx",
+      "glyph"
+    ],
+    "wide": true
+  },
+  {
+    "name": "damage-number",
+    "title": "Damage Number",
+    "group": "Status",
+    "description": "Angka yang terlempar dari elemen mana pun: serangan, kritis, racun, meleset, atau penyembuhan.",
+    "uses": [
+      "sfx",
+      "fx"
+    ]
+  },
+  {
+    "name": "buff-row",
+    "title": "Buff Row",
+    "group": "Status",
+    "description": "Efek status sebagai liontin di seutas rantai, dengan sisa waktu melingkar dan penjelasan saat disentuh.",
+    "dependencies": [
+      "radix-ui"
+    ],
+    "uses": [
+      "sfx",
+      "fx",
+      "glyph"
+    ]
+  },
+  {
+    "name": "combo-counter",
+    "title": "Combo Counter",
+    "group": "Status",
+    "description": "Hitungan pukulan beruntun di atas sabetan pedang. Sumbunya terbakar, jadi jangan berhenti memukul.",
+    "uses": [
+      "sfx",
+      "fx"
+    ]
+  },
+  {
+    "name": "turn-order",
+    "title": "Turn Order",
+    "group": "Status",
+    "description": "Urutan giliran bertarung sebagai panji sutra. Yang sedang bergerak menggantung paling panjang.",
+    "uses": [
+      "sfx",
+      "fx",
+      "glyph"
+    ]
+  },
+  {
+    "name": "skill-tree",
+    "title": "Skill Tree",
+    "group": "Status",
+    "description": "Pohon keahlian berbentuk rasi bintang, lengkap dengan syarat, biaya poin, dan cahaya yang merambat.",
+    "uses": [
+      "sfx",
+      "fx",
+      "glyph"
+    ],
+    "wide": true
+  },
+  {
+    "name": "attribute-radar",
+    "title": "Attribute Radar",
+    "group": "Status",
+    "description": "Atribut tokoh sebagai kristal yang berubah bentuk mengikuti angkanya.",
+    "uses": [
+      "fx"
+    ]
+  },
+  {
+    "name": "attribute-points",
+    "title": "Attribute Points",
+    "group": "Status",
+    "description": "Pembagi poin atribut. Tiap poin menggeser satu manik permata di kawatnya.",
+    "uses": [
+      "sfx",
+      "fx",
+      "glyph"
+    ],
+    "wide": true
+  },
+  {
+    "name": "level-up",
+    "title": "Level Up",
+    "group": "Status",
+    "description": "Bintang bersayap yang meledak saat naik level, sebagai lencana atau perayaan sepenuh layar.",
+    "dependencies": [
+      "radix-ui"
+    ],
+    "uses": [
+      "sfx",
+      "fx",
+      "button"
+    ]
+  },
+  {
+    "name": "hotbar",
+    "title": "Hotbar",
+    "group": "Status",
+    "description": "Bilah aksi berisi jurus bundar dengan tombol angka, jumlah, jeda melingkar, dan jurus pamungkas.",
+    "uses": [
+      "sfx",
+      "fx",
+      "glyph"
+    ]
+  },
+  {
+    "name": "loot-drop",
+    "title": "Loot Drop",
+    "group": "Status",
+    "description": "Jarahan yang jatuh, memantul, lalu memancarkan cahaya sesuai kelangkaannya. Klik untuk mengambil.",
+    "uses": [
+      "sfx",
+      "fx",
+      "glyph",
+      "rarity-badge"
+    ],
+    "wide": true
+  },
+  {
+    "name": "coin-purse",
+    "title": "Coin Purse",
+    "group": "Status",
+    "description": "Kantong beludru yang menggembung seiring isinya, dengan angka emas, perak, dan tembaga yang bergulir.",
+    "uses": [
+      "sfx",
+      "fx"
+    ]
+  },
+  {
+    "name": "moon-phase",
+    "title": "Moon Phase",
+    "group": "Status",
+    "description": "Kemajuan yang dibaca dari bulan, dari gelap sampai purnama atau satu siklus penuh.",
+    "uses": [
+      "sfx",
+      "fx"
+    ]
+  },
+  {
+    "name": "compass-bar",
+    "title": "Compass Bar",
+    "group": "Status",
+    "description": "Kompas melengkung di tepi layar dengan penanda tempat. Bisa digeser untuk menoleh.",
+    "uses": [
+      "sfx",
+      "fx",
+      "glyph"
+    ],
+    "wide": true
+  },
+  {
+    "name": "party-frame",
+    "title": "Party Frame",
+    "group": "Status",
+    "description": "Rombongan di sisi layar: potret bundar, darah, tenaga, dan tanda saat ada yang tumbang.",
+    "uses": [
+      "sfx",
+      "fx",
+      "glyph"
+    ]
+  },
+  {
+    "name": "dice-tray",
+    "title": "Dice Tray",
+    "group": "Status",
+    "description": "Nampan beludru untuk melempar beberapa dadu sekaligus, dari d4 sampai d20, lengkap dengan jumlahnya.",
+    "uses": [
+      "sfx",
+      "fx",
+      "button"
+    ],
+    "wide": true
+  }
+]

@@ -18,7 +18,7 @@ function Frame({ className, children, ...props }: React.ComponentProps<"div">) {
     >
       <span
         aria-hidden
-        className="notch mat-metal notch-panel absolute! inset-0 -z-10 [--edge-w:4px] [--edge:var(--metal)] [--fill:var(--card)] [--notch:18px]"
+        className="notch mat-metal notch-panel absolute! inset-0 -z-10 [--edge-w:var(--realm-frame-w,4px)] [--edge:var(--metal)] [--fill:var(--card)] [--notch:18px]"
       />
       <span
         aria-hidden

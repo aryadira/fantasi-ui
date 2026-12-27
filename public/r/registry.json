@@ -10,10 +10,14 @@
       "title": "Fantasi foundation",
       "description": "Pigments, corner shapes, ornaments and keyframes used by every component.",
       "dependencies": [
-        "@fontsource-variable/grenze-gotisch"
+        "@fontsource/philosopher",
+        "@fontsource/philosopher",
+        "@fontsource-variable/nunito"
       ],
       "cssVars": {
         "theme": {
+          "color-button": "var(--button)",
+          "color-button-ink": "var(--button-ink)",
           "color-metal": "var(--metal)",
           "color-metal-ink": "var(--metal-ink)",
           "color-gold": "var(--gold)",
@@ -46,66 +50,73 @@
           "animate-fantasi-cooldown": "fantasi-cooldown 3s linear forwards"
         },
         "light": {
-          "realm-voice": "manuscript",
-          "realm-sheen": "linear-gradient(105deg, #fff0 18%, rgb(255 246 205 / 0.55) 36%, #fff0 50%, #fff0 68%, rgb(255 246 205 / 0.35) 82%, #fff0), url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.07'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E\")",
-          "realm-grain": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='5' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.07'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E\")",
-          "realm-panel": "radial-gradient(90% 70% at 12% 0%, rgb(255 244 205 / 0.16), #fff0), radial-gradient(60% 50% at 100% 100%, rgb(110 70 20 / 0.12), #fff0), url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02' numOctaves='5' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.07'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E\")",
-          "realm-lit": "0.5",
-          "realm-shade": "0.24",
+          "realm-voice": "celestial",
+          "realm-frame-w": "2px",
+          "realm-sheen": "linear-gradient(180deg, rgb(255 255 255 / 0.6), #fff0 58%)",
+          "realm-grain": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' seed='6' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.03'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E\")",
+          "realm-panel": "radial-gradient(90% 60% at 20% 0%, rgb(255 255 255 / 0.2), #fff0), radial-gradient(70% 60% at 100% 100%, rgb(150 190 255 / 0.16), #fff0), url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23fff' opacity='.4'%3E%3Cpath transform='translate(20 26) scale(.8)' d='M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z'/%3E%3Cpath transform='translate(112 14) scale(.45)' d='M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z'/%3E%3Cpath transform='translate(74 88) scale(.6)' d='M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z'/%3E%3Cpath transform='translate(136 120) scale(.9)' d='M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z'/%3E%3Ccircle cx='50' cy='60' r='1'/%3E%3Ccircle cx='130' cy='66' r='1'/%3E%3Ccircle cx='30' cy='128' r='1.2'/%3E%3Ccircle cx='96' cy='144' r='.8'/%3E%3C/g%3E%3C/svg%3E\")",
+          "realm-lit": "0.75",
+          "realm-shade": "0.13",
           "realm-glow": "var(--gold)",
-          "realm-font-display": "\"Grenze Gotisch Variable\", \"Iowan Old Style\", Georgia, serif",
-          "realm-font-body": "\"Grenze\", \"Iowan Old Style\", Georgia, serif",
-          "realm-scoop": "1",
-          "realm-round-a": "0",
-          "realm-round-b": "0",
-          "realm-round-max": "999px",
+          "realm-font-display": "\"Philosopher\", \"Trebuchet MS\", sans-serif",
+          "realm-font-body": "\"Nunito Variable\", \"Trebuchet MS\", sans-serif",
+          "realm-scoop": "0",
+          "realm-round-a": "3",
+          "realm-round-b": "3",
+          "realm-round-max": "22px",
           "realm-cut-a": "0",
           "realm-cut-b": "0",
-          "realm-point": "9px",
-          "realm-banner": "10px",
-          "realm-tempo": "1",
-          "realm-pip": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0l5 5-5 5-5-5z'/%3E%3C/svg%3E\")",
-          "realm-ornament": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0l5 5-5 5-5-5z'/%3E%3C/svg%3E\")",
-          "realm-ornament-size": "10px",
-          "realm-ornament-inset": "-1.5px",
-          "realm-divider": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 16'%3E%3Cpath d='M36 1l8 7-8 7-8-7zM14 5l4 3-4 3-4-3zM58 5l4 3-4 3-4-3zM0 7.5h8v1H0zM20 7.5h6v1h-6zM46 7.5h6v1h-6zM64 7.5h8v1h-8z'/%3E%3C/svg%3E\")",
-          "realm-line-end": "currentColor",
-          "metal": "#d2a036",
-          "metal-ink": "#74500a",
-          "gold": "#d2a036",
-          "gold-ink": "#74500a",
-          "vermilion": "#bf391c",
-          "vermilion-ink": "#a02d14",
-          "verdigris": "#2f7f6b",
-          "verdigris-ink": "#1c6151",
-          "lapis": "#3450a8",
-          "lapis-ink": "#2c4593",
-          "amethyst": "#7b4794",
-          "amethyst-ink": "#693a81",
-          "vellum": "#f1e8cc",
-          "ink": "#1a2b2e",
-          "wood": "#6a4526"
+          "realm-point": "0px",
+          "realm-banner": "0px",
+          "realm-tempo": "0.85",
+          "realm-pip": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z'/%3E%3C/svg%3E\")",
+          "realm-ornament": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z'/%3E%3C/svg%3E\")",
+          "realm-ornament-size": "24px",
+          "realm-ornament-inset": "-5.5px",
+          "realm-divider": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 16'%3E%3Cpath d='M36 0c.8 5.5 2.5 7.2 8 8-5.5.8-7.2 2.5-8 8-.8-5.5-2.5-7.2-8-8 5.5-.8 7.2-2.5 8-8ZM0 7.5h14v1H0zM58 7.5h14v1H58z'/%3E%3Ccircle cx='20' cy='8' r='2.2'/%3E%3Ccircle cx='52' cy='8' r='2.2'/%3E%3C/svg%3E\")",
+          "realm-line-end": "transparent",
+          "button": "#f0e8d9",
+          "button-ink": "#39415a",
+          "metal": "#dcc597",
+          "metal-ink": "#735627",
+          "gold": "#eec06a",
+          "gold-ink": "#77560f",
+          "vermilion": "#bd4a2c",
+          "vermilion-ink": "#a3381d",
+          "verdigris": "#22776a",
+          "verdigris-ink": "#1a6358",
+          "lapis": "#3569ab",
+          "lapis-ink": "#275890",
+          "amethyst": "#7c58b4",
+          "amethyst-ink": "#68469a",
+          "vellum": "#fbf3df",
+          "ink": "#39415a",
+          "wood": "#7a5a3c"
         },
         "dark": {
-          "metal": "#dcae48",
-          "metal-ink": "#e5be67",
-          "gold": "#dcae48",
-          "gold-ink": "#e5be67",
-          "vermilion": "#c8421f",
-          "vermilion-ink": "#f38a6f",
-          "verdigris": "#35806b",
-          "verdigris-ink": "#7bc8b0",
-          "lapis": "#4c69c6",
-          "lapis-ink": "#9cb0f2",
-          "amethyst": "#8f59ac",
-          "amethyst-ink": "#cda3e4",
-          "vellum": "#e3d8b6",
-          "ink": "#14262a",
-          "wood": "#7a5230"
+          "button": "#f0e8d9",
+          "button-ink": "#39415a",
+          "metal": "#dcc699",
+          "metal-ink": "#e6d3a8",
+          "gold": "#f2c46d",
+          "gold-ink": "#f6d288",
+          "vermilion": "#c24e33",
+          "vermilion-ink": "#ffa88f",
+          "verdigris": "#2a8074",
+          "verdigris-ink": "#7fdcc8",
+          "lapis": "#3f74b8",
+          "lapis-ink": "#a3cdfb",
+          "amethyst": "#8562c0",
+          "amethyst-ink": "#d3b8fb",
+          "vellum": "#f3e9d2",
+          "ink": "#39415a",
+          "wood": "#8a6846"
         }
       },
       "css": {
-        "@import \"@fontsource-variable/grenze-gotisch\"": {},
+        "@import \"@fontsource/philosopher/400.css\"": {},
+        "@import \"@fontsource/philosopher/700.css\"": {},
+        "@import \"@fontsource-variable/nunito\"": {},
         "@utility mat-metal": {
           "background-image": "var(--realm-sheen)",
           "box-shadow": "inset 0 1px 0 rgb(255 255 255 / var(--realm-lit, 0.5)), inset 0 -2px 0 rgb(0 0 0 / var(--realm-shade, 0.24))"
@@ -336,51 +347,292 @@
       "files": []
     },
     {
+      "name": "realm-celestial",
+      "type": "registry:style",
+      "extends": "none",
+      "title": "Celestial",
+      "description": "Petualangan di langit luas. Panel kaca, garis emas tipis, dan bintang.",
+      "dependencies": [
+        "@fontsource/philosopher",
+        "@fontsource-variable/nunito"
+      ],
+      "registryDependencies": [
+        "@fantasi/theme"
+      ],
+      "css": {
+        "@import \"@fontsource/philosopher/400.css\"": {},
+        "@import \"@fontsource/philosopher/700.css\"": {},
+        "@import \"@fontsource-variable/nunito\"": {},
+        "[data-realm=\"celestial\"]": {
+          "font-family": "var(--realm-font-body)",
+          "font-synthesis-weight": "none",
+          "--realm-voice": "celestial",
+          "--realm-frame-w": "2px",
+          "--realm-sheen": "linear-gradient(180deg, rgb(255 255 255 / 0.6), #fff0 58%)",
+          "--realm-grain": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' seed='6' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.03'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E\")",
+          "--realm-panel": "radial-gradient(90% 60% at 20% 0%, rgb(255 255 255 / 0.2), #fff0), radial-gradient(70% 60% at 100% 100%, rgb(150 190 255 / 0.16), #fff0), url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23fff' opacity='.4'%3E%3Cpath transform='translate(20 26) scale(.8)' d='M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z'/%3E%3Cpath transform='translate(112 14) scale(.45)' d='M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z'/%3E%3Cpath transform='translate(74 88) scale(.6)' d='M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z'/%3E%3Cpath transform='translate(136 120) scale(.9)' d='M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z'/%3E%3Ccircle cx='50' cy='60' r='1'/%3E%3Ccircle cx='130' cy='66' r='1'/%3E%3Ccircle cx='30' cy='128' r='1.2'/%3E%3Ccircle cx='96' cy='144' r='.8'/%3E%3C/g%3E%3C/svg%3E\")",
+          "--realm-lit": "0.75",
+          "--realm-shade": "0.13",
+          "--realm-glow": "var(--gold)",
+          "--realm-font-display": "\"Philosopher\", \"Trebuchet MS\", sans-serif",
+          "--realm-font-body": "\"Nunito Variable\", \"Trebuchet MS\", sans-serif",
+          "--realm-scoop": "0",
+          "--realm-round-a": "3",
+          "--realm-round-b": "3",
+          "--realm-round-max": "22px",
+          "--realm-cut-a": "0",
+          "--realm-cut-b": "0",
+          "--realm-point": "0px",
+          "--realm-banner": "0px",
+          "--realm-tempo": "0.85",
+          "--realm-pip": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z'/%3E%3C/svg%3E\")",
+          "--realm-ornament": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z'/%3E%3C/svg%3E\")",
+          "--realm-ornament-size": "24px",
+          "--realm-ornament-inset": "-5.5px",
+          "--realm-divider": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 16'%3E%3Cpath d='M36 0c.8 5.5 2.5 7.2 8 8-5.5.8-7.2 2.5-8 8-.8-5.5-2.5-7.2-8-8 5.5-.8 7.2-2.5 8-8ZM0 7.5h14v1H0zM58 7.5h14v1H58z'/%3E%3Ccircle cx='20' cy='8' r='2.2'/%3E%3Ccircle cx='52' cy='8' r='2.2'/%3E%3C/svg%3E\")",
+          "--realm-line-end": "transparent",
+          "--background": "#dde6f0",
+          "--foreground": "#3a4157",
+          "--card": "#f5f0e6",
+          "--popover": "#fbf8f1",
+          "--primary": "#ece2cc",
+          "--secondary": "#e9e1d1",
+          "--muted": "#e6dfd0",
+          "--muted-foreground": "#565b6d",
+          "--accent": "#ded3bb",
+          "--border": "#d2c4a6",
+          "--input": "#8f8469",
+          "--ring": "#2f67a8",
+          "--radius": "0.75rem",
+          "--card-foreground": "#3a4157",
+          "--popover-foreground": "#3a4157",
+          "--primary-foreground": "#39415a",
+          "--secondary-foreground": "#3a4157",
+          "--accent-foreground": "#3a4157",
+          "--destructive": "#bd4a2c",
+          "--button": "#f0e8d9",
+          "--button-ink": "#39415a",
+          "--metal": "#dcc597",
+          "--metal-ink": "#735627",
+          "--gold": "#eec06a",
+          "--gold-ink": "#77560f",
+          "--vermilion": "#bd4a2c",
+          "--vermilion-ink": "#a3381d",
+          "--verdigris": "#22776a",
+          "--verdigris-ink": "#1a6358",
+          "--lapis": "#3569ab",
+          "--lapis-ink": "#275890",
+          "--amethyst": "#7c58b4",
+          "--amethyst-ink": "#68469a",
+          "--vellum": "#fbf3df",
+          "--ink": "#39415a",
+          "--wood": "#7a5a3c"
+        },
+        ".dark[data-realm=\"celestial\"], .dark [data-realm=\"celestial\"]": {
+          "--background": "#1a2031",
+          "--foreground": "#f0e9dc",
+          "--card": "#2a3247",
+          "--popover": "#343d56",
+          "--primary": "#ede5d6",
+          "--secondary": "#3a435e",
+          "--muted": "#374059",
+          "--muted-foreground": "#bfbecd",
+          "--accent": "#454f6e",
+          "--border": "#55607f",
+          "--input": "#8691b3",
+          "--ring": "#f0d9a5",
+          "--card-foreground": "#f0e9dc",
+          "--popover-foreground": "#f0e9dc",
+          "--primary-foreground": "#39415a",
+          "--secondary-foreground": "#f0e9dc",
+          "--accent-foreground": "#f0e9dc",
+          "--destructive": "#c24e33",
+          "--button": "#f0e8d9",
+          "--button-ink": "#39415a",
+          "--metal": "#dcc699",
+          "--metal-ink": "#e6d3a8",
+          "--gold": "#f2c46d",
+          "--gold-ink": "#f6d288",
+          "--vermilion": "#c24e33",
+          "--vermilion-ink": "#ffa88f",
+          "--verdigris": "#2a8074",
+          "--verdigris-ink": "#7fdcc8",
+          "--lapis": "#3f74b8",
+          "--lapis-ink": "#a3cdfb",
+          "--amethyst": "#8562c0",
+          "--amethyst-ink": "#d3b8fb",
+          "--vellum": "#f3e9d2",
+          "--ink": "#39415a",
+          "--wood": "#8a6846"
+        }
+      },
+      "files": []
+    },
+    {
       "name": "realm",
       "type": "registry:theme",
-      "title": "Manuskrip",
-      "description": "Naskah kuno dan kedai RPG. Huruf patah, daun emas, sudut lekuk.",
+      "title": "Celestial",
+      "description": "Petualangan di langit luas. Panel kaca, garis emas tipis, dan bintang.",
       "cssVars": {
         "light": {
-          "background": "#dbdfd2",
-          "foreground": "#1a2b2e",
-          "card": "#e9eadd",
-          "popover": "#f0f0e5",
-          "primary": "#d2a036",
-          "secondary": "#c9d0c3",
-          "muted": "#ccd3c6",
-          "muted-foreground": "#445655",
-          "accent": "#c3ccbe",
-          "border": "#98a69a",
-          "input": "#7d8d83",
-          "ring": "#3450a8",
-          "radius": "0.25rem",
-          "card-foreground": "#1a2b2e",
-          "popover-foreground": "#1a2b2e",
-          "primary-foreground": "#1a2b2e",
-          "secondary-foreground": "#1a2b2e",
-          "accent-foreground": "#1a2b2e",
-          "destructive": "#bf391c"
+          "background": "#dde6f0",
+          "foreground": "#3a4157",
+          "card": "#f5f0e6",
+          "popover": "#fbf8f1",
+          "primary": "#ece2cc",
+          "secondary": "#e9e1d1",
+          "muted": "#e6dfd0",
+          "muted-foreground": "#565b6d",
+          "accent": "#ded3bb",
+          "border": "#d2c4a6",
+          "input": "#8f8469",
+          "ring": "#2f67a8",
+          "radius": "0.75rem",
+          "card-foreground": "#3a4157",
+          "popover-foreground": "#3a4157",
+          "primary-foreground": "#39415a",
+          "secondary-foreground": "#3a4157",
+          "accent-foreground": "#3a4157",
+          "destructive": "#bd4a2c"
         },
         "dark": {
-          "background": "#0e1d20",
-          "foreground": "#e8e5d6",
-          "card": "#15292c",
-          "popover": "#1a3134",
-          "primary": "#dcae48",
-          "secondary": "#21393c",
-          "muted": "#1d3538",
-          "muted-foreground": "#a2b5ae",
-          "accent": "#274245",
-          "border": "#36524f",
-          "input": "#5a7772",
-          "ring": "#e5be67",
-          "card-foreground": "#e8e5d6",
-          "popover-foreground": "#e8e5d6",
-          "primary-foreground": "#14262a",
-          "secondary-foreground": "#e8e5d6",
-          "accent-foreground": "#e8e5d6",
-          "destructive": "#c8421f"
+          "background": "#1a2031",
+          "foreground": "#f0e9dc",
+          "card": "#2a3247",
+          "popover": "#343d56",
+          "primary": "#ede5d6",
+          "secondary": "#3a435e",
+          "muted": "#374059",
+          "muted-foreground": "#bfbecd",
+          "accent": "#454f6e",
+          "border": "#55607f",
+          "input": "#8691b3",
+          "ring": "#f0d9a5",
+          "card-foreground": "#f0e9dc",
+          "popover-foreground": "#f0e9dc",
+          "primary-foreground": "#39415a",
+          "secondary-foreground": "#f0e9dc",
+          "accent-foreground": "#f0e9dc",
+          "destructive": "#c24e33"
+        }
+      },
+      "files": []
+    },
+    {
+      "name": "realm-manuscript",
+      "type": "registry:style",
+      "extends": "none",
+      "title": "Manuskrip",
+      "description": "Naskah kuno dan kedai RPG. Huruf patah, daun emas, sudut lekuk.",
+      "dependencies": [
+        "@fontsource-variable/grenze-gotisch"
+      ],
+      "registryDependencies": [
+        "@fantasi/theme"
+      ],
+      "css": {
+        "@import \"@fontsource-variable/grenze-gotisch\"": {},
+        "[data-realm=\"manuscript\"]": {
+          "font-family": "var(--realm-font-body)",
+          "font-synthesis-weight": "none",
+          "--realm-voice": "manuscript",
+          "--realm-frame-w": "4px",
+          "--realm-sheen": "linear-gradient(105deg, #fff0 18%, rgb(255 246 205 / 0.55) 36%, #fff0 50%, #fff0 68%, rgb(255 246 205 / 0.35) 82%, #fff0), url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.07'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E\")",
+          "--realm-grain": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='5' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.07'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E\")",
+          "--realm-panel": "radial-gradient(90% 70% at 12% 0%, rgb(255 244 205 / 0.16), #fff0), radial-gradient(60% 50% at 100% 100%, rgb(110 70 20 / 0.12), #fff0), url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02' numOctaves='5' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.07'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E\")",
+          "--realm-lit": "0.5",
+          "--realm-shade": "0.24",
+          "--realm-glow": "var(--gold)",
+          "--realm-font-display": "\"Grenze Gotisch Variable\", \"Iowan Old Style\", Georgia, serif",
+          "--realm-font-body": "\"Grenze\", \"Iowan Old Style\", Georgia, serif",
+          "--realm-scoop": "1",
+          "--realm-round-a": "0",
+          "--realm-round-b": "0",
+          "--realm-round-max": "999px",
+          "--realm-cut-a": "0",
+          "--realm-cut-b": "0",
+          "--realm-point": "9px",
+          "--realm-banner": "10px",
+          "--realm-tempo": "1",
+          "--realm-pip": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0l5 5-5 5-5-5z'/%3E%3C/svg%3E\")",
+          "--realm-ornament": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0l5 5-5 5-5-5z'/%3E%3C/svg%3E\")",
+          "--realm-ornament-size": "10px",
+          "--realm-ornament-inset": "-1.5px",
+          "--realm-divider": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 16'%3E%3Cpath d='M36 1l8 7-8 7-8-7zM14 5l4 3-4 3-4-3zM58 5l4 3-4 3-4-3zM0 7.5h8v1H0zM20 7.5h6v1h-6zM46 7.5h6v1h-6zM64 7.5h8v1h-8z'/%3E%3C/svg%3E\")",
+          "--realm-line-end": "currentColor",
+          "--background": "#dbdfd2",
+          "--foreground": "#1a2b2e",
+          "--card": "#e9eadd",
+          "--popover": "#f0f0e5",
+          "--primary": "#d2a036",
+          "--secondary": "#c9d0c3",
+          "--muted": "#ccd3c6",
+          "--muted-foreground": "#445655",
+          "--accent": "#c3ccbe",
+          "--border": "#98a69a",
+          "--input": "#7d8d83",
+          "--ring": "#3450a8",
+          "--radius": "0.25rem",
+          "--card-foreground": "#1a2b2e",
+          "--popover-foreground": "#1a2b2e",
+          "--primary-foreground": "#1a2b2e",
+          "--secondary-foreground": "#1a2b2e",
+          "--accent-foreground": "#1a2b2e",
+          "--destructive": "#bf391c",
+          "--button": "#d2a036",
+          "--button-ink": "#1a2b2e",
+          "--metal": "#d2a036",
+          "--metal-ink": "#74500a",
+          "--gold": "#d2a036",
+          "--gold-ink": "#74500a",
+          "--vermilion": "#bf391c",
+          "--vermilion-ink": "#a02d14",
+          "--verdigris": "#2f7f6b",
+          "--verdigris-ink": "#1c6151",
+          "--lapis": "#3450a8",
+          "--lapis-ink": "#2c4593",
+          "--amethyst": "#7b4794",
+          "--amethyst-ink": "#693a81",
+          "--vellum": "#f1e8cc",
+          "--ink": "#1a2b2e",
+          "--wood": "#6a4526"
+        },
+        ".dark[data-realm=\"manuscript\"], .dark [data-realm=\"manuscript\"]": {
+          "--background": "#0e1d20",
+          "--foreground": "#e8e5d6",
+          "--card": "#15292c",
+          "--popover": "#1a3134",
+          "--primary": "#dcae48",
+          "--secondary": "#21393c",
+          "--muted": "#1d3538",
+          "--muted-foreground": "#a2b5ae",
+          "--accent": "#274245",
+          "--border": "#36524f",
+          "--input": "#5a7772",
+          "--ring": "#e5be67",
+          "--card-foreground": "#e8e5d6",
+          "--popover-foreground": "#e8e5d6",
+          "--primary-foreground": "#14262a",
+          "--secondary-foreground": "#e8e5d6",
+          "--accent-foreground": "#e8e5d6",
+          "--destructive": "#c8421f",
+          "--button": "#dcae48",
+          "--button-ink": "#14262a",
+          "--metal": "#dcae48",
+          "--metal-ink": "#e5be67",
+          "--gold": "#dcae48",
+          "--gold-ink": "#e5be67",
+          "--vermilion": "#c8421f",
+          "--vermilion-ink": "#f38a6f",
+          "--verdigris": "#35806b",
+          "--verdigris-ink": "#7bc8b0",
+          "--lapis": "#4c69c6",
+          "--lapis-ink": "#9cb0f2",
+          "--amethyst": "#8f59ac",
+          "--amethyst-ink": "#cda3e4",
+          "--vellum": "#e3d8b6",
+          "--ink": "#14262a",
+          "--wood": "#7a5230"
         }
       },
       "files": []
@@ -405,6 +657,7 @@
           "font-family": "var(--realm-font-body)",
           "font-synthesis-weight": "none",
           "--realm-voice": "epic",
+          "--realm-frame-w": "3px",
           "--realm-sheen": "repeating-linear-gradient(90deg, rgb(255 255 255 / 0.1) 0 1px, #fff0 1px 3px), linear-gradient(180deg, rgb(255 255 255 / 0.6), #fff0 46%, rgb(0 0 0 / 0.05) 50%, rgb(255 255 255 / 0.25))",
           "--realm-grain": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.4' numOctaves='5' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.05'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E\")",
           "--realm-panel": "linear-gradient(0deg, rgb(190 215 205 / 0.14), #fff0 55%), radial-gradient(80% 60% at 50% 0%, rgb(255 255 255 / 0.12), #fff0), url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.014 0.03' numOctaves='5' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.06'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E\")",
@@ -447,6 +700,8 @@
           "--secondary-foreground": "#17281f",
           "--accent-foreground": "#17281f",
           "--destructive": "#a63f2a",
+          "--button": "#a5bac5",
+          "--button-ink": "#17281f",
           "--metal": "#a5bac5",
           "--metal-ink": "#41606e",
           "--gold": "#d3b65a",
@@ -482,6 +737,8 @@
           "--secondary-foreground": "#e3ebe3",
           "--accent-foreground": "#e3ebe3",
           "--destructive": "#ad4a33",
+          "--button": "#c3d0d6",
+          "--button-ink": "#122018",
           "--metal": "#c3d0d6",
           "--metal-ink": "#b3c4cc",
           "--gold": "#d8bf6c",
@@ -497,123 +754,6 @@
           "--vellum": "#dfe3d0",
           "--ink": "#122018",
           "--wood": "#6d5a40"
-        }
-      },
-      "files": []
-    },
-    {
-      "name": "realm-celestial",
-      "type": "registry:style",
-      "extends": "none",
-      "title": "Celestial",
-      "description": "Langit cerah dan emas lembut. Bintang di sudut, bentuk membulat.",
-      "dependencies": [
-        "@fontsource/philosopher",
-        "@fontsource-variable/nunito"
-      ],
-      "registryDependencies": [
-        "@fantasi/theme"
-      ],
-      "css": {
-        "@import \"@fontsource/philosopher/400.css\"": {},
-        "@import \"@fontsource/philosopher/700.css\"": {},
-        "@import \"@fontsource-variable/nunito\"": {},
-        "[data-realm=\"celestial\"]": {
-          "font-family": "var(--realm-font-body)",
-          "font-synthesis-weight": "none",
-          "--realm-voice": "celestial",
-          "--realm-sheen": "radial-gradient(120% 90% at 28% 0%, rgb(255 255 255 / 0.75), #fff0 62%), linear-gradient(100deg, rgb(255 180 215 / 0.24), rgb(160 215 255 / 0.32))",
-          "--realm-grain": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' seed='6' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.03'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E\")",
-          "--realm-panel": "radial-gradient(90% 60% at 20% 0%, rgb(255 255 255 / 0.2), #fff0), radial-gradient(70% 60% at 100% 100%, rgb(150 190 255 / 0.16), #fff0), url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23fff' opacity='.4'%3E%3Cpath transform='translate(20 26) scale(.8)' d='M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z'/%3E%3Cpath transform='translate(112 14) scale(.45)' d='M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z'/%3E%3Cpath transform='translate(74 88) scale(.6)' d='M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z'/%3E%3Cpath transform='translate(136 120) scale(.9)' d='M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z'/%3E%3Ccircle cx='50' cy='60' r='1'/%3E%3Ccircle cx='130' cy='66' r='1'/%3E%3Ccircle cx='30' cy='128' r='1.2'/%3E%3Ccircle cx='96' cy='144' r='.8'/%3E%3C/g%3E%3C/svg%3E\")",
-          "--realm-lit": "0.75",
-          "--realm-shade": "0.13",
-          "--realm-glow": "var(--gold)",
-          "--realm-font-display": "\"Philosopher\", \"Trebuchet MS\", sans-serif",
-          "--realm-font-body": "\"Nunito Variable\", \"Trebuchet MS\", sans-serif",
-          "--realm-scoop": "0",
-          "--realm-round-a": "3",
-          "--realm-round-b": "3",
-          "--realm-round-max": "22px",
-          "--realm-cut-a": "0",
-          "--realm-cut-b": "0",
-          "--realm-point": "0px",
-          "--realm-banner": "0px",
-          "--realm-tempo": "0.85",
-          "--realm-pip": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z'/%3E%3C/svg%3E\")",
-          "--realm-ornament": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z'/%3E%3C/svg%3E\")",
-          "--realm-ornament-size": "24px",
-          "--realm-ornament-inset": "-5.5px",
-          "--realm-divider": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 16'%3E%3Cpath d='M36 0c.8 5.5 2.5 7.2 8 8-5.5.8-7.2 2.5-8 8-.8-5.5-2.5-7.2-8-8 5.5-.8 7.2-2.5 8-8ZM0 7.5h14v1H0zM58 7.5h14v1H58z'/%3E%3Ccircle cx='20' cy='8' r='2.2'/%3E%3Ccircle cx='52' cy='8' r='2.2'/%3E%3C/svg%3E\")",
-          "--realm-line-end": "transparent",
-          "--background": "#d9e8f3",
-          "--foreground": "#333c52",
-          "--card": "#f8f2e6",
-          "--popover": "#fdf9f0",
-          "--primary": "#e3c07a",
-          "--secondary": "#e6ddcb",
-          "--muted": "#e4dccb",
-          "--muted-foreground": "#555d72",
-          "--accent": "#ddd2bb",
-          "--border": "#c2b79e",
-          "--input": "#918872",
-          "--ring": "#2f67a8",
-          "--radius": "0.75rem",
-          "--card-foreground": "#333c52",
-          "--popover-foreground": "#333c52",
-          "--primary-foreground": "#333c52",
-          "--secondary-foreground": "#333c52",
-          "--accent-foreground": "#333c52",
-          "--destructive": "#c4482c",
-          "--metal": "#e3c07a",
-          "--metal-ink": "#7c5b1c",
-          "--gold": "#e8bd5e",
-          "--gold-ink": "#7c5a14",
-          "--vermilion": "#c4482c",
-          "--vermilion-ink": "#a8371d",
-          "--verdigris": "#237a6d",
-          "--verdigris-ink": "#1a6358",
-          "--lapis": "#2f67a8",
-          "--lapis-ink": "#275890",
-          "--amethyst": "#7a55b0",
-          "--amethyst-ink": "#68469a",
-          "--vellum": "#fbf3df",
-          "--ink": "#333c52",
-          "--wood": "#7a5a3c"
-        },
-        ".dark[data-realm=\"celestial\"], .dark [data-realm=\"celestial\"]": {
-          "--background": "#1c2340",
-          "--foreground": "#f0e9da",
-          "--card": "#283153",
-          "--popover": "#303a60",
-          "--primary": "#dcc48f",
-          "--secondary": "#38426b",
-          "--muted": "#343e66",
-          "--muted-foreground": "#b9bdd2",
-          "--accent": "#414c79",
-          "--border": "#4e5985",
-          "--input": "#7a85b0",
-          "--ring": "#e6d09e",
-          "--card-foreground": "#f0e9da",
-          "--popover-foreground": "#f0e9da",
-          "--primary-foreground": "#262e4a",
-          "--secondary-foreground": "#f0e9da",
-          "--accent-foreground": "#f0e9da",
-          "--destructive": "#c64c31",
-          "--metal": "#dcc48f",
-          "--metal-ink": "#e6d09e",
-          "--gold": "#ecc566",
-          "--gold-ink": "#f2d183",
-          "--vermilion": "#c64c31",
-          "--vermilion-ink": "#ffa58c",
-          "--verdigris": "#2a8475",
-          "--verdigris-ink": "#7fdcc8",
-          "--lapis": "#3a75bc",
-          "--lapis-ink": "#a3cdfb",
-          "--amethyst": "#8660c0",
-          "--amethyst-ink": "#d3b8fb",
-          "--vellum": "#f3e9d2",
-          "--ink": "#262e4a",
-          "--wood": "#8a6846"
         }
       },
       "files": []
@@ -640,6 +780,7 @@
           "font-family": "var(--realm-font-body)",
           "font-synthesis-weight": "none",
           "--realm-voice": "grim",
+          "--realm-frame-w": "4px",
           "--realm-sheen": "linear-gradient(168deg, rgb(255 226 170 / 0.3), #fff0 42%), url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='4' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.12'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E\")",
           "--realm-grain": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.32' numOctaves='5' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.075'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E\")",
           "--realm-panel": "radial-gradient(75% 65% at 50% 0%, rgb(190 90 40 / 0.1), #fff0), radial-gradient(130% 110% at 50% 40%, #fff0 55%, rgb(0 0 0 / 0.3)), url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.05 0.09' numOctaves='5' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.035'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E\")",
@@ -682,6 +823,8 @@
           "--secondary-foreground": "#1b1815",
           "--accent-foreground": "#1b1815",
           "--destructive": "#7a1c13",
+          "--button": "#9c8650",
+          "--button-ink": "#13100d",
           "--metal": "#9c8650",
           "--metal-ink": "#4b3d1b",
           "--gold": "#a68c46",
@@ -717,6 +860,8 @@
           "--secondary-foreground": "#d2cbbd",
           "--accent-foreground": "#d2cbbd",
           "--destructive": "#8a2318",
+          "--button": "#a08a56",
+          "--button-ink": "#0f0d0b",
           "--metal": "#a08a56",
           "--metal-ink": "#b39c68",
           "--gold": "#b0924a",
@@ -1156,6 +1301,1766 @@
           "path": "src/components/fantasi/dialogue-box.tsx",
           "type": "registry:component",
           "target": "components/fantasi/dialogue-box.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rune-checkbox",
+      "type": "registry:component",
+      "title": "Rune Checkbox",
+      "description": "Kotak centang berupa batu rune. Ukirannya menyala saat dipilih.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/rune-checkbox.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/rune-checkbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gem-radio",
+      "type": "registry:component",
+      "title": "Gem Radio",
+      "description": "Pilihan tunggal berupa permata. Yang dipilih bangun di dudukannya.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/gem-radio.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/gem-radio.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sword-slider",
+      "type": "registry:component",
+      "title": "Sword Slider",
+      "description": "Slider berupa pedang. Tarik gagangnya untuk menghunus bilah.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/sword-slider.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/sword-slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "crystal-rating",
+      "type": "registry:component",
+      "title": "Crystal Rating",
+      "description": "Penilaian dengan gugus kristal yang menyala satu per satu.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/crystal-rating.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/crystal-rating.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lever",
+      "type": "registry:component",
+      "title": "Lever",
+      "description": "Tuas dua posisi untuk keputusan besar, lengkap dengan hentakannya.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/lever.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/lever.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lock-dial",
+      "type": "registry:component",
+      "title": "Lock Dial",
+      "description": "Gembok kombinasi. Putar rodanya dengan seret, ketuk, atau keyboard.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/lock-dial.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/lock-dial.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rune-code",
+      "type": "registry:component",
+      "title": "Rune Code",
+      "description": "Input kode sekali pakai yang terukir di pecahan batu. Bisa ditempel sekaligus.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/rune-code.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/rune-code.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-select",
+      "type": "registry:component",
+      "title": "Scroll Select",
+      "description": "Menu pilihan yang terbuka seperti gulungan.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/scroll-select.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/scroll-select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "quill-textarea",
+      "type": "registry:component",
+      "title": "Quill Textarea",
+      "description": "Lembar surat dengan botol tinta yang berkurang selama kamu menulis.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/quill-textarea.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/quill-textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "coin-stepper",
+      "type": "registry:component",
+      "title": "Coin Stepper",
+      "description": "Input angka dengan tumpukan koin yang naik dan turun.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/coin-stepper.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/coin-stepper.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pull-chain",
+      "type": "registry:component",
+      "title": "Pull Chain",
+      "description": "Tombol berupa lonceng dengan tali sutra.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/pull-chain.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/pull-chain.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sigil-lock",
+      "type": "registry:component",
+      "title": "Sigil Lock",
+      "description": "Kunci pola: hubungkan bintang dengan seret, ketuk, atau keyboard.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/sigil-lock.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/sigil-lock.tsx"
+        }
+      ]
+    },
+    {
+      "name": "compass-dial",
+      "type": "registry:component",
+      "title": "Compass Dial",
+      "description": "Kenop putar berupa kompas saku, dari 0 sampai 359 derajat.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/compass-dial.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/compass-dial.tsx"
+        }
+      ]
+    },
+    {
+      "name": "charge-button",
+      "type": "registry:component",
+      "title": "Charge Button",
+      "description": "Tahan untuk mengumpulkan tenaga, lepas untuk merapal.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/charge-button.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/charge-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radial-menu",
+      "type": "registry:component",
+      "title": "Radial Menu",
+      "description": "Roda perlengkapan untuk memilih satu dari beberapa alat.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/radial-menu.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/radial-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "command-tome",
+      "type": "registry:component",
+      "title": "Command Tome",
+      "description": "Pencarian perintah dalam buku terbuka, dengan rincian di halaman kiri.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/command-tome.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/command-tome.tsx"
+        }
+      ]
+    },
+    {
+      "name": "key-lock",
+      "type": "registry:component",
+      "title": "Key Lock",
+      "description": "Geser anak kunci ke lubangnya untuk mengonfirmasi.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/key-lock.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/key-lock.tsx"
+        }
+      ]
+    },
+    {
+      "name": "banner-toggle",
+      "type": "registry:component",
+      "title": "Banner Toggle",
+      "description": "Pilihan bersegmen dari panji. Panji yang aktif terjulur penuh.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/banner-toggle.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/banner-toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cauldron",
+      "type": "registry:component",
+      "title": "Cauldron",
+      "description": "Lempar bahan ke kuali. Warna ramuannya mencampur semua bahan.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/cauldron.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/cauldron.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spell-combo",
+      "type": "registry:component",
+      "title": "Spell Combo",
+      "description": "Rapal mantra dengan urutan tombol arah.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/spell-combo.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/spell-combo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "portal-dialog",
+      "type": "registry:component",
+      "title": "Portal Dialog",
+      "description": "Dialog yang muncul dari pusaran portal, lengkap dengan lingkaran rune yang berputar.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/portal-dialog.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/portal-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "raven-toast",
+      "type": "registry:component",
+      "title": "Raven Toast",
+      "description": "Notifikasi yang diantar gagak. Suratnya jatuh dan gagaknya terbang pergi saat ditutup.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/raven-toast.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/raven-toast.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parchment-tooltip",
+      "type": "registry:component",
+      "title": "Parchment Tooltip",
+      "description": "Secarik perkamen berpin bintang untuk penjelasan singkat.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/parchment-tooltip.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/parchment-tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tavern-menu",
+      "type": "registry:component",
+      "title": "Tavern Menu",
+      "description": "Menu dropdown berupa papan yang turun dan berayun dari dua rantai.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/glyph"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/tavern-menu.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/tavern-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "portcullis-accordion",
+      "type": "registry:component",
+      "title": "Portcullis Accordion",
+      "description": "Akordeon bergerbang jeruji. Roda kereknya berputar saat jeruji naik.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/portcullis-accordion.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/portcullis-accordion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "treasure-chest",
+      "type": "registry:component",
+      "title": "Treasure Chest",
+      "description": "Peti yang memancarkan cahaya dan mengangkat isinya saat dibuka. Bisa juga dikunci.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/treasure-chest.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/treasure-chest.tsx"
+        }
+      ]
+    },
+    {
+      "name": "castle-door",
+      "type": "registry:component",
+      "title": "Castle Door",
+      "description": "Pintu ganda melengkung yang terbuka ke dalam untuk memperlihatkan isinya.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/castle-door.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/castle-door.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellbook",
+      "type": "registry:component",
+      "title": "Spellbook",
+      "description": "Buku terbuka dengan halaman yang benar-benar terbalik. Menjadi satu halaman di layar sempit.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/spellbook.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/spellbook.tsx"
+        }
+      ]
+    },
+    {
+      "name": "letter",
+      "type": "registry:component",
+      "title": "Letter",
+      "description": "Amplop bersegel lilin. Pecahkan segelnya dan suratnya meluncur keluar.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/letter.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/letter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "banner-drawer",
+      "type": "registry:component",
+      "title": "Banner Drawer",
+      "description": "Panel samping berupa panji yang terurai dari tiangnya.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/glyph"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/banner-drawer.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/banner-drawer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "path-steps",
+      "type": "registry:component",
+      "title": "Path Steps",
+      "description": "Tahapan di sepanjang jalan berkelok. Garis emas menandai yang sudah dilewati.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx",
+        "@fantasi/glyph"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/path-steps.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/path-steps.tsx"
+        }
+      ]
+    },
+    {
+      "name": "milestone-pagination",
+      "type": "registry:component",
+      "title": "Milestone Pagination",
+      "description": "Nomor halaman di deretan batu penanda jalan. Batu yang aktif berdiri lebih tinggi.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/milestone-pagination.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/milestone-pagination.tsx"
+        }
+      ]
+    },
+    {
+      "name": "signpost",
+      "type": "registry:component",
+      "title": "Signpost",
+      "description": "Navigasi berupa papan panah di satu tiang, yang berayun saat disentuh.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/glyph"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/signpost.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/signpost.tsx"
+        }
+      ]
+    },
+    {
+      "name": "notice-board",
+      "type": "registry:component",
+      "title": "Notice Board",
+      "description": "Papan pengumuman dengan catatan berpin yang agak miring dan bisa diambil.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/notice-board.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/notice-board.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tarot-card",
+      "type": "registry:component",
+      "title": "Tarot Card",
+      "description": "Kartu arcana bergambar yang miring mengikuti kursor dan terbalik saat diklik.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx",
+        "@fantasi/glyph"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/tarot-card.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/tarot-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card-fan",
+      "type": "registry:component",
+      "title": "Card Fan",
+      "description": "Kipas kartu di tangan. Klik pertama mengangkat kartu, klik kedua memainkannya.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx",
+        "@fantasi/glyph"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/card-fan.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/card-fan.tsx"
+        }
+      ]
+    },
+    {
+      "name": "portrait",
+      "type": "registry:component",
+      "title": "Portrait",
+      "description": "Potret bundar dengan cincin kemajuan, tingkat, dan status.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/glyph"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/portrait.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/portrait.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ribbon-banner",
+      "type": "registry:component",
+      "title": "Ribbon Banner",
+      "description": "Judul di atas pita terlipat yang terbentang saat muncul.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/ribbon-banner.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/ribbon-banner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "crystal-ball",
+      "type": "registry:component",
+      "title": "Crystal Ball",
+      "description": "Bola kristal berkabut yang berputar lalu menampilkan jawaban.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/crystal-ball.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/crystal-ball.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bookshelf",
+      "type": "registry:component",
+      "title": "Bookshelf",
+      "description": "Navigasi berupa punggung buku. Buku yang dipilih menonjol dari barisan.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/glyph"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/bookshelf.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/bookshelf.tsx"
+        }
+      ]
+    },
+    {
+      "name": "life-orb",
+      "type": "registry:component",
+      "title": "Life Orb",
+      "description": "Bola kaca berisi darah atau mana, diapit sepasang sayap ramping. Cairannya berombak, naik turun, dan berdenyut saat hampir habis.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/life-orb.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/life-orb.tsx"
+        }
+      ]
+    },
+    {
+      "name": "heart-row",
+      "type": "registry:component",
+      "title": "Heart Row",
+      "description": "Deretan hati permata yang bisa penuh atau separuh. Retak saat terluka, menyatu lagi saat sembuh.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/heart-row.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/heart-row.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hourglass",
+      "type": "registry:component",
+      "title": "Hourglass",
+      "description": "Penghitung waktu dengan pasir yang benar-benar jatuh. Klik untuk membaliknya, dan waktu ikut berbalik.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/hourglass.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/hourglass.tsx"
+        }
+      ]
+    },
+    {
+      "name": "candle",
+      "type": "registry:component",
+      "title": "Candle",
+      "description": "Lilin yang memendek seiring nilainya, atau terbakar sendiri selama durasi tertentu, lalu padam berasap.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/candle.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/candle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "boss-bar",
+      "type": "registry:component",
+      "title": "Boss Bar",
+      "description": "Bilah darah bos yang ramping dengan nama, julukan, dan bintang untuk tiap fase.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx",
+        "@fantasi/glyph"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/boss-bar.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/boss-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "damage-number",
+      "type": "registry:component",
+      "title": "Damage Number",
+      "description": "Angka yang terlempar dari elemen mana pun: serangan, kritis, racun, meleset, atau penyembuhan.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/damage-number.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/damage-number.tsx"
+        }
+      ]
+    },
+    {
+      "name": "buff-row",
+      "type": "registry:component",
+      "title": "Buff Row",
+      "description": "Efek status sebagai liontin di seutas rantai, dengan sisa waktu melingkar dan penjelasan saat disentuh.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx",
+        "@fantasi/glyph"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/buff-row.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/buff-row.tsx"
+        }
+      ]
+    },
+    {
+      "name": "combo-counter",
+      "type": "registry:component",
+      "title": "Combo Counter",
+      "description": "Hitungan pukulan beruntun di atas sabetan pedang. Sumbunya terbakar, jadi jangan berhenti memukul.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/combo-counter.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/combo-counter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "turn-order",
+      "type": "registry:component",
+      "title": "Turn Order",
+      "description": "Urutan giliran bertarung sebagai panji sutra. Yang sedang bergerak menggantung paling panjang.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx",
+        "@fantasi/glyph"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/turn-order.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/turn-order.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skill-tree",
+      "type": "registry:component",
+      "title": "Skill Tree",
+      "description": "Pohon keahlian berbentuk rasi bintang, lengkap dengan syarat, biaya poin, dan cahaya yang merambat.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx",
+        "@fantasi/glyph"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/skill-tree.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/skill-tree.tsx"
+        }
+      ]
+    },
+    {
+      "name": "attribute-radar",
+      "type": "registry:component",
+      "title": "Attribute Radar",
+      "description": "Atribut tokoh sebagai kristal yang berubah bentuk mengikuti angkanya.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/attribute-radar.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/attribute-radar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "attribute-points",
+      "type": "registry:component",
+      "title": "Attribute Points",
+      "description": "Pembagi poin atribut. Tiap poin menggeser satu manik permata di kawatnya.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx",
+        "@fantasi/glyph"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/attribute-points.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/attribute-points.tsx"
+        }
+      ]
+    },
+    {
+      "name": "level-up",
+      "type": "registry:component",
+      "title": "Level Up",
+      "description": "Bintang bersayap yang meledak saat naik level, sebagai lencana atau perayaan sepenuh layar.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx",
+        "@fantasi/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/level-up.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/level-up.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hotbar",
+      "type": "registry:component",
+      "title": "Hotbar",
+      "description": "Bilah aksi berisi jurus bundar dengan tombol angka, jumlah, jeda melingkar, dan jurus pamungkas.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx",
+        "@fantasi/glyph"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/hotbar.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/hotbar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "loot-drop",
+      "type": "registry:component",
+      "title": "Loot Drop",
+      "description": "Jarahan yang jatuh, memantul, lalu memancarkan cahaya sesuai kelangkaannya. Klik untuk mengambil.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx",
+        "@fantasi/glyph",
+        "@fantasi/rarity-badge"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/loot-drop.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/loot-drop.tsx"
+        }
+      ]
+    },
+    {
+      "name": "coin-purse",
+      "type": "registry:component",
+      "title": "Coin Purse",
+      "description": "Kantong beludru yang menggembung seiring isinya, dengan angka emas, perak, dan tembaga yang bergulir.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/coin-purse.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/coin-purse.tsx"
+        }
+      ]
+    },
+    {
+      "name": "moon-phase",
+      "type": "registry:component",
+      "title": "Moon Phase",
+      "description": "Kemajuan yang dibaca dari bulan, dari gelap sampai purnama atau satu siklus penuh.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/moon-phase.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/moon-phase.tsx"
+        }
+      ]
+    },
+    {
+      "name": "compass-bar",
+      "type": "registry:component",
+      "title": "Compass Bar",
+      "description": "Kompas melengkung di tepi layar dengan penanda tempat. Bisa digeser untuk menoleh.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx",
+        "@fantasi/glyph"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/compass-bar.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/compass-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "party-frame",
+      "type": "registry:component",
+      "title": "Party Frame",
+      "description": "Rombongan di sisi layar: potret bundar, darah, tenaga, dan tanda saat ada yang tumbang.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx",
+        "@fantasi/glyph"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/party-frame.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/party-frame.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dice-tray",
+      "type": "registry:component",
+      "title": "Dice Tray",
+      "description": "Nampan beludru untuk melempar beberapa dadu sekaligus, dari d4 sampai d20, lengkap dengan jumlahnya.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx",
+        "@fantasi/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/dice-tray.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/dice-tray.tsx"
+        }
+      ]
+    },
+    {
+      "name": "world-map",
+      "type": "registry:component",
+      "title": "World Map",
+      "description": "Peta dunia bergambar gunung, hutan, dan jalan. Pilih tempat, bintang penunjuk pindah ke sana.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx",
+        "@fantasi/glyph"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/world-map.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/world-map.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mini-map",
+      "type": "registry:component",
+      "title": "Mini Map",
+      "description": "Peta bundar yang berputar mengikuti arah hadap pahlawan. Klik untuk memberi tanda.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/mini-map.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/mini-map.tsx"
+        }
+      ]
+    },
+    {
+      "name": "fog-reveal",
+      "type": "registry:component",
+      "title": "Fog Reveal",
+      "description": "Kabut yang bisa diusap sampai isinya terlihat, atau disingkirkan lewat tombol.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/fog-reveal.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/fog-reveal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "crafting-grid",
+      "type": "registry:component",
+      "title": "Crafting Grid",
+      "description": "Lingkaran tempa sembilan lubang. Susunan bahan yang cocok memunculkan hasilnya.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/crafting-grid.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/crafting-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "merchant-stall",
+      "type": "registry:component",
+      "title": "Merchant Stall",
+      "description": "Lapak pedagang dengan tenda bergaris, barang di rak, harga, dan kantong koin.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx",
+        "@fantasi/glyph",
+        "@fantasi/rarity-badge"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/merchant-stall.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/merchant-stall.tsx"
+        }
+      ]
+    },
+    {
+      "name": "equipment-doll",
+      "type": "registry:component",
+      "title": "Equipment Doll",
+      "description": "Sosok pahlawan yang benar-benar memakai isi delapan slot perlengkapannya.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx",
+        "@fantasi/glyph",
+        "@fantasi/rarity-badge"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/equipment-doll.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/equipment-doll.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bestiary-entry",
+      "type": "registry:component",
+      "title": "Bestiary Entry",
+      "description": "Halaman buku monster lengkap dengan gambar, tingkat bahaya, dan kelemahan. Sentuh monsternya, ia mengaum.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx",
+        "@fantasi/glyph"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/bestiary-entry.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/bestiary-entry.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hall-of-heroes",
+      "type": "registry:component",
+      "title": "Hall of Heroes",
+      "description": "Papan peringkat dengan tiga patung di podium. Klik patung untuk memberi hormat.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/hall-of-heroes.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/hall-of-heroes.tsx"
+        }
+      ]
+    },
+    {
+      "name": "campfire-saves",
+      "type": "registry:component",
+      "title": "Campfire Saves",
+      "description": "Pilihan simpanan permainan di sekitar api unggun yang menyala saat slot dipilih.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/campfire-saves.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/campfire-saves.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chapter-title",
+      "type": "registry:component",
+      "title": "Chapter Title",
+      "description": "Judul babak sinematik: bintang terbuka, garis emas memanjang, lalu huruf naik satu per satu.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/chapter-title.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/chapter-title.tsx"
+        }
+      ]
+    },
+    {
+      "name": "constellation",
+      "type": "registry:component",
+      "title": "Constellation",
+      "description": "Peta bintang yang dinyalakan satu per satu sampai membentuk rasi utuh.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/constellation.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/constellation.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rune-text",
+      "type": "registry:component",
+      "title": "Rune Text",
+      "description": "Aksara kuno di batu yang berubah menjadi tulisan biasa saat dibaca.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/rune-text.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/rune-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-reveal",
+      "type": "registry:component",
+      "title": "Ink Reveal",
+      "description": "Isi yang muncul seperti tinta merembes di kertas begitu terlihat di layar.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/ink-reveal.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/ink-reveal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ember-field",
+      "type": "registry:component",
+      "title": "Ember Field",
+      "description": "Latar partikel hidup: bintang, daun, bara, atau serpih emas sesuai dunia. Berhenti saat di luar layar.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/ember-field.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/ember-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "magic-circle",
+      "type": "registry:component",
+      "title": "Magic Circle",
+      "description": "Lingkaran sihir berputar untuk pemuat, atau pengisi daya kalau diberi nilai.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/magic-circle.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/magic-circle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "heraldic-flag",
+      "type": "registry:component",
+      "title": "Heraldic Flag",
+      "description": "Panji kain yang berkibar. Lewatkan kursor untuk memanggil angin kencang.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/glyph",
+        "@fantasi/coat-of-arms"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/heraldic-flag.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/heraldic-flag.tsx"
+        }
+      ]
+    },
+    {
+      "name": "coat-of-arms",
+      "type": "registry:component",
+      "title": "Coat of Arms",
+      "description": "Lambang keluarga yang dirakit dari pembagian perisai, warna, simbol, dan semboyan.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx",
+        "@fantasi/glyph"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/coat-of-arms.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/coat-of-arms.tsx"
+        }
+      ]
+    },
+    {
+      "name": "faction-standing",
+      "type": "registry:component",
+      "title": "Faction Standing",
+      "description": "Timbangan reputasi yang miring dari dibenci sampai dihormati.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx",
+        "@fantasi/glyph"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/faction-standing.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/faction-standing.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chronicle",
+      "type": "registry:component",
+      "title": "Chronicle",
+      "description": "Garis waktu dari untaian medali. Buka satu medali untuk membaca kisahnya.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx",
+        "@fantasi/fx",
+        "@fantasi/glyph"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/chronicle.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/chronicle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scene",
+      "type": "registry:component",
+      "title": "Scene",
+      "description": "Latar lukisan untuk layar game: puncak, hutan, gua, dan balai. Lapisannya bergeser mengikuti kursor.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/scene.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/scene.tsx"
+        }
+      ]
+    },
+    {
+      "name": "title-screen",
+      "type": "registry:block",
+      "title": "Layar Judul",
+      "description": "Layar judul dengan simpanan di sekitar api unggun, lalu pembuka babak.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/fx",
+        "@fantasi/sfx",
+        "@fantasi/button",
+        "@fantasi/campfire-saves",
+        "@fantasi/chapter-title",
+        "@fantasi/ember-field",
+        "@fantasi/glyph",
+        "@fantasi/scene"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/title-screen.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/title-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "battle-screen",
+      "type": "registry:block",
+      "title": "Pertarungan",
+      "description": "Pertarungan yang bisa dimainkan: jurus, ganti karakter, bar bos, combo, dan jarahan.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/fx",
+        "@fantasi/sfx",
+        "@fantasi/boss-bar",
+        "@fantasi/buff-row",
+        "@fantasi/button",
+        "@fantasi/combo-counter",
+        "@fantasi/damage-number",
+        "@fantasi/glyph",
+        "@fantasi/hotbar",
+        "@fantasi/loot-drop",
+        "@fantasi/mini-map",
+        "@fantasi/party-frame",
+        "@fantasi/resource-bar",
+        "@fantasi/scene"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/battle-screen.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/battle-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-screen",
+      "type": "registry:block",
+      "title": "Karakter",
+      "description": "Ganti karakter, lihat atribut, atur perlengkapan, dan nyalakan rasi bintang.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/fx",
+        "@fantasi/sfx",
+        "@fantasi/attribute-radar",
+        "@fantasi/button",
+        "@fantasi/constellation",
+        "@fantasi/ember-field",
+        "@fantasi/equipment-doll",
+        "@fantasi/glyph",
+        "@fantasi/magic-circle",
+        "@fantasi/portrait",
+        "@fantasi/resource-bar",
+        "@fantasi/scene"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/hero-screen.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/hero-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bag-screen",
+      "type": "registry:block",
+      "title": "Tas",
+      "description": "Tas dengan kategori, kisi barang bergradasi kelangkaan, dan kartu detail.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/fx",
+        "@fantasi/button",
+        "@fantasi/coin-purse",
+        "@fantasi/glyph",
+        "@fantasi/inventory",
+        "@fantasi/item-card",
+        "@fantasi/rarity-badge",
+        "@fantasi/scene"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/bag-screen.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/bag-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shop-screen",
+      "type": "registry:block",
+      "title": "Toko",
+      "description": "Lapak dengan penjual yang mengomentari belanjaanmu.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/fx",
+        "@fantasi/coin-purse",
+        "@fantasi/dialogue-box",
+        "@fantasi/glyph",
+        "@fantasi/merchant-stall",
+        "@fantasi/portrait",
+        "@fantasi/scene"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/shop-screen.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/shop-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "map-screen",
+      "type": "registry:block",
+      "title": "Peta Dunia",
+      "description": "Peta, kompas, dan misi. Pilih tujuan lalu berangkat.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/fx",
+        "@fantasi/sfx",
+        "@fantasi/button",
+        "@fantasi/chapter-title",
+        "@fantasi/compass-bar",
+        "@fantasi/glyph",
+        "@fantasi/quest-log",
+        "@fantasi/scene",
+        "@fantasi/world-map"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/map-screen.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/map-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "story-screen",
+      "type": "registry:block",
+      "title": "Percakapan",
+      "description": "Percakapan sinematik dengan pilihan jawaban bercabang.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/fx",
+        "@fantasi/dialogue-box",
+        "@fantasi/ember-field",
+        "@fantasi/ribbon-banner",
+        "@fantasi/scene"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/story-screen.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/story-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "summon-screen",
+      "type": "registry:block",
+      "title": "Panggilan Bintang",
+      "description": "Ritual memanggil hadiah dengan mata uang pura-pura: bintang jatuh, kartu terbuka.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/fx",
+        "@fantasi/sfx",
+        "@fantasi/button",
+        "@fantasi/ember-field",
+        "@fantasi/glyph",
+        "@fantasi/rarity-badge",
+        "@fantasi/scene"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/summon-screen.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/summon-screen.tsx"
         }
       ]
     }

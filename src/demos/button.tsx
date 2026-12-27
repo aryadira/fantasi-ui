@@ -4,7 +4,7 @@ import { Button } from "@/components/fantasi/button"
 export default function ButtonDemo() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-3">
-      <Button>Mulai petualangan</Button>
+      <Button seal={<Glyph name="star" />}>Mulai petualangan</Button>
       <Button variant="vermilion">
         <Glyph name="flame" /> Bakar desa
       </Button>
