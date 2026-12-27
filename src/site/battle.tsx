@@ -1,6 +1,5 @@
 import * as React from "react"
-import { Flame } from "lucide-react"
-
+import { Glyph } from "@/components/fantasi/glyph"
 import { Button } from "@/components/fantasi/button"
 import { D20 } from "@/components/fantasi/d20"
 import { ResourceBar } from "@/components/fantasi/resource-bar"
@@ -80,7 +79,7 @@ export function Battle() {
               disabled={over || state.slots === 0}
               onCast={() => dispatch({ type: "fire", damage: 8 + d(6), bite: d(4) })}
             >
-              <Flame />
+              <Glyph name="flame" />
             </SpellButton>
             <SpellSlots label="Slot mantra tersisa" total={3} value={state.slots} readOnly />
           </div>

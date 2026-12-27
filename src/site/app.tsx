@@ -6,9 +6,9 @@ import { Divider } from "@/components/fantasi/divider"
 import { SoundToggle } from "@/components/fantasi/sound-toggle"
 import { TorchSwitch } from "@/components/fantasi/torch-switch"
 import { cn } from "@/lib/utils"
-import manifest from "../../scripts/components.json"
 
 import { Battle } from "./battle"
+import { demos, items as manifest, sources } from "./catalog"
 import { RealmPicker, realms } from "./realm-picker"
 import { Soundboard } from "./soundboard"
 
@@ -19,15 +19,6 @@ const REGISTRY = `{
   }
 }`
 
-const demos = import.meta.glob<React.ComponentType>("../demos/*.tsx", {
-  eager: true,
-  import: "default",
-})
-const sources = import.meta.glob<string>("../demos/*.tsx", {
-  eager: true,
-  import: "default",
-  query: "?raw",
-})
 const groups = [...new Set(manifest.map((item) => item.group))]
 
 function CopyButton({ text, label }: { text: string; label: string }) {
@@ -67,8 +58,7 @@ function Code({ children, className }: { children: string; className?: string })
 
 function Example({ item }: { item: (typeof manifest)[number] }) {
   const [showCode, setShowCode] = React.useState(false)
-  const path = `../demos/${item.name}.tsx`
-  const Demo = demos[path]
+  const Demo = demos[item.name]
   const command = `npx shadcn@latest add @fantasi/${item.name}`
 
   return (
@@ -85,7 +75,7 @@ function Example({ item }: { item: (typeof manifest)[number] }) {
         </Button>
       </div>
       {showCode ? (
-        <Code className="mt-4">{sources[path].trim()}</Code>
+        <Code className="mt-4">{sources[item.name].trim()}</Code>
       ) : (
         <div className="mt-4 flex min-h-72 items-center justify-center border border-border px-4 py-10 sm:px-8">
           <Demo />

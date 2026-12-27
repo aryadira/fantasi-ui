@@ -3,6 +3,12 @@
 
 :root {
   --realm-voice: manuscript;
+  --realm-sheen: linear-gradient(105deg, #fff0 18%, rgb(255 246 205 / 0.55) 36%, #fff0 50%, #fff0 68%, rgb(255 246 205 / 0.35) 82%, #fff0), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.07'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  --realm-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='5' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.07'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  --realm-panel: radial-gradient(90% 70% at 12% 0%, rgb(255 244 205 / 0.16), #fff0), radial-gradient(60% 50% at 100% 100%, rgb(110 70 20 / 0.12), #fff0), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02' numOctaves='5' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.07'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  --realm-lit: 0.5;
+  --realm-shade: 0.24;
+  --realm-glow: var(--gold);
   --realm-font-display: "Grenze Gotisch Variable", "Iowan Old Style", Georgia, serif;
   --realm-font-body: "Grenze", "Iowan Old Style", Georgia, serif;
   --realm-scoop: 1;
@@ -128,12 +134,28 @@
   --animate-fantasi-wave: fantasi-wave calc(3.2s * var(--realm-tempo, 1)) linear infinite;
   --animate-fantasi-bubble: fantasi-bubble calc(2.8s * var(--realm-tempo, 1)) ease-in infinite;
   --animate-fantasi-flame: fantasi-flame calc(900ms * var(--realm-tempo, 1)) ease-in-out infinite alternate;
+  --animate-fantasi-float: fantasi-float calc(3.6s * var(--realm-tempo, 1)) ease-in-out infinite alternate;
+  --animate-fantasi-sway: fantasi-sway calc(2.8s * var(--realm-tempo, 1)) ease-in-out infinite alternate;
+  --animate-fantasi-turn: fantasi-turn calc(24s * var(--realm-tempo, 1)) linear infinite;
+  --animate-fantasi-glow: fantasi-glow calc(1.8s * var(--realm-tempo, 1)) ease-in-out infinite alternate;
+  --animate-fantasi-rise: fantasi-rise calc(2.6s * var(--realm-tempo, 1)) ease-out infinite;
+  --animate-fantasi-twinkle: fantasi-twinkle calc(2.2s * var(--realm-tempo, 1)) ease-in-out infinite alternate;
+  --animate-fantasi-arrive: fantasi-arrive calc(420ms * var(--realm-tempo, 1)) cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-fantasi-leave: fantasi-leave calc(200ms * var(--realm-tempo, 1)) ease-in both;
+  --animate-fantasi-unfurl: fantasi-unfurl calc(520ms * var(--realm-tempo, 1)) cubic-bezier(0.2, 1.1, 0.4, 1) both;
+  --animate-fantasi-gleam: fantasi-gleam calc(5s * var(--realm-tempo, 1)) ease-in-out infinite;
   --animate-fantasi-cooldown: fantasi-cooldown 3s linear forwards;
 }
 [data-realm="manuscript"] {
   font-family: var(--realm-font-body);
   font-synthesis-weight: none;
   --realm-voice: manuscript;
+  --realm-sheen: linear-gradient(105deg, #fff0 18%, rgb(255 246 205 / 0.55) 36%, #fff0 50%, #fff0 68%, rgb(255 246 205 / 0.35) 82%, #fff0), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.07'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  --realm-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='5' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.07'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  --realm-panel: radial-gradient(90% 70% at 12% 0%, rgb(255 244 205 / 0.16), #fff0), radial-gradient(60% 50% at 100% 100%, rgb(110 70 20 / 0.12), #fff0), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02' numOctaves='5' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.07'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  --realm-lit: 0.5;
+  --realm-shade: 0.24;
+  --realm-glow: var(--gold);
   --realm-font-display: "Grenze Gotisch Variable", "Iowan Old Style", Georgia, serif;
   --realm-font-body: "Grenze", "Iowan Old Style", Georgia, serif;
   --realm-scoop: 1;
@@ -225,6 +247,12 @@
   font-family: var(--realm-font-body);
   font-synthesis-weight: none;
   --realm-voice: epic;
+  --realm-sheen: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.1) 0 1px, #fff0 1px 3px), linear-gradient(180deg, rgb(255 255 255 / 0.6), #fff0 46%, rgb(0 0 0 / 0.05) 50%, rgb(255 255 255 / 0.25));
+  --realm-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.4' numOctaves='5' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.05'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  --realm-panel: linear-gradient(0deg, rgb(190 215 205 / 0.14), #fff0 55%), radial-gradient(80% 60% at 50% 0%, rgb(255 255 255 / 0.12), #fff0), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.014 0.03' numOctaves='5' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.06'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  --realm-lit: 0.55;
+  --realm-shade: 0.2;
+  --realm-glow: var(--metal);
   --realm-font-display: "Uncial Antiqua", "Iowan Old Style", Georgia, serif;
   --realm-font-body: "Alegreya Variable", "Iowan Old Style", Georgia, serif;
   --realm-scoop: 0;
@@ -316,6 +344,12 @@
   font-family: var(--realm-font-body);
   font-synthesis-weight: none;
   --realm-voice: celestial;
+  --realm-sheen: radial-gradient(120% 90% at 28% 0%, rgb(255 255 255 / 0.75), #fff0 62%), linear-gradient(100deg, rgb(255 180 215 / 0.24), rgb(160 215 255 / 0.32));
+  --realm-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' seed='6' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.03'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  --realm-panel: radial-gradient(90% 60% at 20% 0%, rgb(255 255 255 / 0.2), #fff0), radial-gradient(70% 60% at 100% 100%, rgb(150 190 255 / 0.16), #fff0), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23fff' opacity='.4'%3E%3Cpath transform='translate(20 26) scale(.8)' d='M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z'/%3E%3Cpath transform='translate(112 14) scale(.45)' d='M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z'/%3E%3Cpath transform='translate(74 88) scale(.6)' d='M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z'/%3E%3Cpath transform='translate(136 120) scale(.9)' d='M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z'/%3E%3Ccircle cx='50' cy='60' r='1'/%3E%3Ccircle cx='130' cy='66' r='1'/%3E%3Ccircle cx='30' cy='128' r='1.2'/%3E%3Ccircle cx='96' cy='144' r='.8'/%3E%3C/g%3E%3C/svg%3E");
+  --realm-lit: 0.75;
+  --realm-shade: 0.13;
+  --realm-glow: var(--gold);
   --realm-font-display: "Philosopher", "Trebuchet MS", sans-serif;
   --realm-font-body: "Nunito Variable", "Trebuchet MS", sans-serif;
   --realm-scoop: 0;
@@ -407,6 +441,12 @@
   font-family: var(--realm-font-body);
   font-synthesis-weight: none;
   --realm-voice: grim;
+  --realm-sheen: linear-gradient(168deg, rgb(255 226 170 / 0.3), #fff0 42%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='4' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.12'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  --realm-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.32' numOctaves='5' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.075'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  --realm-panel: radial-gradient(75% 65% at 50% 0%, rgb(190 90 40 / 0.1), #fff0), radial-gradient(130% 110% at 50% 40%, #fff0 55%, rgb(0 0 0 / 0.3)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.05 0.09' numOctaves='5' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.035'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  --realm-lit: 0.22;
+  --realm-shade: 0.5;
+  --realm-glow: var(--vermilion);
   --realm-font-display: "Metamorphous", "Palatino Linotype", Palatino, serif;
   --realm-font-body: "Spectral", "Palatino Linotype", Palatino, serif;
   --realm-scoop: 0;
@@ -494,10 +534,83 @@
   --ink: #0f0d0b;
   --wood: #3f2f22;
 }
+@utility mat-metal {
+  background-image: var(--realm-sheen);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / var(--realm-lit, 0.5)), inset 0 -2px 0 rgb(0 0 0 / var(--realm-shade, 0.24));
+}
+@utility notch-metal {
+  &::before {
+    background-image: var(--realm-sheen);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / var(--realm-lit, 0.5)), inset 0 -2px 0 rgb(0 0 0 / var(--realm-shade, 0.24));
+  }
+}
+@utility mat-enamel {
+  background-image: linear-gradient(#0000 35%, rgb(0 0 0 / 0.24)), var(--realm-grain);
+  box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.38), inset 0 -2px 0 rgb(0 0 0 / var(--realm-shade, 0.24));
+}
+@utility notch-enamel {
+  &::before {
+    background-image: linear-gradient(#0000 35%, rgb(0 0 0 / 0.24)), var(--realm-grain);
+    box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.38), inset 0 -2px 0 rgb(0 0 0 / var(--realm-shade, 0.24));
+  }
+}
+@utility mat-stone {
+  background-image: linear-gradient(160deg, rgb(255 255 255 / 0.12), #0000 45%, rgb(0 0 0 / 0.14)), var(--realm-grain);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.2), inset 0 -4px 0 rgb(0 0 0 / var(--realm-shade, 0.24));
+}
+@utility notch-stone {
+  &::before {
+    background-image: linear-gradient(160deg, rgb(255 255 255 / 0.12), #0000 45%, rgb(0 0 0 / 0.14)), var(--realm-grain);
+    box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.2), inset 0 -4px 0 rgb(0 0 0 / var(--realm-shade, 0.24));
+  }
+}
+@utility mat-panel {
+  background-image: var(--realm-panel);
+}
+@utility notch-panel {
+  &::before {
+    background-image: var(--realm-panel);
+  }
+}
+@utility mat-wood {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.22' numOctaves='4' seed='12' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.16'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.14), inset 0 -4px 0 rgb(0 0 0 / 0.28);
+}
+@utility notch-wood {
+  &::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.22' numOctaves='4' seed='12' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.16'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+    box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.14), inset 0 -4px 0 rgb(0 0 0 / 0.28);
+  }
+}
+@utility mat-pit {
+  background-image: linear-gradient(rgb(0 0 0 / 0.18), #0000 60%);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.38), inset 0 -1px 0 rgb(255 255 255 / 0.14);
+}
+@utility notch-pit {
+  &::before {
+    background-image: linear-gradient(rgb(0 0 0 / 0.18), #0000 60%);
+    box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.38), inset 0 -1px 0 rgb(255 255 255 / 0.14);
+  }
+}
+@utility realm-gleam {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--gleam-x, 50%) var(--gleam-y, 50%), color-mix(in oklab, var(--realm-glow) 45%, #fff8), #fff0 45%);
+    mix-blend-mode: soft-light;
+    opacity: 0;
+    transition: opacity 250ms;
+  }
+  &:hover::after {
+    opacity: 1;
+  }
+}
 @utility notch {
   position: relative;
   isolation: isolate;
-  background: var(--edge, currentColor);
+  background-color: var(--edge, currentColor);
   border-radius: min(calc(var(--notch, 8px) * var(--realm-round-a, 0)), var(--realm-round-max, 999px)) min(calc(var(--notch, 8px) * var(--realm-round-b, 0)), var(--realm-round-max, 999px));
   clip-path: polygon(calc(var(--notch, 8px) * var(--realm-cut-a, 0)) 0, calc(100% - calc(var(--notch, 8px) * var(--realm-cut-b, 0))) 0, 100% calc(var(--notch, 8px) * var(--realm-cut-b, 0)), 100% calc(100% - calc(var(--notch, 8px) * var(--realm-cut-a, 0))), calc(100% - calc(var(--notch, 8px) * var(--realm-cut-a, 0))) 100%, calc(var(--notch, 8px) * var(--realm-cut-b, 0)) 100%, 0 calc(100% - calc(var(--notch, 8px) * var(--realm-cut-b, 0))), 0 calc(var(--notch, 8px) * var(--realm-cut-a, 0)));
   mask: radial-gradient(circle at 0 0, #0000 calc(var(--notch, 8px) * var(--realm-scoop, 1)), #000 calc((var(--notch, 8px) + 0.6px) * var(--realm-scoop, 1))) 0 0 / 51% 51% no-repeat, radial-gradient(circle at 100% 0, #0000 calc(var(--notch, 8px) * var(--realm-scoop, 1)), #000 calc((var(--notch, 8px) + 0.6px) * var(--realm-scoop, 1))) 100% 0 / 51% 51% no-repeat, radial-gradient(circle at 0 100%, #0000 calc(var(--notch, 8px) * var(--realm-scoop, 1)), #000 calc((var(--notch, 8px) + 0.6px) * var(--realm-scoop, 1))) 0 100% / 51% 51% no-repeat, radial-gradient(circle at 100% 100%, #0000 calc(var(--notch, 8px) * var(--realm-scoop, 1)), #000 calc((var(--notch, 8px) + 0.6px) * var(--realm-scoop, 1))) 100% 100% / 51% 51% no-repeat;
@@ -506,7 +619,7 @@
     position: absolute;
     inset: var(--edge-w, 1px);
     z-index: -1;
-    background: var(--fill, transparent);
+    background-color: var(--fill, transparent);
     border-radius: max(0px, calc(min(calc(var(--notch, 8px) * var(--realm-round-a, 0)), var(--realm-round-max, 999px)) - var(--edge-w, 1px))) max(0px, calc(min(calc(var(--notch, 8px) * var(--realm-round-b, 0)), var(--realm-round-max, 999px)) - var(--edge-w, 1px)));
     clip-path: polygon(calc(var(--notch, 8px) * var(--realm-cut-a, 0)) 0, calc(100% - calc(var(--notch, 8px) * var(--realm-cut-b, 0))) 0, 100% calc(var(--notch, 8px) * var(--realm-cut-b, 0)), 100% calc(100% - calc(var(--notch, 8px) * var(--realm-cut-a, 0))), calc(100% - calc(var(--notch, 8px) * var(--realm-cut-a, 0))) 100%, calc(var(--notch, 8px) * var(--realm-cut-b, 0)) 100%, 0 calc(100% - calc(var(--notch, 8px) * var(--realm-cut-b, 0))), 0 calc(var(--notch, 8px) * var(--realm-cut-a, 0)));
     mask: radial-gradient(circle at 0 0, #0000 calc(var(--notch, 8px) * var(--realm-scoop, 1)), #000 calc((var(--notch, 8px) + 0.6px) * var(--realm-scoop, 1))) 0 0 / 51% 51% no-repeat, radial-gradient(circle at 100% 0, #0000 calc(var(--notch, 8px) * var(--realm-scoop, 1)), #000 calc((var(--notch, 8px) + 0.6px) * var(--realm-scoop, 1))) 100% 0 / 51% 51% no-repeat, radial-gradient(circle at 0 100%, #0000 calc(var(--notch, 8px) * var(--realm-scoop, 1)), #000 calc((var(--notch, 8px) + 0.6px) * var(--realm-scoop, 1))) 0 100% / 51% 51% no-repeat, radial-gradient(circle at 100% 100%, #0000 calc(var(--notch, 8px) * var(--realm-scoop, 1)), #000 calc((var(--notch, 8px) + 0.6px) * var(--realm-scoop, 1))) 100% 100% / 51% 51% no-repeat;
@@ -553,5 +666,97 @@
 @keyframes fantasi-cooldown {
   to {
     stroke-dashoffset: -1;
+  }
+}
+@keyframes fantasi-float {
+  from {
+    translate: 0 3px;
+  }
+  to {
+    translate: 0 -5px;
+  }
+}
+@keyframes fantasi-sway {
+  from {
+    rotate: -2.5deg;
+  }
+  to {
+    rotate: 2.5deg;
+  }
+}
+@keyframes fantasi-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes fantasi-glow {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes fantasi-rise {
+  0% {
+    translate: 0 0;
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    translate: 0 -36px;
+    opacity: 0;
+  }
+}
+@keyframes fantasi-twinkle {
+  from {
+    scale: 0.5;
+    opacity: 0.2;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+@keyframes fantasi-arrive {
+  from {
+    opacity: 0;
+    scale: 0.86;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+@keyframes fantasi-leave {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+@keyframes fantasi-unfurl {
+  from {
+    clip-path: inset(0 0 100% 0);
+    translate: 0 -8px;
+  }
+  to {
+    clip-path: inset(0 -20% -20% -20%);
+    translate: 0 0;
+  }
+}
+@keyframes fantasi-gleam {
+  0%, 55% {
+    background-position: 160% 0;
+  }
+  85%, 100% {
+    background-position: -60% 0;
   }
 }

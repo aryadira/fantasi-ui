@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { playFx, pop } from "@/lib/fantasi-fx"
 import { playSfx } from "@/lib/fantasi-sfx"
 import { cn } from "@/lib/utils"
 
@@ -27,17 +28,26 @@ function SpellSlots({
   function toggle(index: number, element: Element) {
     const next = index < value ? index : index + 1
     playSfx(next > value ? "restore" : "spend", element)
+    playFx(next > value ? "motes" : "sparks", element, { color: "lapis-ink", amount: 0.6 })
+    pop(element, 0.2)
     setInnerValue(next)
     onValueChange?.(next)
   }
 
   const gem = (filled: boolean) => (
-    <span aria-hidden className="relative block size-7">
-      <span className="realm-pip absolute inset-0 bg-lapis-ink" />
-      <span className="realm-pip absolute inset-[2.5px] bg-muted" />
+    <span
+      aria-hidden
+      className={cn(
+        "relative block transition-[filter] duration-500",
+        filled && "drop-shadow-[0_0_6px_var(--lapis-ink)]",
+        "size-9"
+      )}
+    >
+      <span className="realm-pip absolute inset-0 bg-metal bg-(image:--realm-sheen)" />
+      <span className="realm-pip absolute inset-[3px] bg-[color-mix(in_oklab,var(--ink)_80%,var(--lapis))]" />
       <span
         className={cn(
-          "realm-pip absolute inset-[4px] bg-lapis bg-[linear-gradient(rgb(255_255_255/0.3)_50%,transparent_50%)] transition-[scale,opacity] duration-300 ease-out motion-reduce:transition-none",
+          "realm-pip absolute inset-[4.5px] bg-lapis bg-[linear-gradient(135deg,rgb(255_255_255/0.75)_0_30%,rgb(255_255_255/0.2)_30%_50%,rgb(0_0_0/0.12)_50%_72%,rgb(0_0_0/0.4)_72%)] transition-[scale,opacity] duration-300 ease-out motion-reduce:transition-none",
           filled ? "scale-100 opacity-100" : "scale-0 opacity-0"
         )}
       />

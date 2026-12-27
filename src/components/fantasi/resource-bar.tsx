@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { playFx, shake } from "@/lib/fantasi-fx"
 import { playSfx } from "@/lib/fantasi-sfx"
 import { cn } from "@/lib/utils"
 
@@ -9,6 +10,8 @@ const tones = {
   stamina: "bg-verdigris",
   xp: "bg-gold",
 }
+
+const pigments = { health: "vermilion", mana: "lapis", stamina: "verdigris", xp: "gold" }
 
 function ResourceBar({
   label,
@@ -33,13 +36,20 @@ function ResourceBar({
   const previous = React.useRef(value)
 
   React.useEffect(() => {
-    if (sound && value !== previous.current)
-      playSfx(value > previous.current ? "heal" : "hit", bar.current, { auto: true })
+    if (value !== previous.current && bar.current) {
+      const gained = value > previous.current
+      if (sound) playSfx(gained ? "heal" : "hit", bar.current, { auto: true })
+      const box = bar.current.getBoundingClientRect()
+      const at = { x: box.left + box.width * Math.min(Math.max(value / max, 0), 1), y: box.top + box.height / 2 }
+      playFx(gained ? "motes" : "sparks", bar.current, { color: pigments[tone], amount: 0.8, at })
+      if (!gained) shake(bar.current, 4)
+    }
     previous.current = value
-  }, [sound, value])
+  }, [max, sound, tone, value])
 
   const labelId = React.useId()
   const amount = Math.min(Math.max(value, 0), max)
+  const low = tone === "health" && max > 0 && amount > 0 && amount / max <= 0.25
   const width = `${max > 0 ? (amount / max) * 100 : 0}%`
 
   return (
@@ -59,20 +69,27 @@ function ResourceBar({
         aria-valuemin={0}
         aria-valuemax={max}
         aria-valuenow={amount}
-        className="notch h-5 [--edge-w:2px] [--edge:var(--metal-ink)] [--fill:var(--muted)] [--notch:5px]"
+        className="notch mat-metal notch-pit h-7 [--edge-w:4px] [--edge:var(--metal)] [--fill:var(--muted)] [--notch:7px]"
       >
-        <div className="realm-round absolute inset-[4px] overflow-hidden [--notch:4px]">
+        <div className="realm-round absolute inset-[5px] overflow-hidden [--notch:4px]">
           <div
             className="absolute inset-y-0 left-0 bg-foreground/45 transition-[width] delay-300 duration-700 ease-out motion-reduce:transition-none"
             style={{ width }}
           />
           <div
             className={cn(
-              "absolute inset-y-0 left-0 shadow-[inset_0_3px_0_rgb(255_255_255/0.25)] transition-[width] duration-200 ease-out motion-reduce:transition-none",
+              "absolute inset-y-0 left-0 overflow-hidden shadow-[inset_0_4px_0_rgb(255_255_255/0.28),inset_0_-5px_4px_rgb(0_0_0/0.25),inset_-2px_0_0_rgb(255_255_255/0.6)] transition-[width] duration-200 ease-out motion-reduce:transition-none",
               tones[tone]
             )}
             style={{ width }}
-          />
+          >
+            <span
+              className={cn(
+                "absolute inset-0 animate-fantasi-gleam bg-[linear-gradient(100deg,transparent_30%,rgb(255_255_255/0.45)_50%,transparent_70%)] bg-[length:40%_100%] bg-no-repeat motion-reduce:hidden",
+                low && "animate-fantasi-glow bg-none bg-white/40"
+              )}
+            />
+          </div>
           {segments > 1 ? (
             <div className="absolute inset-0 flex">
               {Array.from({ length: segments }, (_, i) => (

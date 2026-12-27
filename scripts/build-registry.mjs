@@ -1,8 +1,11 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs"
 import { baseTokens, css, manuscript, realms, themeTokens } from "./theme.mjs"
 
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"))
-const items = readJson("scripts/components.json")
+const items = readdirSync("scripts/components")
+  .filter((file) => file.endsWith(".json"))
+  .sort()
+  .flatMap((file) => readJson(`scripts/components/${file}`))
 const realmList = readJson("scripts/realms.json")
 
 const custom = (object) =>
@@ -121,6 +124,15 @@ const registry = {
       description: "Synthesized sound effects with a different voice for every realm. No audio files.",
       files: [
         { path: "src/lib/fantasi-sfx.ts", type: "registry:lib", target: "lib/fantasi-sfx.ts" },
+      ],
+    },
+    {
+      name: "fx",
+      type: "registry:lib",
+      title: "Fantasi effects",
+      description: "Particles, shakes and pointer light, styled by the realm around the element.",
+      files: [
+        { path: "src/lib/fantasi-fx.ts", type: "registry:lib", target: "lib/fantasi-fx.ts" },
       ],
     },
     ...items.map(({ name, title, description, dependencies = [], uses = [] }) => ({

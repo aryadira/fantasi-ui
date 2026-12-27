@@ -18,6 +18,7 @@ function Illuminated({
   tone?: keyof typeof tones
   children: string
 }) {
+  const leaf = React.useId()
   const [initial = "", ...rest] = Array.from(children)
 
   return (
@@ -28,10 +29,16 @@ function Illuminated({
     >
       <span className="sr-only">{children}</span>
       <span aria-hidden>
-        <svg viewBox="0 0 96 96" className="float-left mr-4 mt-1.5 size-24">
-          <rect width="96" height="96" className="fill-gold" />
+        <svg viewBox="0 0 96 96" className="float-left mr-4 mt-1.5 size-28 drop-shadow-[0_3px_4px_rgb(0_0_0/0.3)]">
+          <linearGradient id={leaf} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="var(--gold)" />
+            <stop offset="0.35" stopColor="color-mix(in oklab, var(--gold) 45%, white)" />
+            <stop offset="0.55" stopColor="var(--gold)" />
+            <stop offset="1" stopColor="color-mix(in oklab, var(--gold) 70%, black)" />
+          </linearGradient>
+          <rect width="96" height="96" fill={`url(#${leaf})`} />
           <rect x="5" y="5" width="86" height="86" className={tones[tone]} />
-          <g className="fill-none stroke-gold" strokeWidth="1.6" strokeLinecap="round" opacity="0.8">
+          <g fill="none" stroke={`url(#${leaf})`} strokeWidth="1.8" strokeLinecap="round">
             <path d="M9 87C9 60 11 38 22 26s20-8 18 0-13 6-10-1" />
             <path d="M87 9c0 27-2 49-13 61s-20 8-18 0 13-6 10 1" />
             <path d="M9 87c22 0 34 0 44-7M87 9C65 9 53 9 43 16" />

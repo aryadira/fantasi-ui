@@ -5,11 +5,11 @@ import { playSfx } from "@/lib/fantasi-sfx"
 import { cn } from "@/lib/utils"
 
 const tones = {
-  vermilion: "bg-vermilion text-white",
-  verdigris: "bg-verdigris text-white",
-  lapis: "bg-lapis text-white",
-  amethyst: "bg-amethyst text-white",
-  gold: "bg-gold text-ink",
+  vermilion: "mat-enamel bg-vermilion text-white",
+  verdigris: "mat-enamel bg-verdigris text-white",
+  lapis: "mat-enamel bg-lapis text-white",
+  amethyst: "mat-enamel bg-amethyst text-white",
+  gold: "mat-metal bg-gold text-ink",
 }
 
 function GrimoireTabs({
@@ -30,7 +30,7 @@ function GrimoireTabs({
       }}
       data-slot="fantasi-grimoire-tabs"
       className={cn(
-        "realm-round relative w-full border border-border border-t-4 border-t-wood bg-card text-card-foreground [--notch:5px] shadow-[4px_4px_0_var(--muted),5px_5px_0_var(--border)]",
+        "realm-round mat-panel relative w-full border border-border bg-card text-card-foreground [--notch:5px] shadow-[0_-7px_0_var(--wood),3px_3px_0_var(--muted),4px_4px_0_var(--border),7px_7px_0_var(--muted),8px_8px_0_var(--border),12px_12px_0_var(--wood),12px_18px_24px_rgb(0_0_0/0.25)]",
         className
       )}
       {...props}
@@ -76,7 +76,7 @@ function GrimoireTabsContent({ className, ...props }: React.ComponentProps<typeo
     <Tabs.Content
       data-slot="fantasi-grimoire-tabs-content"
       className={cn(
-        "px-6 pb-6 pt-3 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+        "origin-top px-6 pb-6 pt-3 outline-none data-[state=active]:animate-fantasi-arrive motion-reduce:animate-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
         className
       )}
       {...props}

@@ -5,11 +5,20 @@ import { cn } from "@/lib/utils"
 type Rarity = "common" | "uncommon" | "rare" | "epic" | "legendary"
 
 const rarities: Record<Rarity, { gems: number; className: string }> = {
-  common: { gems: 1, className: "bg-foreground/15 text-foreground" },
-  uncommon: { gems: 2, className: "bg-verdigris text-white" },
-  rare: { gems: 3, className: "bg-lapis text-white" },
-  epic: { gems: 4, className: "bg-amethyst text-white" },
-  legendary: { gems: 5, className: "bg-gold text-ink" },
+  common: { gems: 1, className: "mat-stone bg-[color-mix(in_oklab,var(--foreground)_20%,var(--card))] text-foreground" },
+  uncommon: { gems: 2, className: "mat-enamel bg-verdigris text-white" },
+  rare: { gems: 3, className: "mat-enamel bg-lapis text-white" },
+  epic: { gems: 4, className: "mat-enamel bg-amethyst text-white" },
+  legendary: { gems: 5, className: "mat-metal bg-gold text-ink" },
+}
+
+/** The pigment variable for each rarity, for glows and particles. */
+const rarityPigment: Record<Rarity, string> = {
+  common: "muted-foreground",
+  uncommon: "verdigris-ink",
+  rare: "lapis-ink",
+  epic: "amethyst-ink",
+  legendary: "gold",
 }
 
 /** Text and border colors matching each rarity, for use in other components. */
@@ -34,7 +43,7 @@ function RarityBadge({
       data-slot="fantasi-rarity-badge"
       data-rarity={rarity}
       className={cn(
-        "realm-round inline-flex h-6 items-center gap-1.5 whitespace-nowrap px-3.5 text-sm font-semibold capitalize leading-none [--notch:5px] [clip-path:polygon(var(--realm-point,9px)_0,calc(100%-var(--realm-point,9px))_0,100%_50%,calc(100%-var(--realm-point,9px))_100%,var(--realm-point,9px)_100%,0_50%)]",
+        "realm-round relative isolate inline-flex h-7 items-center gap-1.5 whitespace-nowrap px-3.5 text-sm font-semibold capitalize leading-none [--notch:5px] [clip-path:polygon(var(--realm-point,9px)_0,calc(100%-var(--realm-point,9px))_0,100%_50%,calc(100%-var(--realm-point,9px))_100%,var(--realm-point,9px)_100%,0_50%)]",
         tone,
         className
       )}
@@ -45,9 +54,15 @@ function RarityBadge({
           <span key={i} className="realm-pip size-2 bg-current" />
         ))}
       </span>
+      {rarity === "legendary" ? (
+        <span
+          aria-hidden
+          className="absolute inset-0 -z-10 animate-fantasi-gleam bg-[linear-gradient(110deg,transparent_35%,rgb(255_255_255/0.85)_50%,transparent_65%)] bg-[length:60%_100%] bg-no-repeat motion-reduce:hidden"
+        />
+      ) : null}
       {children ?? rarity}
     </span>
   )
 }
 
-export { RarityBadge, rarityInk, type Rarity }
+export { RarityBadge, rarityInk, rarityPigment, type Rarity }

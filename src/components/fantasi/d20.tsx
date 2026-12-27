@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { playFx, shake } from "@/lib/fantasi-fx"
 import { playSfx } from "@/lib/fantasi-sfx"
 import { cn } from "@/lib/utils"
 
@@ -55,12 +56,27 @@ function D20({
     setRolling(true)
     setLanded(null)
     setTurns((t) => t + 1)
-    if (!reduced) playSfx("roll", drawing.current)
+    if (!reduced) {
+      playSfx("roll", drawing.current)
+      drawing.current?.parentElement?.animate(
+        [
+          { translate: "0 0", scale: "1" },
+          { translate: "0 -46px", scale: "1.12", offset: 0.35, easing: "ease-in" },
+          { translate: "0 0", scale: "1.06 0.92", offset: 0.68, easing: "ease-out" },
+          { translate: "0 -12px", scale: "1", offset: 0.82, easing: "ease-in" },
+          { translate: "0 0", scale: "1" },
+        ],
+        { duration: ROLL_MS, easing: "ease-out" }
+      )
+    }
     if (!reduced) timers.current.spin = window.setInterval(() => setFace(random()), 70)
     timers.current.land = window.setTimeout(
       () => {
         window.clearInterval(timers.current.spin)
         playSfx(result === 20 ? "crit" : result === 1 ? "fumble" : "land", drawing.current)
+        if (result === 20) playFx("burst", drawing.current, { color: "gold", amount: 1.6 })
+        else if (result === 1) shake(drawing.current, 9)
+        else playFx("puff", drawing.current, { amount: 0.6 })
         setFace(result)
         setLanded(result)
         setRolling(false)
@@ -93,7 +109,7 @@ function D20({
         aria-hidden
         viewBox="0 0 120 120"
         className={cn(
-          "size-full transition-transform ease-[cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none",
+          "size-full overflow-visible drop-shadow-[0_8px_6px_rgb(0_0_0/0.35)] transition-transform ease-[cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none",
           crit ? "fill-gold" : fumble ? "fill-vermilion" : "fill-verdigris"
         )}
         style={{ transform: `rotate(${turns * 720}deg)`, transitionDuration: `${ROLL_MS}ms` }}

@@ -17,10 +17,19 @@ import "./index.css"
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
 
-import { App } from "./site/app"
+const query = new URLSearchParams(location.search)
+const root = createRoot(document.getElementById("root")!)
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>
-)
+if (import.meta.env.DEV && query.has("sheet")) {
+  document.documentElement.dataset.realm = query.get("realm") ?? "manuscript"
+  document.documentElement.classList.toggle("dark", query.get("mode") !== "light")
+  const { Sheet } = await import("./site/sheet")
+  root.render(<Sheet query={query} />)
+} else {
+  const { App } = await import("./site/app")
+  root.render(
+    <StrictMode>
+      <App />
+    </StrictMode>
+  )
+}

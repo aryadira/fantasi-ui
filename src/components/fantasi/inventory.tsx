@@ -1,10 +1,11 @@
 import * as React from "react"
 import { Tooltip } from "radix-ui"
 
+import { playFx, pop } from "@/lib/fantasi-fx"
 import { playSfx } from "@/lib/fantasi-sfx"
 import { cn } from "@/lib/utils"
 import { ItemCard, type ItemStat } from "@/components/fantasi/item-card"
-import { rarityInk, type Rarity } from "@/components/fantasi/rarity-badge"
+import { rarityInk, rarityPigment, type Rarity } from "@/components/fantasi/rarity-badge"
 
 type InventoryItem = {
   id: string
@@ -59,6 +60,8 @@ function Inventory({
     setOver(null)
     if (!item || from === to) return setStatus(text.cancelled)
     playSfx("drop", buttons.current[to])
+    playFx("puff", buttons.current[to], { amount: 0.5 })
+    pop(buttons.current[to])
     const next = [...slots]
     next[from] = slots[to]
     next[to] = item
@@ -133,11 +136,12 @@ function Inventory({
                   setHeld(null)
                   setOver(null)
                 }}
+                style={{ "--pigment": `var(--${rarityPigment[item?.rarity ?? "common"]})` } as React.CSSProperties}
                 className={cn(
-                  "realm-round relative grid aspect-square place-items-center border-2 bg-muted outline-none [--notch:4px] transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&_svg]:size-1/2",
+                  "realm-round relative grid aspect-square place-items-center mat-pit border-2 bg-muted outline-none [--notch:4px] transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&_svg]:size-3/5",
                   item
-                    ? cn("cursor-grab border-current active:cursor-grabbing", rarityInk[item.rarity ?? "common"])
-                    : "border-dashed border-border",
+                    ? cn("cursor-grab border-current bg-[radial-gradient(color-mix(in_oklab,var(--pigment)_50%,var(--muted)),var(--muted)_75%)] transition-[translate] hover:-translate-y-0.5 active:cursor-grabbing", rarityInk[item.rarity ?? "common"])
+                    : "border-border",
                   held !== null && held !== index && "cursor-pointer hover:bg-accent",
                   held === index && "opacity-45",
                   over === index && held !== index && "bg-accent"
@@ -147,7 +151,7 @@ function Inventory({
                 {item?.quantity ? (
                   <span
                     aria-hidden
-                    className="absolute bottom-0.5 right-1 text-sm font-bold tabular-nums leading-none text-foreground"
+                    className="absolute bottom-0.5 right-1 rounded-sm bg-ink/85 px-1 py-0.5 text-xs font-bold tabular-nums leading-none text-white"
                   >
                     {item.quantity}
                   </span>

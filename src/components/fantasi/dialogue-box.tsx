@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { gleam, pop } from "@/lib/fantasi-fx"
 import { playSfx } from "@/lib/fantasi-sfx"
 import { cn } from "@/lib/utils"
 
@@ -39,6 +40,7 @@ function DialogueBox({
   const done = shown >= length
   const last = index >= lines.length - 1
   const paper = React.useRef<HTMLDivElement>(null)
+  const face = React.useRef<HTMLDivElement>(null)
 
   React.useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -57,7 +59,9 @@ function DialogueBox({
   const typed = !done && shown > 0 && shown % 2 === 0 && characters[shown - 1].trim() !== ""
 
   React.useEffect(() => {
-    if (typed) playSfx("type", paper.current, { auto: true })
+    if (!typed) return
+    playSfx("type", paper.current, { auto: true })
+    if (shown % 8 === 0) pop(face.current, 0.05)
   }, [typed, shown])
 
   function advance() {
@@ -79,12 +83,12 @@ function DialogueBox({
       className={cn("relative w-full pt-5", className)}
       {...props}
     >
-      <p className="absolute left-5 top-0 z-10 realm-round bg-metal px-5 py-1 font-display text-2xl font-semibold leading-tight text-ink [--notch:7px] [clip-path:polygon(0_0,100%_0,calc(100%-var(--realm-banner,10px))_50%,100%_100%,0_100%,var(--realm-banner,10px)_50%)]">
+      <p className="mat-metal absolute left-5 top-0 z-10 realm-round bg-metal px-5 py-1 font-display text-2xl font-semibold leading-tight text-ink [--notch:7px] [clip-path:polygon(0_0,100%_0,calc(100%-var(--realm-banner,10px))_50%,100%_100%,0_100%,var(--realm-banner,10px)_50%)]">
         {speaker}
       </p>
-      <div ref={paper} className="notch [--edge-w:2px] [--edge:var(--metal-ink)] [--fill:var(--card)] [--notch:14px]">
+      <div ref={paper} className="notch mat-metal notch-panel [--edge-w:4px] [--edge:var(--metal)] [--fill:var(--card)] [--notch:14px]">
         <div className="flex gap-5 px-6 pb-5 pt-8">
-          {portrait ? <div className="hidden shrink-0 sm:block">{portrait}</div> : null}
+          {portrait ? <div ref={face} className="hidden shrink-0 origin-bottom sm:block">{portrait}</div> : null}
           <div className="min-w-0 flex-1">
             <p className="text-xl leading-snug">
               <span aria-live="polite" className="sr-only">
@@ -102,11 +106,12 @@ function DialogueBox({
                     <li key={choice.value}>
                       <button
                         type="button"
+                        onPointerMove={gleam}
                         onClick={() => {
                           playSfx("choose", paper.current)
                           onChoice?.(choice.value)
                         }}
-                        className="group flex w-full cursor-pointer items-center gap-3 rounded-sm py-1 text-left text-lg font-semibold text-metal-ink outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                        className="group realm-gleam relative flex w-full cursor-pointer items-center gap-3 overflow-hidden rounded-sm border-l-2 border-transparent px-3 py-1.5 text-left text-lg font-semibold text-metal-ink outline-none transition-[padding] duration-200 hover:border-metal hover:bg-accent hover:pl-5 hover:text-foreground focus-visible:pl-5 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
                       >
                         <span
                           aria-hidden
