@@ -34,15 +34,15 @@ function RarityBadge({
       data-slot="fantasi-rarity-badge"
       data-rarity={rarity}
       className={cn(
-        "inline-flex h-6 items-center gap-1.5 whitespace-nowrap px-3.5 text-sm font-semibold capitalize leading-none [clip-path:polygon(9px_0,calc(100%-9px)_0,100%_50%,calc(100%-9px)_100%,9px_100%,0_50%)]",
+        "realm-round inline-flex h-6 items-center gap-1.5 whitespace-nowrap px-3.5 text-sm font-semibold capitalize leading-none [--notch:5px] [clip-path:polygon(var(--realm-point,9px)_0,calc(100%-var(--realm-point,9px))_0,100%_50%,calc(100%-var(--realm-point,9px))_100%,var(--realm-point,9px)_100%,0_50%)]",
         tone,
         className
       )}
       {...props}
     >
-      <span aria-hidden className="flex gap-[3px]">
+      <span aria-hidden className="flex gap-0.5">
         {Array.from({ length: gems }, (_, i) => (
-          <span key={i} className="size-[5px] rotate-45 bg-current" />
+          <span key={i} className="realm-pip size-2 bg-current" />
         ))}
       </span>
       {children ?? rarity}

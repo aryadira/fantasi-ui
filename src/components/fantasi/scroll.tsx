@@ -5,8 +5,8 @@ import { cn } from "@/lib/utils"
 function Rod({ className }: { className?: string }) {
   return (
     <span aria-hidden className={cn("absolute inset-0 -z-10 block", className)}>
-      <span className="absolute inset-y-[22%] left-0 w-3 rounded-l-full bg-gold" />
-      <span className="absolute inset-y-[22%] right-0 w-3 rounded-r-full bg-gold" />
+      <span className="absolute inset-y-[22%] left-0 w-3 rounded-l-full bg-metal" />
+      <span className="absolute inset-y-[22%] right-0 w-3 rounded-r-full bg-metal" />
       <span className="absolute inset-x-2.5 inset-y-0 rounded-[3px] bg-wood shadow-[inset_0_3px_0_rgb(255_255_255/0.14),inset_0_-4px_0_rgb(0_0_0/0.22)]" />
     </span>
   )

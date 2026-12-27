@@ -9,7 +9,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        gilded: "text-ink [--edge:var(--gold-ink)] [--fill:var(--gold)]",
+        gilded: "text-ink [--edge:var(--metal-ink)] [--fill:var(--metal)]",
         vermilion: "text-white [--edge:var(--vermilion-ink)] [--fill:var(--vermilion)]",
         verdigris: "text-white [--edge:var(--verdigris-ink)] [--fill:var(--verdigris)]",
         lapis: "text-white [--edge:var(--lapis-ink)] [--fill:var(--lapis)]",

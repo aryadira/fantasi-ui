@@ -3,13 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Komponen React bergaya manuskrip dan RPG untuk Tailwind CSS dan shadcn CLI." />
+    <meta name="description" content="Komponen React bergaya fantasi dengan empat tema, untuk Tailwind CSS dan shadcn CLI." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>Fantasi UI</title>
     <script>
       try {
         if (localStorage.getItem("fantasi-theme") === "light")
           document.documentElement.classList.remove("dark")
+        document.documentElement.dataset.realm =
+          localStorage.getItem("fantasi-realm") || "manuscript"
       } catch {}
     </script>
   </head>

@@ -16,7 +16,7 @@ function GrimoireTabs({ className, ...props }: React.ComponentProps<typeof Tabs.
     <Tabs.Root
       data-slot="fantasi-grimoire-tabs"
       className={cn(
-        "relative w-full border border-border border-t-4 border-t-wood bg-card text-card-foreground shadow-[4px_4px_0_var(--muted),5px_5px_0_var(--border)]",
+        "realm-round relative w-full border border-border border-t-4 border-t-wood bg-card text-card-foreground [--notch:5px] shadow-[4px_4px_0_var(--muted),5px_5px_0_var(--border)]",
         className
       )}
       {...props}

@@ -70,10 +70,10 @@ function DialogueBox({
       className={cn("relative w-full pt-5", className)}
       {...props}
     >
-      <p className="absolute left-5 top-0 z-10 bg-gold px-5 py-1 font-display text-2xl font-semibold leading-tight text-ink [clip-path:polygon(0_0,100%_0,calc(100%-10px)_50%,100%_100%,0_100%,10px_50%)]">
+      <p className="absolute left-5 top-0 z-10 realm-round bg-metal px-5 py-1 font-display text-2xl font-semibold leading-tight text-ink [--notch:7px] [clip-path:polygon(0_0,100%_0,calc(100%-var(--realm-banner,10px))_50%,100%_100%,0_100%,var(--realm-banner,10px)_50%)]">
         {speaker}
       </p>
-      <div className="notch [--edge-w:2px] [--edge:var(--gold-ink)] [--fill:var(--card)] [--notch:14px]">
+      <div className="notch [--edge-w:2px] [--edge:var(--metal-ink)] [--fill:var(--card)] [--notch:14px]">
         <div className="flex gap-5 px-6 pb-5 pt-8">
           {portrait ? <div className="hidden shrink-0 sm:block">{portrait}</div> : null}
           <div className="min-w-0 flex-1">
@@ -94,11 +94,11 @@ function DialogueBox({
                       <button
                         type="button"
                         onClick={() => onChoice?.(choice.value)}
-                        className="group flex w-full cursor-pointer items-center gap-3 rounded-sm py-1 text-left text-lg font-semibold text-gold-ink outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                        className="group flex w-full cursor-pointer items-center gap-3 rounded-sm py-1 text-left text-lg font-semibold text-metal-ink outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <span
                           aria-hidden
-                          className="size-2 shrink-0 rotate-45 border border-current group-hover:bg-current group-focus-visible:bg-current"
+                          className="realm-pip size-3 shrink-0 bg-current opacity-50 group-hover:opacity-100 group-focus-visible:opacity-100"
                         />
                         {choice.label}
                       </button>

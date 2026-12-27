@@ -95,7 +95,7 @@ function Potion({
           width={shape === "vial" ? 48 : 36}
           height="8"
           rx="2"
-          className="fill-gold stroke-foreground"
+          className="fill-metal stroke-foreground"
           strokeWidth="2"
         />
       </svg>

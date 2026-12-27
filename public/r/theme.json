@@ -2,14 +2,16 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "extends": "none",
   "name": "theme",
-  "title": "Fantasi pigments",
-  "description": "Pigment colors, scooped-corner utility and keyframes used by every component.",
+  "title": "Fantasi foundation",
+  "description": "Pigments, corner shapes, ornaments and keyframes used by every component.",
   "dependencies": [
     "@fontsource-variable/grenze-gotisch"
   ],
   "files": [],
   "cssVars": {
     "theme": {
+      "color-metal": "var(--metal)",
+      "color-metal-ink": "var(--metal-ink)",
       "color-gold": "var(--gold)",
       "color-gold-ink": "var(--gold-ink)",
       "color-vermilion": "var(--vermilion)",
@@ -23,13 +25,32 @@
       "color-vellum": "var(--vellum)",
       "color-ink": "var(--ink)",
       "color-wood": "var(--wood)",
-      "font-display": "\"Grenze Gotisch Variable\", \"Iowan Old Style\", Georgia, serif",
-      "animate-fantasi-wave": "fantasi-wave 3.2s linear infinite",
-      "animate-fantasi-bubble": "fantasi-bubble 2.8s ease-in infinite",
-      "animate-fantasi-flame": "fantasi-flame 900ms ease-in-out infinite alternate",
+      "font-display": "var(--realm-font-display)",
+      "animate-fantasi-wave": "fantasi-wave calc(3.2s * var(--realm-tempo, 1)) linear infinite",
+      "animate-fantasi-bubble": "fantasi-bubble calc(2.8s * var(--realm-tempo, 1)) ease-in infinite",
+      "animate-fantasi-flame": "fantasi-flame calc(900ms * var(--realm-tempo, 1)) ease-in-out infinite alternate",
       "animate-fantasi-cooldown": "fantasi-cooldown 3s linear forwards"
     },
     "light": {
+      "realm-font-display": "\"Grenze Gotisch Variable\", \"Iowan Old Style\", Georgia, serif",
+      "realm-font-body": "\"Grenze\", \"Iowan Old Style\", Georgia, serif",
+      "realm-scoop": "1",
+      "realm-round-a": "0",
+      "realm-round-b": "0",
+      "realm-round-max": "999px",
+      "realm-cut-a": "0",
+      "realm-cut-b": "0",
+      "realm-point": "9px",
+      "realm-banner": "10px",
+      "realm-tempo": "1",
+      "realm-pip": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0l5 5-5 5-5-5z'/%3E%3C/svg%3E\")",
+      "realm-ornament": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0l5 5-5 5-5-5z'/%3E%3C/svg%3E\")",
+      "realm-ornament-size": "10px",
+      "realm-ornament-inset": "-1.5px",
+      "realm-divider": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 16'%3E%3Cpath d='M36 1l8 7-8 7-8-7zM14 5l4 3-4 3-4-3zM58 5l4 3-4 3-4-3zM0 7.5h8v1H0zM20 7.5h6v1h-6zM46 7.5h6v1h-6zM64 7.5h8v1h-8z'/%3E%3C/svg%3E\")",
+      "realm-line-end": "currentColor",
+      "metal": "#d2a036",
+      "metal-ink": "#74500a",
       "gold": "#d2a036",
       "gold-ink": "#74500a",
       "vermilion": "#bf391c",
@@ -45,11 +66,13 @@
       "wood": "#6a4526"
     },
     "dark": {
+      "metal": "#dcae48",
+      "metal-ink": "#e5be67",
       "gold": "#dcae48",
       "gold-ink": "#e5be67",
       "vermilion": "#c8421f",
       "vermilion-ink": "#f38a6f",
-      "verdigris": "#3b8a74",
+      "verdigris": "#35806b",
       "verdigris-ink": "#7bc8b0",
       "lapis": "#4c69c6",
       "lapis-ink": "#9cb0f2",
@@ -66,15 +89,31 @@
       "position": "relative",
       "isolation": "isolate",
       "background": "var(--edge, currentColor)",
-      "mask": "radial-gradient(circle at 0 0, #0000 var(--notch, 8px), #000 calc(var(--notch, 8px) + 0.6px)) 0 0 / 51% 51% no-repeat, radial-gradient(circle at 100% 0, #0000 var(--notch, 8px), #000 calc(var(--notch, 8px) + 0.6px)) 100% 0 / 51% 51% no-repeat, radial-gradient(circle at 0 100%, #0000 var(--notch, 8px), #000 calc(var(--notch, 8px) + 0.6px)) 0 100% / 51% 51% no-repeat, radial-gradient(circle at 100% 100%, #0000 var(--notch, 8px), #000 calc(var(--notch, 8px) + 0.6px)) 100% 100% / 51% 51% no-repeat",
+      "border-radius": "min(calc(var(--notch, 8px) * var(--realm-round-a, 0)), var(--realm-round-max, 999px)) min(calc(var(--notch, 8px) * var(--realm-round-b, 0)), var(--realm-round-max, 999px))",
+      "clip-path": "polygon(calc(var(--notch, 8px) * var(--realm-cut-a, 0)) 0, calc(100% - calc(var(--notch, 8px) * var(--realm-cut-b, 0))) 0, 100% calc(var(--notch, 8px) * var(--realm-cut-b, 0)), 100% calc(100% - calc(var(--notch, 8px) * var(--realm-cut-a, 0))), calc(100% - calc(var(--notch, 8px) * var(--realm-cut-a, 0))) 100%, calc(var(--notch, 8px) * var(--realm-cut-b, 0)) 100%, 0 calc(100% - calc(var(--notch, 8px) * var(--realm-cut-b, 0))), 0 calc(var(--notch, 8px) * var(--realm-cut-a, 0)))",
+      "mask": "radial-gradient(circle at 0 0, #0000 calc(var(--notch, 8px) * var(--realm-scoop, 1)), #000 calc((var(--notch, 8px) + 0.6px) * var(--realm-scoop, 1))) 0 0 / 51% 51% no-repeat, radial-gradient(circle at 100% 0, #0000 calc(var(--notch, 8px) * var(--realm-scoop, 1)), #000 calc((var(--notch, 8px) + 0.6px) * var(--realm-scoop, 1))) 100% 0 / 51% 51% no-repeat, radial-gradient(circle at 0 100%, #0000 calc(var(--notch, 8px) * var(--realm-scoop, 1)), #000 calc((var(--notch, 8px) + 0.6px) * var(--realm-scoop, 1))) 0 100% / 51% 51% no-repeat, radial-gradient(circle at 100% 100%, #0000 calc(var(--notch, 8px) * var(--realm-scoop, 1)), #000 calc((var(--notch, 8px) + 0.6px) * var(--realm-scoop, 1))) 100% 100% / 51% 51% no-repeat",
       "&::before": {
         "content": "\"\"",
         "position": "absolute",
         "inset": "var(--edge-w, 1px)",
         "z-index": "-1",
         "background": "var(--fill, transparent)",
-        "mask": "radial-gradient(circle at 0 0, #0000 var(--notch, 8px), #000 calc(var(--notch, 8px) + 0.6px)) 0 0 / 51% 51% no-repeat, radial-gradient(circle at 100% 0, #0000 var(--notch, 8px), #000 calc(var(--notch, 8px) + 0.6px)) 100% 0 / 51% 51% no-repeat, radial-gradient(circle at 0 100%, #0000 var(--notch, 8px), #000 calc(var(--notch, 8px) + 0.6px)) 0 100% / 51% 51% no-repeat, radial-gradient(circle at 100% 100%, #0000 var(--notch, 8px), #000 calc(var(--notch, 8px) + 0.6px)) 100% 100% / 51% 51% no-repeat"
+        "border-radius": "max(0px, calc(min(calc(var(--notch, 8px) * var(--realm-round-a, 0)), var(--realm-round-max, 999px)) - var(--edge-w, 1px))) max(0px, calc(min(calc(var(--notch, 8px) * var(--realm-round-b, 0)), var(--realm-round-max, 999px)) - var(--edge-w, 1px)))",
+        "clip-path": "polygon(calc(var(--notch, 8px) * var(--realm-cut-a, 0)) 0, calc(100% - calc(var(--notch, 8px) * var(--realm-cut-b, 0))) 0, 100% calc(var(--notch, 8px) * var(--realm-cut-b, 0)), 100% calc(100% - calc(var(--notch, 8px) * var(--realm-cut-a, 0))), calc(100% - calc(var(--notch, 8px) * var(--realm-cut-a, 0))) 100%, calc(var(--notch, 8px) * var(--realm-cut-b, 0)) 100%, 0 calc(100% - calc(var(--notch, 8px) * var(--realm-cut-b, 0))), 0 calc(var(--notch, 8px) * var(--realm-cut-a, 0)))",
+        "mask": "radial-gradient(circle at 0 0, #0000 calc(var(--notch, 8px) * var(--realm-scoop, 1)), #000 calc((var(--notch, 8px) + 0.6px) * var(--realm-scoop, 1))) 0 0 / 51% 51% no-repeat, radial-gradient(circle at 100% 0, #0000 calc(var(--notch, 8px) * var(--realm-scoop, 1)), #000 calc((var(--notch, 8px) + 0.6px) * var(--realm-scoop, 1))) 100% 0 / 51% 51% no-repeat, radial-gradient(circle at 0 100%, #0000 calc(var(--notch, 8px) * var(--realm-scoop, 1)), #000 calc((var(--notch, 8px) + 0.6px) * var(--realm-scoop, 1))) 0 100% / 51% 51% no-repeat, radial-gradient(circle at 100% 100%, #0000 calc(var(--notch, 8px) * var(--realm-scoop, 1)), #000 calc((var(--notch, 8px) + 0.6px) * var(--realm-scoop, 1))) 100% 100% / 51% 51% no-repeat"
       }
+    },
+    "@utility realm-round": {
+      "border-radius": "min(calc(var(--notch, 8px) * var(--realm-round-a, 0)), var(--realm-round-max, 999px)) min(calc(var(--notch, 8px) * var(--realm-round-b, 0)), var(--realm-round-max, 999px))"
+    },
+    "@utility realm-pip": {
+      "mask": "var(--realm-pip) center / contain no-repeat"
+    },
+    "@utility realm-ornament": {
+      "mask": "var(--realm-ornament) center / contain no-repeat"
+    },
+    "@utility realm-divider": {
+      "mask": "var(--realm-divider) center / contain no-repeat"
     },
     "@keyframes fantasi-wave": {
       "to": {

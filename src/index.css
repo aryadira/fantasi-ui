@@ -1,12 +1,24 @@
 @import "tailwindcss";
 @import "./styles/fantasi.css";
 
-@theme {
-  --font-sans: "Grenze", "Iowan Old Style", Georgia, serif;
+@theme inline {
+  --font-sans: var(--realm-font-body);
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 @layer base {
+  /* Uncial and Romanesque letters run much wider than the other two. */
+  :root {
+    --hero-size: clamp(3.5rem, 8vw, 6rem);
+    --heading-size: clamp(3rem, 6vw, 3.75rem);
+    --brand-size: 1.875rem;
+  }
+  [data-realm="epic"],
+  [data-realm="grim"] {
+    --hero-size: clamp(2.6rem, 5.4vw, 4.25rem);
+    --heading-size: clamp(2.1rem, 5vw, 2.9rem);
+    --brand-size: clamp(1.375rem, 5vw, 1.625rem);
+  }
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
@@ -23,6 +35,7 @@
   body {
     background: var(--background);
     color: var(--foreground);
+    font-family: var(--realm-font-body);
     font-size: 1.125rem;
     line-height: 1.5;
   }

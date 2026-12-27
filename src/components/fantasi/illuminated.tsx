@@ -43,9 +43,9 @@ function Illuminated({
           </g>
           <text
             x="48"
-            y="71"
+            y="68"
             textAnchor="middle"
-            className="fill-[#fbf4dc] font-display text-[74px] font-bold"
+            className="fill-[#fbf4dc] font-display text-[62px] font-bold"
           >
             {initial.toUpperCase()}
           </text>

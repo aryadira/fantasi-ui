@@ -3,10 +3,10 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 const corners = [
-  "left-0 top-0",
-  "right-0 top-0",
-  "bottom-0 left-0",
-  "bottom-0 right-0",
+  "left-(--realm-ornament-inset) top-(--realm-ornament-inset)",
+  "right-(--realm-ornament-inset) top-(--realm-ornament-inset) rotate-90",
+  "bottom-(--realm-ornament-inset) right-(--realm-ornament-inset) rotate-180",
+  "bottom-(--realm-ornament-inset) left-(--realm-ornament-inset) -rotate-90",
 ]
 
 function Frame({ className, children, ...props }: React.ComponentProps<"div">) {
@@ -18,17 +18,17 @@ function Frame({ className, children, ...props }: React.ComponentProps<"div">) {
     >
       <span
         aria-hidden
-        className="notch absolute! inset-0 -z-10 [--edge-w:1.5px] [--edge:var(--gold-ink)] [--fill:var(--card)] [--notch:16px]"
+        className="notch absolute! inset-0 -z-10 [--edge-w:1.5px] [--edge:var(--metal-ink)] [--fill:var(--card)] [--notch:16px]"
       />
       <span
         aria-hidden
-        className="notch pointer-events-none absolute! inset-[6px] -z-10 opacity-45 [--edge-w:1px] [--edge:var(--gold-ink)] [--fill:var(--card)] [--notch:16px]"
+        className="notch pointer-events-none absolute! inset-[6px] -z-10 opacity-45 [--edge-w:1px] [--edge:var(--metal-ink)] [--fill:var(--card)] [--notch:16px]"
       />
       {corners.map((position) => (
         <span
           key={position}
           aria-hidden
-          className={cn("absolute size-[7px] rotate-45 bg-gold", position)}
+          className={cn("realm-ornament pointer-events-none absolute size-(--realm-ornament-size) bg-metal", position)}
         />
       ))}
       {children}
