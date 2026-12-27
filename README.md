@@ -2,6 +2,8 @@
 
 Komponen React bergaya manuskrip dan RPG, dibangun dengan Tailwind CSS 4 dan Radix. Dipasang lewat shadcn CLI, jadi kodenya disalin ke proyekmu dan bebas kamu ubah.
 
+**[Lihat semua komponen](https://aryadira.github.io/fantasi-ui/)**
+
 ## Pasang
 
 Butuh proyek React dengan Tailwind CSS 4 dan shadcn yang sudah di-init.
@@ -27,8 +29,6 @@ Butuh proyek React dengan Tailwind CSS 4 dan shadcn yang sudah di-init.
    ```bash
    npx shadcn@latest add @fantasi/realm
    ```
-
-> Registry dibaca langsung dari repo ini, jadi perintah di atas hanya jalan kalau repo-nya publik.
 
 ## Pakai
 
@@ -76,6 +76,8 @@ npm run dev
 | `scripts/theme.mjs` | Warna, utility, dan animasi |
 | `scripts/components.json` | Daftar komponen untuk docs dan registry |
 | `public/r` | Registry hasil generate. Jalankan `npm run registry` setelah mengubah komponen, lalu ikut di-commit |
+
+Setiap push ke `main` membangun ulang docs dan menerbitkannya ke branch `gh-pages`.
 
 ## Lisensi
 
