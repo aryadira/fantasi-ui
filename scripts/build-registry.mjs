@@ -140,20 +140,19 @@ const registry = {
         { path: "src/lib/fantasi-fx.ts", type: "registry:lib", target: "lib/fantasi-fx.ts" },
       ],
     },
-    ...items.map(({ name, title, description, dependencies = [], uses = [], set = false }) => ({
+    ...items.map(({ name, title, description, dependencies = [], uses = [], parts = [], set = false }) => ({
       name,
       type: set ? "registry:block" : "registry:component",
       title,
       description,
       dependencies,
       registryDependencies: ["@fantasi/theme", ...uses.map((use) => `@fantasi/${use}`)],
-      files: [
-        {
-          path: `src/components/fantasi/${name}.tsx`,
-          type: "registry:component",
-          target: `components/fantasi/${name}.tsx`,
-        },
-      ],
+      // `parts` are files that only this item needs, such as its artwork.
+      files: [name, ...parts].map((file) => ({
+        path: `src/components/fantasi/${file}.tsx`,
+        type: "registry:component",
+        target: `components/fantasi/${file}.tsx`,
+      })),
     })),
   ],
 }

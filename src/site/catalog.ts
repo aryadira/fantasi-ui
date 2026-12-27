@@ -10,6 +10,8 @@ export type Item = {
   /** A whole game screen assembled from other components. */
   set?: boolean
   uses?: string[]
+  /** Extra files only this item needs. */
+  parts?: string[]
 }
 
 export const all = Object.entries(

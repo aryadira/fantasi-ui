@@ -2911,6 +2911,11 @@
           "path": "src/components/fantasi/battle-screen.tsx",
           "type": "registry:component",
           "target": "components/fantasi/battle-screen.tsx"
+        },
+        {
+          "path": "src/components/fantasi/stone-guardian.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/stone-guardian.tsx"
         }
       ]
     },
@@ -2940,6 +2945,11 @@
           "path": "src/components/fantasi/hero-screen.tsx",
           "type": "registry:component",
           "target": "components/fantasi/hero-screen.tsx"
+        },
+        {
+          "path": "src/components/fantasi/hero-figure.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/hero-figure.tsx"
         }
       ]
     },

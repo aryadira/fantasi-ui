@@ -2,6 +2,7 @@ import * as React from "react"
 import { Glyph } from "@/components/fantasi/glyph"
 import { Button } from "@/components/fantasi/button"
 import { D20 } from "@/components/fantasi/d20"
+import { Frame } from "@/components/fantasi/frame"
 import { ResourceBar } from "@/components/fantasi/resource-bar"
 import { SpellButton } from "@/components/fantasi/spell-button"
 import { SpellSlots } from "@/components/fantasi/spell-slots"
@@ -61,9 +62,13 @@ export function Battle() {
   const over = state.dragon === 0 || state.hero === 0
 
   return (
-    <div className="border-2 border-metal-ink bg-card">
-      <DragonEye openness={state.dragon / DRAGON} hurt={state.turn} />
-      <div className="grid gap-5 border-t-2 border-metal-ink p-5 sm:p-6">
+    <Frame className="p-3.5 sm:p-4">
+      <div className="notch mat-metal notch-panel [--edge-w:2px] [--edge:var(--metal)] [--notch:14px]">
+        <div className="notch notch-panel m-0.5 overflow-hidden [--edge-w:0px] [--notch:13px]">
+          <DragonEye openness={state.dragon / DRAGON} hurt={state.turn} />
+        </div>
+      </div>
+      <div className="grid gap-5 px-3 pb-3 pt-5 sm:px-4">
         <ResourceBar label="Naga Tua" value={state.dragon} max={DRAGON} segments={6} sound />
         <div className="flex items-center justify-center gap-5 sm:gap-8">
           <D20
@@ -94,6 +99,6 @@ export function Battle() {
           ) : null}
         </div>
       </div>
-    </div>
+    </Frame>
   )
 }
