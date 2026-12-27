@@ -1,0 +1,503 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "fantasi",
+  "homepage": "https://github.com/aryadira/fantasi-ui",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:style",
+      "extends": "none",
+      "title": "Fantasi pigments",
+      "description": "Pigment colors, scooped-corner utility and keyframes used by every component.",
+      "dependencies": [
+        "@fontsource-variable/grenze-gotisch"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-gold": "var(--gold)",
+          "color-gold-ink": "var(--gold-ink)",
+          "color-vermilion": "var(--vermilion)",
+          "color-vermilion-ink": "var(--vermilion-ink)",
+          "color-verdigris": "var(--verdigris)",
+          "color-verdigris-ink": "var(--verdigris-ink)",
+          "color-lapis": "var(--lapis)",
+          "color-lapis-ink": "var(--lapis-ink)",
+          "color-amethyst": "var(--amethyst)",
+          "color-amethyst-ink": "var(--amethyst-ink)",
+          "color-vellum": "var(--vellum)",
+          "color-ink": "var(--ink)",
+          "color-wood": "var(--wood)",
+          "font-display": "\"Grenze Gotisch Variable\", \"Iowan Old Style\", Georgia, serif",
+          "animate-fantasi-wave": "fantasi-wave 3.2s linear infinite",
+          "animate-fantasi-bubble": "fantasi-bubble 2.8s ease-in infinite",
+          "animate-fantasi-flame": "fantasi-flame 900ms ease-in-out infinite alternate",
+          "animate-fantasi-cooldown": "fantasi-cooldown 3s linear forwards"
+        },
+        "light": {
+          "gold": "#d2a036",
+          "gold-ink": "#74500a",
+          "vermilion": "#bf391c",
+          "vermilion-ink": "#a02d14",
+          "verdigris": "#2f7f6b",
+          "verdigris-ink": "#1c6151",
+          "lapis": "#3450a8",
+          "lapis-ink": "#2c4593",
+          "amethyst": "#7b4794",
+          "amethyst-ink": "#693a81",
+          "vellum": "#f1e8cc",
+          "ink": "#1a2b2e",
+          "wood": "#6a4526"
+        },
+        "dark": {
+          "gold": "#dcae48",
+          "gold-ink": "#e5be67",
+          "vermilion": "#c8421f",
+          "vermilion-ink": "#f38a6f",
+          "verdigris": "#3b8a74",
+          "verdigris-ink": "#7bc8b0",
+          "lapis": "#4c69c6",
+          "lapis-ink": "#9cb0f2",
+          "amethyst": "#8f59ac",
+          "amethyst-ink": "#cda3e4",
+          "vellum": "#e3d8b6",
+          "ink": "#14262a",
+          "wood": "#7a5230"
+        }
+      },
+      "css": {
+        "@import \"@fontsource-variable/grenze-gotisch\"": {},
+        "@utility notch": {
+          "position": "relative",
+          "isolation": "isolate",
+          "background": "var(--edge, currentColor)",
+          "mask": "radial-gradient(circle at 0 0, #0000 var(--notch, 8px), #000 calc(var(--notch, 8px) + 0.6px)) 0 0 / 51% 51% no-repeat, radial-gradient(circle at 100% 0, #0000 var(--notch, 8px), #000 calc(var(--notch, 8px) + 0.6px)) 100% 0 / 51% 51% no-repeat, radial-gradient(circle at 0 100%, #0000 var(--notch, 8px), #000 calc(var(--notch, 8px) + 0.6px)) 0 100% / 51% 51% no-repeat, radial-gradient(circle at 100% 100%, #0000 var(--notch, 8px), #000 calc(var(--notch, 8px) + 0.6px)) 100% 100% / 51% 51% no-repeat",
+          "&::before": {
+            "content": "\"\"",
+            "position": "absolute",
+            "inset": "var(--edge-w, 1px)",
+            "z-index": "-1",
+            "background": "var(--fill, transparent)",
+            "mask": "radial-gradient(circle at 0 0, #0000 var(--notch, 8px), #000 calc(var(--notch, 8px) + 0.6px)) 0 0 / 51% 51% no-repeat, radial-gradient(circle at 100% 0, #0000 var(--notch, 8px), #000 calc(var(--notch, 8px) + 0.6px)) 100% 0 / 51% 51% no-repeat, radial-gradient(circle at 0 100%, #0000 var(--notch, 8px), #000 calc(var(--notch, 8px) + 0.6px)) 0 100% / 51% 51% no-repeat, radial-gradient(circle at 100% 100%, #0000 var(--notch, 8px), #000 calc(var(--notch, 8px) + 0.6px)) 100% 100% / 51% 51% no-repeat"
+          }
+        },
+        "@keyframes fantasi-wave": {
+          "to": {
+            "transform": "translateX(-60px)"
+          }
+        },
+        "@keyframes fantasi-bubble": {
+          "0%": {
+            "transform": "translateY(0)",
+            "opacity": "0"
+          },
+          "20%": {
+            "opacity": "0.7"
+          },
+          "100%": {
+            "transform": "translateY(-46px)",
+            "opacity": "0"
+          }
+        },
+        "@keyframes fantasi-flame": {
+          "from": {
+            "transform": "scale(1, 1) skewX(-3deg)"
+          },
+          "to": {
+            "transform": "scale(0.92, 1.1) skewX(4deg)"
+          }
+        },
+        "@keyframes fantasi-cooldown": {
+          "to": {
+            "stroke-dashoffset": "-1"
+          }
+        }
+      },
+      "files": []
+    },
+    {
+      "name": "realm",
+      "type": "registry:theme",
+      "title": "Fantasi realm",
+      "description": "Optional. Replaces the base shadcn colors with the full Fantasi palette.",
+      "cssVars": {
+        "light": {
+          "background": "#dbdfd2",
+          "foreground": "#1a2b2e",
+          "card": "#e9eadd",
+          "card-foreground": "#1a2b2e",
+          "popover": "#f0f0e5",
+          "popover-foreground": "#1a2b2e",
+          "primary": "#d2a036",
+          "primary-foreground": "#1a2b2e",
+          "secondary": "#c9d0c3",
+          "secondary-foreground": "#1a2b2e",
+          "muted": "#ccd3c6",
+          "muted-foreground": "#445655",
+          "accent": "#c3ccbe",
+          "accent-foreground": "#1a2b2e",
+          "destructive": "#bf391c",
+          "border": "#98a69a",
+          "input": "#7d8d83",
+          "ring": "#3450a8",
+          "radius": "0.25rem"
+        },
+        "dark": {
+          "background": "#0e1d20",
+          "foreground": "#e8e5d6",
+          "card": "#15292c",
+          "card-foreground": "#e8e5d6",
+          "popover": "#1a3134",
+          "popover-foreground": "#e8e5d6",
+          "primary": "#dcae48",
+          "primary-foreground": "#14262a",
+          "secondary": "#21393c",
+          "secondary-foreground": "#e8e5d6",
+          "muted": "#1d3538",
+          "muted-foreground": "#a2b5ae",
+          "accent": "#274245",
+          "accent-foreground": "#e8e5d6",
+          "destructive": "#c8421f",
+          "border": "#36524f",
+          "input": "#5a7772",
+          "ring": "#e5be67"
+        }
+      },
+      "files": []
+    },
+    {
+      "name": "button",
+      "type": "registry:component",
+      "title": "Button",
+      "description": "Tombol bersudut lekuk dengan lima pigmen.",
+      "dependencies": [
+        "radix-ui",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@fantasi/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/button.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rarity-badge",
+      "type": "registry:component",
+      "title": "Rarity Badge",
+      "description": "Label kelangkaan dari biasa sampai legendaris. Jumlah permata ikut menandai tingkatnya, jadi tidak bergantung pada warna.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/rarity-badge.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/rarity-badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "frame",
+      "type": "registry:component",
+      "title": "Frame",
+      "description": "Kartu berbingkai ganda dengan permata di tiap sudut.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/frame.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/frame.tsx"
+        }
+      ]
+    },
+    {
+      "name": "divider",
+      "type": "registry:component",
+      "title": "Divider",
+      "description": "Pemisah bagian berbentuk permata atau pedang.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/divider.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/divider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inscription-input",
+      "type": "registry:component",
+      "title": "Inscription Input",
+      "description": "Input dengan garis tinta yang tergores saat difokuskan.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/inscription-input.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/inscription-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "torch-switch",
+      "type": "registry:component",
+      "title": "Torch Switch",
+      "description": "Saklar yang menyalakan dan memadamkan obor.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@fantasi/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/torch-switch.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/torch-switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "grimoire-tabs",
+      "type": "registry:component",
+      "title": "Grimoire Tabs",
+      "description": "Tab berupa pita pembatas buku. Pita yang aktif menjulur lebih panjang.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@fantasi/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/grimoire-tabs.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/grimoire-tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll",
+      "type": "registry:component",
+      "title": "Scroll",
+      "description": "Gulungan perkamen yang terbuka dan tertutup.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/scroll.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/scroll.tsx"
+        }
+      ]
+    },
+    {
+      "name": "illuminated",
+      "type": "registry:component",
+      "title": "Illuminated",
+      "description": "Paragraf dengan huruf awal berhias seperti naskah kuno.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/illuminated.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/illuminated.tsx"
+        }
+      ]
+    },
+    {
+      "name": "wax-seal",
+      "type": "registry:component",
+      "title": "Wax Seal",
+      "description": "Konfirmasi dengan tekan-tahan. Lilin meleleh, lalu stempel tercetak.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/wax-seal.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/wax-seal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "potion",
+      "type": "registry:component",
+      "title": "Potion",
+      "description": "Indikator progres berupa botol ramuan dengan cairan bergelombang.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/potion.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/potion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "resource-bar",
+      "type": "registry:component",
+      "title": "Resource Bar",
+      "description": "Bar HP, mana, stamina, dan XP. Nilai yang hilang meninggalkan jejak sesaat.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/resource-bar.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/resource-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spell-slots",
+      "type": "registry:component",
+      "title": "Spell Slots",
+      "description": "Slot mantra yang bisa dipakai dan dipulihkan.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/spell-slots.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/spell-slots.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spell-button",
+      "type": "registry:component",
+      "title": "Spell Button",
+      "description": "Tombol kemampuan dengan cooldown melingkar dan hotkey.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/spell-button.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/spell-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "d20",
+      "type": "registry:component",
+      "title": "D20",
+      "description": "Dadu dua puluh sisi. Angka 20 berkilau emas, angka 1 memerah.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/d20.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/d20.tsx"
+        }
+      ]
+    },
+    {
+      "name": "item-card",
+      "type": "registry:component",
+      "title": "Item Card",
+      "description": "Kartu detail barang: kelangkaan, atribut, dan kisahnya.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/rarity-badge"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/item-card.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/item-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inventory",
+      "type": "registry:component",
+      "title": "Inventory",
+      "description": "Tas barang yang bisa ditata dengan seret, ketuk, atau keyboard.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/item-card",
+        "@fantasi/rarity-badge"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/inventory.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/inventory.tsx"
+        }
+      ]
+    },
+    {
+      "name": "quest-log",
+      "type": "registry:component",
+      "title": "Quest Log",
+      "description": "Daftar misi dengan tujuan yang bisa dicoret.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/quest-log.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/quest-log.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialogue-box",
+      "type": "registry:component",
+      "title": "Dialogue Box",
+      "description": "Kotak percakapan NPC dengan teks mengetik dan pilihan jawaban.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/dialogue-box.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/dialogue-box.tsx"
+        }
+      ]
+    }
+  ]
+}

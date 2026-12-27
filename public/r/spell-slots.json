@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spell-slots",
+  "title": "Spell Slots",
+  "description": "Slot mantra yang bisa dipakai dan dipulihkan.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@fantasi/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/fantasi/spell-slots.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nfunction SpellSlots({\n  label,\n  total,\n  value: valueProp,\n  defaultValue = total,\n  onValueChange,\n  readOnly = false,\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"div\">, \"children\" | \"defaultValue\"> & {\n  label: string\n  total: number\n  /** Slots still available. */\n  value?: number\n  defaultValue?: number\n  onValueChange?: (value: number) => void\n  readOnly?: boolean\n}) {\n  const [innerValue, setInnerValue] = React.useState(defaultValue)\n  const value = valueProp ?? innerValue\n\n  function toggle(index: number) {\n    const next = index < value ? index : index + 1\n    setInnerValue(next)\n    onValueChange?.(next)\n  }\n\n  const gem = (filled: boolean) => (\n    <svg aria-hidden viewBox=\"0 0 28 28\" className=\"size-7\">\n      <path d=\"M14 1l11 13-11 13L3 14z\" className=\"fill-muted stroke-lapis-ink\" strokeWidth=\"1.5\" />\n      <g\n        className={cn(\n          \"origin-center transition-[scale,opacity] duration-300 ease-out motion-reduce:transition-none\",\n          filled ? \"scale-100 opacity-100\" : \"scale-0 opacity-0\"\n        )}\n      >\n        <path d=\"M14 5l7.6 9L14 23l-7.6-9z\" className=\"fill-lapis\" />\n        <path d=\"M14 5l7.6 9H6.4z\" fill=\"rgb(255 255 255 / 0.3)\" />\n      </g>\n    </svg>\n  )\n\n  return (\n    <div\n      role={readOnly ? \"img\" : \"group\"}\n      aria-label={readOnly ? `${label}: ${value} / ${total}` : label}\n      data-slot=\"fantasi-spell-slots\"\n      className={cn(\"inline-flex\", className)}\n      {...props}\n    >\n      {Array.from({ length: total }, (_, i) =>\n        readOnly ? (\n          <span key={i} className=\"p-0.5\">\n            {gem(i < value)}\n          </span>\n        ) : (\n          <button\n            key={i}\n            type=\"button\"\n            aria-label={`${label} ${i + 1}`}\n            aria-pressed={i < value}\n            onClick={() => toggle(i)}\n            className=\"cursor-pointer rounded-sm p-0.5 outline-none hover:brightness-110 focus-visible:ring-2 focus-visible:ring-ring\"\n          >\n            {gem(i < value)}\n          </button>\n        )\n      )}\n    </div>\n  )\n}\n\nexport { SpellSlots }\n",
+      "type": "registry:component",
+      "target": "components/fantasi/spell-slots.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

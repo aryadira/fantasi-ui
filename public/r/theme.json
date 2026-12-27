@@ -1,0 +1,112 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "theme",
+  "title": "Fantasi pigments",
+  "description": "Pigment colors, scooped-corner utility and keyframes used by every component.",
+  "dependencies": [
+    "@fontsource-variable/grenze-gotisch"
+  ],
+  "files": [],
+  "cssVars": {
+    "theme": {
+      "color-gold": "var(--gold)",
+      "color-gold-ink": "var(--gold-ink)",
+      "color-vermilion": "var(--vermilion)",
+      "color-vermilion-ink": "var(--vermilion-ink)",
+      "color-verdigris": "var(--verdigris)",
+      "color-verdigris-ink": "var(--verdigris-ink)",
+      "color-lapis": "var(--lapis)",
+      "color-lapis-ink": "var(--lapis-ink)",
+      "color-amethyst": "var(--amethyst)",
+      "color-amethyst-ink": "var(--amethyst-ink)",
+      "color-vellum": "var(--vellum)",
+      "color-ink": "var(--ink)",
+      "color-wood": "var(--wood)",
+      "font-display": "\"Grenze Gotisch Variable\", \"Iowan Old Style\", Georgia, serif",
+      "animate-fantasi-wave": "fantasi-wave 3.2s linear infinite",
+      "animate-fantasi-bubble": "fantasi-bubble 2.8s ease-in infinite",
+      "animate-fantasi-flame": "fantasi-flame 900ms ease-in-out infinite alternate",
+      "animate-fantasi-cooldown": "fantasi-cooldown 3s linear forwards"
+    },
+    "light": {
+      "gold": "#d2a036",
+      "gold-ink": "#74500a",
+      "vermilion": "#bf391c",
+      "vermilion-ink": "#a02d14",
+      "verdigris": "#2f7f6b",
+      "verdigris-ink": "#1c6151",
+      "lapis": "#3450a8",
+      "lapis-ink": "#2c4593",
+      "amethyst": "#7b4794",
+      "amethyst-ink": "#693a81",
+      "vellum": "#f1e8cc",
+      "ink": "#1a2b2e",
+      "wood": "#6a4526"
+    },
+    "dark": {
+      "gold": "#dcae48",
+      "gold-ink": "#e5be67",
+      "vermilion": "#c8421f",
+      "vermilion-ink": "#f38a6f",
+      "verdigris": "#3b8a74",
+      "verdigris-ink": "#7bc8b0",
+      "lapis": "#4c69c6",
+      "lapis-ink": "#9cb0f2",
+      "amethyst": "#8f59ac",
+      "amethyst-ink": "#cda3e4",
+      "vellum": "#e3d8b6",
+      "ink": "#14262a",
+      "wood": "#7a5230"
+    }
+  },
+  "css": {
+    "@import \"@fontsource-variable/grenze-gotisch\"": {},
+    "@utility notch": {
+      "position": "relative",
+      "isolation": "isolate",
+      "background": "var(--edge, currentColor)",
+      "mask": "radial-gradient(circle at 0 0, #0000 var(--notch, 8px), #000 calc(var(--notch, 8px) + 0.6px)) 0 0 / 51% 51% no-repeat, radial-gradient(circle at 100% 0, #0000 var(--notch, 8px), #000 calc(var(--notch, 8px) + 0.6px)) 100% 0 / 51% 51% no-repeat, radial-gradient(circle at 0 100%, #0000 var(--notch, 8px), #000 calc(var(--notch, 8px) + 0.6px)) 0 100% / 51% 51% no-repeat, radial-gradient(circle at 100% 100%, #0000 var(--notch, 8px), #000 calc(var(--notch, 8px) + 0.6px)) 100% 100% / 51% 51% no-repeat",
+      "&::before": {
+        "content": "\"\"",
+        "position": "absolute",
+        "inset": "var(--edge-w, 1px)",
+        "z-index": "-1",
+        "background": "var(--fill, transparent)",
+        "mask": "radial-gradient(circle at 0 0, #0000 var(--notch, 8px), #000 calc(var(--notch, 8px) + 0.6px)) 0 0 / 51% 51% no-repeat, radial-gradient(circle at 100% 0, #0000 var(--notch, 8px), #000 calc(var(--notch, 8px) + 0.6px)) 100% 0 / 51% 51% no-repeat, radial-gradient(circle at 0 100%, #0000 var(--notch, 8px), #000 calc(var(--notch, 8px) + 0.6px)) 0 100% / 51% 51% no-repeat, radial-gradient(circle at 100% 100%, #0000 var(--notch, 8px), #000 calc(var(--notch, 8px) + 0.6px)) 100% 100% / 51% 51% no-repeat"
+      }
+    },
+    "@keyframes fantasi-wave": {
+      "to": {
+        "transform": "translateX(-60px)"
+      }
+    },
+    "@keyframes fantasi-bubble": {
+      "0%": {
+        "transform": "translateY(0)",
+        "opacity": "0"
+      },
+      "20%": {
+        "opacity": "0.7"
+      },
+      "100%": {
+        "transform": "translateY(-46px)",
+        "opacity": "0"
+      }
+    },
+    "@keyframes fantasi-flame": {
+      "from": {
+        "transform": "scale(1, 1) skewX(-3deg)"
+      },
+      "to": {
+        "transform": "scale(0.92, 1.1) skewX(4deg)"
+      }
+    },
+    "@keyframes fantasi-cooldown": {
+      "to": {
+        "stroke-dashoffset": "-1"
+      }
+    }
+  },
+  "type": "registry:style"
+}

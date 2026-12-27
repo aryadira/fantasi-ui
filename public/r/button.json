@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "title": "Button",
+  "description": "Tombol bersudut lekuk dengan lima pigmen.",
+  "dependencies": [
+    "radix-ui",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@fantasi/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/fantasi/button.tsx",
+      "content": "import * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { Slot } from \"radix-ui\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst buttonVariants = cva(\n  \"notch inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap font-semibold outline-none transition-[translate,filter] duration-150 [--edge-w:1px] hover:brightness-110 focus-visible:[--edge-w:3px] focus-visible:[--edge:var(--ring)] active:translate-y-px active:brightness-95 disabled:pointer-events-none disabled:opacity-50 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n  {\n    variants: {\n      variant: {\n        gilded: \"text-ink [--edge:var(--gold-ink)] [--fill:var(--gold)]\",\n        vermilion: \"text-white [--edge:var(--vermilion-ink)] [--fill:var(--vermilion)]\",\n        verdigris: \"text-white [--edge:var(--verdigris-ink)] [--fill:var(--verdigris)]\",\n        lapis: \"text-white [--edge:var(--lapis-ink)] [--fill:var(--lapis)]\",\n        outline:\n          \"text-foreground [--edge:var(--input)] [--fill:var(--card)] hover:[--fill:var(--accent)]\",\n        ghost:\n          \"text-foreground [--edge:transparent] [--fill:transparent] hover:[--fill:var(--accent)]\",\n      },\n      size: {\n        sm: \"h-8 px-3.5 text-sm [--notch:5px]\",\n        default: \"h-10 px-5 text-base [--notch:7px]\",\n        lg: \"h-12 px-7 text-lg [--notch:9px]\",\n        icon: \"size-10 [--notch:7px]\",\n      },\n    },\n    defaultVariants: { variant: \"gilded\", size: \"default\" },\n  }\n)\n\nfunction Button({\n  className,\n  variant,\n  size,\n  asChild = false,\n  ...props\n}: React.ComponentProps<\"button\"> &\n  VariantProps<typeof buttonVariants> & { asChild?: boolean }) {\n  const Comp = asChild ? Slot.Root : \"button\"\n\n  return (\n    <Comp\n      data-slot=\"fantasi-button\"\n      className={cn(buttonVariants({ variant, size }), className)}\n      {...props}\n    />\n  )\n}\n\nexport { Button, buttonVariants }\n",
+      "type": "registry:component",
+      "target": "components/fantasi/button.tsx"
+    }
+  ],
+  "type": "registry:component"
+}
