@@ -32,6 +32,7 @@ for (const [id, realm] of Object.entries(realms)) {
       const text = name === "metal" || name === "gold" ? "ink" : "white"
       check(text, name)
     }
+    check("button-ink", "button")
     check("ink", "vellum")
     for (const surface of ["background", "card"]) check("ring", surface, 3)
   }

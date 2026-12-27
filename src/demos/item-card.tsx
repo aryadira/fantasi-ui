@@ -1,5 +1,4 @@
-import { Shield, Sword } from "lucide-react"
-
+import { Glyph } from "@/components/fantasi/glyph"
 import { ItemCard } from "@/components/fantasi/item-card"
 
 export default function ItemCardDemo() {
@@ -10,7 +9,7 @@ export default function ItemCardDemo() {
         type="Pedang satu tangan"
         rarity="legendary"
         rarityLabel="Legendaris"
-        icon={<Sword />}
+        icon={<Glyph name="sword" />}
         stats={[
           { label: "Serangan", value: "42–58" },
           { label: "Kritikal", value: "+12%" },
@@ -24,7 +23,7 @@ export default function ItemCardDemo() {
         type="Perisai, kurang lebih"
         rarity="common"
         rarityLabel="Biasa"
-        icon={<Shield />}
+        icon={<Glyph name="shield" />}
         stats={[
           { label: "Pertahanan", value: "2" },
           { label: "Berat", value: "0,8" },

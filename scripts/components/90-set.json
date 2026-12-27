@@ -1,0 +1,151 @@
+[
+  {
+    "name": "scene",
+    "title": "Scene",
+    "group": "Dunia",
+    "description": "Latar lukisan untuk layar game: puncak, hutan, gua, dan balai. Lapisannya bergeser mengikuti kursor.",
+    "wide": true
+  },
+  {
+    "name": "title-screen",
+    "title": "Layar Judul",
+    "group": "Set",
+    "description": "Layar judul dengan simpanan di sekitar api unggun, lalu pembuka babak.",
+    "set": true,
+    "uses": [
+      "fx",
+      "sfx",
+      "button",
+      "campfire-saves",
+      "chapter-title",
+      "ember-field",
+      "glyph",
+      "scene"
+    ]
+  },
+  {
+    "name": "battle-screen",
+    "title": "Pertarungan",
+    "group": "Set",
+    "description": "Pertarungan yang bisa dimainkan: jurus, ganti karakter, bar bos, combo, dan jarahan.",
+    "set": true,
+    "uses": [
+      "fx",
+      "sfx",
+      "boss-bar",
+      "buff-row",
+      "button",
+      "combo-counter",
+      "damage-number",
+      "glyph",
+      "hotbar",
+      "loot-drop",
+      "mini-map",
+      "party-frame",
+      "resource-bar",
+      "scene"
+    ]
+  },
+  {
+    "name": "hero-screen",
+    "title": "Karakter",
+    "group": "Set",
+    "description": "Ganti karakter, lihat atribut, atur perlengkapan, dan nyalakan rasi bintang.",
+    "set": true,
+    "uses": [
+      "fx",
+      "sfx",
+      "attribute-radar",
+      "button",
+      "constellation",
+      "ember-field",
+      "equipment-doll",
+      "glyph",
+      "magic-circle",
+      "portrait",
+      "resource-bar",
+      "scene"
+    ]
+  },
+  {
+    "name": "bag-screen",
+    "title": "Tas",
+    "group": "Set",
+    "description": "Tas dengan kategori, kisi barang bergradasi kelangkaan, dan kartu detail.",
+    "set": true,
+    "uses": [
+      "fx",
+      "button",
+      "coin-purse",
+      "glyph",
+      "inventory",
+      "item-card",
+      "rarity-badge",
+      "scene"
+    ]
+  },
+  {
+    "name": "shop-screen",
+    "title": "Toko",
+    "group": "Set",
+    "description": "Lapak dengan penjual yang mengomentari belanjaanmu.",
+    "set": true,
+    "uses": [
+      "fx",
+      "coin-purse",
+      "dialogue-box",
+      "glyph",
+      "merchant-stall",
+      "portrait",
+      "scene"
+    ]
+  },
+  {
+    "name": "map-screen",
+    "title": "Peta Dunia",
+    "group": "Set",
+    "description": "Peta, kompas, dan misi. Pilih tujuan lalu berangkat.",
+    "set": true,
+    "uses": [
+      "fx",
+      "sfx",
+      "button",
+      "chapter-title",
+      "compass-bar",
+      "glyph",
+      "quest-log",
+      "scene",
+      "world-map"
+    ]
+  },
+  {
+    "name": "story-screen",
+    "title": "Percakapan",
+    "group": "Set",
+    "description": "Percakapan sinematik dengan pilihan jawaban bercabang.",
+    "set": true,
+    "uses": [
+      "fx",
+      "dialogue-box",
+      "ember-field",
+      "ribbon-banner",
+      "scene"
+    ]
+  },
+  {
+    "name": "summon-screen",
+    "title": "Panggilan Bintang",
+    "group": "Set",
+    "description": "Ritual memanggil hadiah dengan mata uang pura-pura: bintang jatuh, kartu terbuka.",
+    "set": true,
+    "uses": [
+      "fx",
+      "sfx",
+      "button",
+      "ember-field",
+      "glyph",
+      "rarity-badge",
+      "scene"
+    ]
+  }
+]

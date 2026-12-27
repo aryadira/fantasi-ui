@@ -1,6 +1,7 @@
 import * as React from "react"
 import { Switch } from "radix-ui"
 
+import { playFx } from "@/lib/fantasi-fx"
 import { playSfx } from "@/lib/fantasi-sfx"
 import { cn } from "@/lib/utils"
 
@@ -9,18 +10,24 @@ function TorchSwitch({ className, onClick, ...props }: React.ComponentProps<type
     <Switch.Root
       data-slot="fantasi-torch-switch"
       className={cn(
-        "group relative inline-flex h-8 w-16 shrink-0 cursor-pointer items-center rounded-full border border-input bg-muted outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-metal-ink data-[state=checked]:bg-[color-mix(in_oklab,var(--gold)_45%,var(--card))]",
+        "group relative inline-flex h-8 w-16 shrink-0 cursor-pointer items-center mat-pit rounded-full border-2 border-input bg-muted outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-metal-ink data-[state=checked]:bg-[color-mix(in_oklab,var(--gold)_55%,var(--card))] data-[state=checked]:shadow-[inset_0_2px_5px_rgb(0_0_0/0.3),0_0_18px_color-mix(in_oklab,var(--gold)_55%,transparent)]",
         className
       )}
       onClick={(event) => {
         // Runs before the state changes.
         const lit = event.currentTarget.dataset.state === "checked"
+        const box = event.currentTarget.getBoundingClientRect()
         playSfx(lit ? "extinguish" : "ignite", event.currentTarget)
+        playFx(lit ? "puff" : "sparks", event.currentTarget, {
+          amount: 0.7,
+          color: lit ? undefined : "gold",
+          at: { x: box.right - 18, y: box.top + 10 },
+        })
         onClick?.(event)
       }}
       {...props}
     >
-      <Switch.Thumb className="pointer-events-none relative block size-7 translate-x-0.5 transition-transform duration-300 ease-out data-[state=checked]:translate-x-[34px] motion-reduce:transition-none">
+      <Switch.Thumb className="pointer-events-none relative block size-7 -translate-y-0.5 translate-x-0.5 transition-transform duration-300 ease-out data-[state=checked]:translate-x-[34px] motion-reduce:transition-none">
         <svg aria-hidden viewBox="0 0 28 28" className="size-full overflow-visible">
           <g className="origin-[14px_17px] scale-0 opacity-0 transition-[scale,opacity] duration-300 group-data-[state=checked]:scale-100 group-data-[state=checked]:opacity-100">
             <g className="origin-[14px_17px] animate-fantasi-flame motion-reduce:animate-none">

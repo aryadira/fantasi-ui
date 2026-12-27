@@ -1,0 +1,208 @@
+[
+  {
+    "name": "rune-checkbox",
+    "title": "Rune Checkbox",
+    "group": "Kontrol",
+    "description": "Kotak centang berupa batu rune. Ukirannya menyala saat dipilih.",
+    "uses": [
+      "sfx",
+      "fx"
+    ]
+  },
+  {
+    "name": "gem-radio",
+    "title": "Gem Radio",
+    "group": "Kontrol",
+    "description": "Pilihan tunggal berupa permata. Yang dipilih bangun di dudukannya.",
+    "uses": [
+      "sfx",
+      "fx"
+    ]
+  },
+  {
+    "name": "sword-slider",
+    "title": "Sword Slider",
+    "group": "Kontrol",
+    "description": "Slider berupa pedang. Tarik gagangnya untuk menghunus bilah.",
+    "uses": [
+      "sfx",
+      "fx"
+    ],
+    "wide": true
+  },
+  {
+    "name": "crystal-rating",
+    "title": "Crystal Rating",
+    "group": "Kontrol",
+    "description": "Penilaian dengan gugus kristal yang menyala satu per satu.",
+    "uses": [
+      "sfx",
+      "fx"
+    ]
+  },
+  {
+    "name": "lever",
+    "title": "Lever",
+    "group": "Kontrol",
+    "description": "Tuas dua posisi untuk keputusan besar, lengkap dengan hentakannya.",
+    "uses": [
+      "sfx",
+      "fx"
+    ]
+  },
+  {
+    "name": "lock-dial",
+    "title": "Lock Dial",
+    "group": "Kontrol",
+    "description": "Gembok kombinasi. Putar rodanya dengan seret, ketuk, atau keyboard.",
+    "uses": [
+      "sfx",
+      "fx"
+    ]
+  },
+  {
+    "name": "rune-code",
+    "title": "Rune Code",
+    "group": "Kontrol",
+    "description": "Input kode sekali pakai yang terukir di pecahan batu. Bisa ditempel sekaligus.",
+    "uses": [
+      "sfx",
+      "fx"
+    ]
+  },
+  {
+    "name": "scroll-select",
+    "title": "Scroll Select",
+    "group": "Kontrol",
+    "description": "Menu pilihan yang terbuka seperti gulungan.",
+    "dependencies": [
+      "radix-ui"
+    ],
+    "uses": [
+      "sfx",
+      "fx"
+    ]
+  },
+  {
+    "name": "quill-textarea",
+    "title": "Quill Textarea",
+    "group": "Kontrol",
+    "description": "Lembar surat dengan botol tinta yang berkurang selama kamu menulis.",
+    "uses": [
+      "sfx",
+      "fx"
+    ],
+    "wide": true
+  },
+  {
+    "name": "coin-stepper",
+    "title": "Coin Stepper",
+    "group": "Kontrol",
+    "description": "Input angka dengan tumpukan koin yang naik dan turun.",
+    "uses": [
+      "sfx",
+      "fx"
+    ]
+  },
+  {
+    "name": "pull-chain",
+    "title": "Pull Chain",
+    "group": "Kontrol",
+    "description": "Tombol berupa lonceng dengan tali sutra.",
+    "uses": [
+      "sfx",
+      "fx"
+    ]
+  },
+  {
+    "name": "sigil-lock",
+    "title": "Sigil Lock",
+    "group": "Kontrol",
+    "description": "Kunci pola: hubungkan bintang dengan seret, ketuk, atau keyboard.",
+    "uses": [
+      "sfx",
+      "fx"
+    ]
+  },
+  {
+    "name": "compass-dial",
+    "title": "Compass Dial",
+    "group": "Kontrol",
+    "description": "Kenop putar berupa kompas saku, dari 0 sampai 359 derajat.",
+    "uses": [
+      "sfx"
+    ]
+  },
+  {
+    "name": "charge-button",
+    "title": "Charge Button",
+    "group": "Kontrol",
+    "description": "Tahan untuk mengumpulkan tenaga, lepas untuk merapal.",
+    "uses": [
+      "sfx",
+      "fx"
+    ]
+  },
+  {
+    "name": "radial-menu",
+    "title": "Radial Menu",
+    "group": "Kontrol",
+    "description": "Roda perlengkapan untuk memilih satu dari beberapa alat.",
+    "uses": [
+      "sfx",
+      "fx"
+    ]
+  },
+  {
+    "name": "command-tome",
+    "title": "Command Tome",
+    "group": "Kontrol",
+    "description": "Pencarian perintah dalam buku terbuka, dengan rincian di halaman kiri.",
+    "uses": [
+      "sfx",
+      "fx"
+    ],
+    "wide": true
+  },
+  {
+    "name": "key-lock",
+    "title": "Key Lock",
+    "group": "Kontrol",
+    "description": "Geser anak kunci ke lubangnya untuk mengonfirmasi.",
+    "uses": [
+      "sfx",
+      "fx"
+    ]
+  },
+  {
+    "name": "banner-toggle",
+    "title": "Banner Toggle",
+    "group": "Kontrol",
+    "description": "Pilihan bersegmen dari panji. Panji yang aktif terjulur penuh.",
+    "uses": [
+      "sfx",
+      "fx"
+    ]
+  },
+  {
+    "name": "cauldron",
+    "title": "Cauldron",
+    "group": "Kontrol",
+    "description": "Lempar bahan ke kuali. Warna ramuannya mencampur semua bahan.",
+    "uses": [
+      "sfx",
+      "fx"
+    ],
+    "wide": true
+  },
+  {
+    "name": "spell-combo",
+    "title": "Spell Combo",
+    "group": "Kontrol",
+    "description": "Rapal mantra dengan urutan tombol arah.",
+    "uses": [
+      "sfx",
+      "fx"
+    ]
+  }
+]

@@ -30,7 +30,7 @@ function Divider({
       ) : (
         <>
           <span className="h-px flex-1 bg-[linear-gradient(to_right,var(--realm-line-end,currentColor),currentColor)] opacity-60" />
-          <span aria-hidden className="realm-divider mx-1 h-4 w-[72px] shrink-0 bg-metal" />
+          <span aria-hidden className="realm-divider mx-1 h-6 w-[108px] shrink-0 bg-metal bg-(image:--realm-sheen)" />
           <span className="h-px flex-1 bg-[linear-gradient(to_left,var(--realm-line-end,currentColor),currentColor)] opacity-60" />
         </>
       )}

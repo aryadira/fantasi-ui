@@ -1,0 +1,21 @@
+[
+  { "name": "world-map", "title": "World Map", "group": "Dunia", "description": "Peta dunia bergambar gunung, hutan, dan jalan. Pilih tempat, bintang penunjuk pindah ke sana.", "uses": ["sfx", "fx", "glyph"], "wide": true },
+  { "name": "mini-map", "title": "Mini Map", "group": "Dunia", "description": "Peta bundar yang berputar mengikuti arah hadap pahlawan. Klik untuk memberi tanda.", "uses": ["sfx", "fx"] },
+  { "name": "fog-reveal", "title": "Fog Reveal", "group": "Dunia", "description": "Kabut yang bisa diusap sampai isinya terlihat, atau disingkirkan lewat tombol.", "uses": ["sfx", "fx"] },
+  { "name": "crafting-grid", "title": "Crafting Grid", "group": "Dunia", "description": "Lingkaran tempa sembilan lubang. Susunan bahan yang cocok memunculkan hasilnya.", "uses": ["sfx", "fx"] },
+  { "name": "merchant-stall", "title": "Merchant Stall", "group": "Dunia", "description": "Lapak pedagang dengan tenda bergaris, barang di rak, harga, dan kantong koin.", "uses": ["sfx", "fx", "glyph", "rarity-badge"] },
+  { "name": "equipment-doll", "title": "Equipment Doll", "group": "Dunia", "description": "Sosok pahlawan yang benar-benar memakai isi delapan slot perlengkapannya.", "uses": ["sfx", "fx", "glyph", "rarity-badge"] },
+  { "name": "bestiary-entry", "title": "Bestiary Entry", "group": "Dunia", "description": "Halaman buku monster lengkap dengan gambar, tingkat bahaya, dan kelemahan. Sentuh monsternya, ia mengaum.", "uses": ["sfx", "fx", "glyph"], "wide": true },
+  { "name": "hall-of-heroes", "title": "Hall of Heroes", "group": "Dunia", "description": "Papan peringkat dengan tiga patung di podium. Klik patung untuk memberi hormat.", "uses": ["sfx", "fx"] },
+  { "name": "campfire-saves", "title": "Campfire Saves", "group": "Dunia", "description": "Pilihan simpanan permainan di sekitar api unggun yang menyala saat slot dipilih.", "uses": ["sfx", "fx"] },
+  { "name": "chapter-title", "title": "Chapter Title", "group": "Dunia", "description": "Judul babak sinematik: bintang terbuka, garis emas memanjang, lalu huruf naik satu per satu.", "uses": ["sfx", "fx"], "wide": true },
+  { "name": "constellation", "title": "Constellation", "group": "Dunia", "description": "Peta bintang yang dinyalakan satu per satu sampai membentuk rasi utuh.", "uses": ["sfx", "fx"] },
+  { "name": "rune-text", "title": "Rune Text", "group": "Dunia", "description": "Aksara kuno di batu yang berubah menjadi tulisan biasa saat dibaca.", "uses": ["sfx", "fx"] },
+  { "name": "ink-reveal", "title": "Ink Reveal", "group": "Dunia", "description": "Isi yang muncul seperti tinta merembes di kertas begitu terlihat di layar.", "uses": ["sfx", "fx"] },
+  { "name": "ember-field", "title": "Ember Field", "group": "Dunia", "description": "Latar partikel hidup: bintang, daun, bara, atau serpih emas sesuai dunia. Berhenti saat di luar layar.", "uses": ["fx"], "wide": true },
+  { "name": "magic-circle", "title": "Magic Circle", "group": "Dunia", "description": "Lingkaran sihir berputar untuk pemuat, atau pengisi daya kalau diberi nilai.", "uses": ["sfx", "fx"], "wide": true },
+  { "name": "heraldic-flag", "title": "Heraldic Flag", "group": "Dunia", "description": "Panji kain yang berkibar. Lewatkan kursor untuk memanggil angin kencang.", "uses": ["sfx", "glyph", "coat-of-arms"], "wide": true },
+  { "name": "coat-of-arms", "title": "Coat of Arms", "group": "Dunia", "description": "Lambang keluarga yang dirakit dari pembagian perisai, warna, simbol, dan semboyan.", "uses": ["sfx", "fx", "glyph"] },
+  { "name": "faction-standing", "title": "Faction Standing", "group": "Dunia", "description": "Timbangan reputasi yang miring dari dibenci sampai dihormati.", "uses": ["sfx", "fx", "glyph"] },
+  { "name": "chronicle", "title": "Chronicle", "group": "Dunia", "description": "Garis waktu dari untaian medali. Buka satu medali untuk membaca kisahnya.", "uses": ["sfx", "fx", "glyph"] }
+]

@@ -326,6 +326,71 @@ const recipes = {
   type(kit) {
     note(kit, Math.floor(Math.random() * 3), { duration: 0.05, gain: 0.09 })
   },
+  coin(kit) {
+    for (const [at, degree] of [[0, 11], [0.07, 14]]) {
+      note(kit, degree, { at, duration: 0.3, gain: 0.12 })
+      hiss(kit, { at, from: 6200, q: 6, duration: 0.03, gain: 0.2 })
+    }
+  },
+  creak(kit) {
+    for (let i = 0; i < 9; i++)
+      slide(kit, { at: i * 0.055, from: 150 + i * 14 + Math.random() * 30, to: 120 + i * 12, duration: 0.05, gain: 0.2 })
+    hiss(kit, { from: 700, to: 1300, q: 6, attack: 0.1, duration: 0.5, gain: 0.2 })
+  },
+  thud(kit) {
+    slide(kit, { from: 120, to: 38, duration: 0.35, gain: 0.85 })
+    hiss(kit, { type: "lowpass", from: 700, to: 160, duration: 0.22, gain: 0.5 })
+  },
+  clash(kit) {
+    hiss(kit, { from: 5200, to: 3400, q: 3, duration: 0.16, gain: 0.45 })
+    for (const degree of [8, 11, 15]) note(kit, degree, { duration: 0.5, gain: 0.09 })
+  },
+  chain(kit) {
+    for (let i = 0; i < 6; i++)
+      hiss(kit, { at: i * 0.05 + Math.random() * 0.012, from: 3600 + Math.random() * 1800, q: 7, duration: 0.03, gain: 0.35 })
+  },
+  whoosh(kit) {
+    hiss(kit, { from: 500, to: 2600, q: 0.8, attack: 0.12, duration: 0.3, gain: 0.4 })
+  },
+  bubble(kit) {
+    for (let i = 0; i < 4; i++) {
+      const from = (220 + Math.random() * 260) * kit.voice.texture
+      slide(kit, { at: i * 0.08, from, to: from * 2.1, duration: 0.06, gain: 0.2 })
+    }
+  },
+  horn(kit) {
+    for (const [at, degree, duration] of [[0, 0, 0.35], [0.2, 2, 0.35], [0.4, 4, 0.9]])
+      note(kit, degree, { at, duration, gain: 0.22 })
+    hiss(kit, { from: 500, to: 800, attack: 0.1, duration: 0.8, gain: 0.08 })
+  },
+  drum(kit) {
+    slide(kit, { from: 150, to: 58, duration: 0.3, gain: 0.8 })
+    slide(kit, { at: 0.24, from: 150, to: 58, duration: 0.3, gain: 0.6 })
+  },
+  tick(kit) {
+    hiss(kit, { from: 3800, q: 5, duration: 0.018, gain: 0.3 })
+  },
+  shatter(kit) {
+    hiss(kit, { type: "highpass", from: 3000, to: 5200, duration: 0.28, gain: 0.4 })
+    for (let i = 0; i < 6; i++)
+      note(kit, 9 + Math.floor(Math.random() * 8), { at: i * 0.035, duration: 0.2, gain: 0.07 })
+  },
+  chime(kit) {
+    note(kit, 4, { duration: 1.1, gain: 0.2 })
+    note(kit, 8, { at: 0.02, duration: 0.8, gain: 0.07 })
+  },
+  thunder(kit) {
+    hiss(kit, { type: "lowpass", from: 1800, to: 120, attack: 0.01, duration: 1.3, gain: 0.8 })
+    slide(kit, { at: 0.05, from: 80, to: 34, duration: 0.9, gain: 0.5 })
+  },
+  lock(kit) {
+    clack(kit, 0, 0.35)
+    clack(kit, 0.09, 0.5)
+  },
+  rune(kit) {
+    note(kit, 2, { duration: 0.5, gain: 0.14 })
+    hiss(kit, { from: 1200, to: 3000, attack: 0.05, duration: 0.25, gain: 0.14 })
+  },
 } satisfies Record<string, (kit: Kit) => void>
 
 export type SfxName = keyof typeof recipes

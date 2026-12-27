@@ -12,12 +12,25 @@ const svg = (width, height, body) =>
     `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${width} ${height}'>${body}</svg>`
   ).replace(/%20/g, " ").replace(/%3D/g, "=").replace(/%2F/g, "/").replace(/%3A/g, ":")}")`
 
+/** A repeating texture. The filter runs once, when the browser rasterizes the tile. */
+const noise = (size, frequency, strength, { seed = 1, octaves = 3 } = {}) =>
+  svg(size, size, `<filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='${frequency}' numOctaves='${octaves}' seed='${seed}' stitchTiles='stitch'/><feColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 ${strength}'/></filter><rect width='${size}' height='${size}' filter='url(#n)'/>`)
+    .replace("viewBox=", `width='${size}' height='${size}' viewBox=`)
+
 const STAR = "M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z"
 
 export const manuscript = {
   fonts: ["@fontsource-variable/grenze-gotisch"],
   structure: {
     "realm-voice": "manuscript",
+    "realm-frame-w": "4px",
+    // Gold leaf over vellum.
+    "realm-sheen": `linear-gradient(105deg, #fff0 18%, rgb(255 246 205 / 0.55) 36%, #fff0 50%, #fff0 68%, rgb(255 246 205 / 0.35) 82%, #fff0), ${noise(120, "0.9", 0.07, { seed: 4 })}`,
+    "realm-grain": noise(220, "0.55", 0.07, { seed: 8, octaves: 5 }),
+    "realm-panel": `radial-gradient(90% 70% at 12% 0%, rgb(255 244 205 / 0.16), #fff0), radial-gradient(60% 50% at 100% 100%, rgb(110 70 20 / 0.12), #fff0), ${noise(220, "0.02", 0.07, { seed: 8, octaves: 5 })}`,
+    "realm-lit": "0.5",
+    "realm-shade": "0.24",
+    "realm-glow": "var(--gold)",
     "realm-font-display": '"Grenze Gotisch Variable", "Iowan Old Style", Georgia, serif',
     "realm-font-body": '"Grenze", "Iowan Old Style", Georgia, serif',
     // Corners are described per diagonal: a = top-left/bottom-right, b = the other two.
@@ -54,6 +67,8 @@ export const manuscript = {
       radius: "0.25rem",
     },
     pigments: {
+      button: "#d2a036",
+      "button-ink": "#1a2b2e",
       metal: "#d2a036",
       "metal-ink": "#74500a",
       gold: "#d2a036",
@@ -87,6 +102,8 @@ export const manuscript = {
       ring: "#e5be67",
     },
     pigments: {
+      button: "#dcae48",
+      "button-ink": "#14262a",
       metal: "#dcae48",
       "metal-ink": "#e5be67",
       gold: "#dcae48",
@@ -110,6 +127,14 @@ export const epic = {
   fonts: ["@fontsource/uncial-antiqua", "@fontsource-variable/alegreya"],
   structure: {
     "realm-voice": "epic",
+    "realm-frame-w": "3px",
+    // Brushed silver and mist.
+    "realm-sheen": "repeating-linear-gradient(90deg, rgb(255 255 255 / 0.1) 0 1px, #fff0 1px 3px), linear-gradient(180deg, rgb(255 255 255 / 0.6), #fff0 46%, rgb(0 0 0 / 0.05) 50%, rgb(255 255 255 / 0.25))",
+    "realm-grain": noise(240, "0.4", 0.05, { seed: 3, octaves: 5 }),
+    "realm-panel": `linear-gradient(0deg, rgb(190 215 205 / 0.14), #fff0 55%), radial-gradient(80% 60% at 50% 0%, rgb(255 255 255 / 0.12), #fff0), ${noise(240, "0.014 0.03", 0.06, { seed: 3, octaves: 5 })}`,
+    "realm-lit": "0.55",
+    "realm-shade": "0.2",
+    "realm-glow": "var(--metal)",
     "realm-font-display": '"Uncial Antiqua", "Iowan Old Style", Georgia, serif',
     "realm-font-body": '"Alegreya Variable", "Iowan Old Style", Georgia, serif',
     "realm-scoop": "0",
@@ -145,6 +170,8 @@ export const epic = {
       radius: "0.375rem",
     },
     pigments: {
+      button: "#a5bac5",
+      "button-ink": "#17281f",
       metal: "#a5bac5",
       "metal-ink": "#41606e",
       gold: "#d3b65a",
@@ -178,6 +205,8 @@ export const epic = {
       ring: "#c3d0d6",
     },
     pigments: {
+      button: "#c3d0d6",
+      "button-ink": "#122018",
       metal: "#c3d0d6",
       "metal-ink": "#b3c4cc",
       gold: "#d8bf6c",
@@ -205,6 +234,14 @@ export const celestial = {
   ],
   structure: {
     "realm-voice": "celestial",
+    "realm-frame-w": "2px",
+    // Pearl, with stars caught in it.
+    "realm-sheen": "linear-gradient(180deg, rgb(255 255 255 / 0.6), #fff0 58%)",
+    "realm-grain": noise(200, "1.1", 0.03, { seed: 6 }),
+    "realm-panel": `radial-gradient(90% 60% at 20% 0%, rgb(255 255 255 / 0.2), #fff0), radial-gradient(70% 60% at 100% 100%, rgb(150 190 255 / 0.16), #fff0), ${svg(160, 160, `<g fill='#fff' opacity='.4'><path transform='translate(20 26) scale(.8)' d='${STAR}'/><path transform='translate(112 14) scale(.45)' d='${STAR}'/><path transform='translate(74 88) scale(.6)' d='${STAR}'/><path transform='translate(136 120) scale(.9)' d='${STAR}'/><circle cx='50' cy='60' r='1'/><circle cx='130' cy='66' r='1'/><circle cx='30' cy='128' r='1.2'/><circle cx='96' cy='144' r='.8'/></g>`).replace("viewBox=", "width='160' height='160' viewBox=")}`,
+    "realm-lit": "0.75",
+    "realm-shade": "0.13",
+    "realm-glow": "var(--gold)",
     "realm-font-display": '"Philosopher", "Trebuchet MS", sans-serif',
     "realm-font-body": '"Nunito Variable", "Trebuchet MS", sans-serif',
     "realm-scoop": "0",
@@ -225,68 +262,72 @@ export const celestial = {
   },
   light: {
     base: {
-      background: "#d9e8f3",
-      foreground: "#333c52",
-      card: "#f8f2e6",
-      popover: "#fdf9f0",
-      primary: "#e3c07a",
-      secondary: "#e6ddcb",
-      muted: "#e4dccb",
-      "muted-foreground": "#555d72",
-      accent: "#ddd2bb",
-      border: "#c2b79e",
-      input: "#918872",
+      background: "#dde6f0",
+      foreground: "#3a4157",
+      card: "#f5f0e6",
+      popover: "#fbf8f1",
+      primary: "#ece2cc",
+      secondary: "#e9e1d1",
+      muted: "#e6dfd0",
+      "muted-foreground": "#565b6d",
+      accent: "#ded3bb",
+      border: "#d2c4a6",
+      input: "#8f8469",
       ring: "#2f67a8",
       radius: "0.75rem",
     },
     pigments: {
-      metal: "#e3c07a",
-      "metal-ink": "#7c5b1c",
-      gold: "#e8bd5e",
-      "gold-ink": "#7c5a14",
-      vermilion: "#c4482c",
-      "vermilion-ink": "#a8371d",
-      verdigris: "#237a6d",
+      button: "#f0e8d9",
+      "button-ink": "#39415a",
+      metal: "#dcc597",
+      "metal-ink": "#735627",
+      gold: "#eec06a",
+      "gold-ink": "#77560f",
+      vermilion: "#bd4a2c",
+      "vermilion-ink": "#a3381d",
+      verdigris: "#22776a",
       "verdigris-ink": "#1a6358",
-      lapis: "#2f67a8",
+      lapis: "#3569ab",
       "lapis-ink": "#275890",
-      amethyst: "#7a55b0",
+      amethyst: "#7c58b4",
       "amethyst-ink": "#68469a",
       vellum: "#fbf3df",
-      ink: "#333c52",
+      ink: "#39415a",
       wood: "#7a5a3c",
     },
   },
   dark: {
     base: {
-      background: "#1c2340",
-      foreground: "#f0e9da",
-      card: "#283153",
-      popover: "#303a60",
-      primary: "#dcc48f",
-      secondary: "#38426b",
-      muted: "#343e66",
-      "muted-foreground": "#b9bdd2",
-      accent: "#414c79",
-      border: "#4e5985",
-      input: "#7a85b0",
-      ring: "#e6d09e",
+      background: "#1a2031",
+      foreground: "#f0e9dc",
+      card: "#2a3247",
+      popover: "#343d56",
+      primary: "#ede5d6",
+      secondary: "#3a435e",
+      muted: "#374059",
+      "muted-foreground": "#bfbecd",
+      accent: "#454f6e",
+      border: "#55607f",
+      input: "#8691b3",
+      ring: "#f0d9a5",
     },
     pigments: {
-      metal: "#dcc48f",
-      "metal-ink": "#e6d09e",
-      gold: "#ecc566",
-      "gold-ink": "#f2d183",
-      vermilion: "#c64c31",
-      "vermilion-ink": "#ffa58c",
-      verdigris: "#2a8475",
+      button: "#f0e8d9",
+      "button-ink": "#39415a",
+      metal: "#dcc699",
+      "metal-ink": "#e6d3a8",
+      gold: "#f2c46d",
+      "gold-ink": "#f6d288",
+      vermilion: "#c24e33",
+      "vermilion-ink": "#ffa88f",
+      verdigris: "#2a8074",
       "verdigris-ink": "#7fdcc8",
-      lapis: "#3a75bc",
+      lapis: "#3f74b8",
       "lapis-ink": "#a3cdfb",
-      amethyst: "#8660c0",
+      amethyst: "#8562c0",
       "amethyst-ink": "#d3b8fb",
       vellum: "#f3e9d2",
-      ink: "#262e4a",
+      ink: "#39415a",
       wood: "#8a6846",
     },
   },
@@ -301,6 +342,14 @@ export const grim = {
   ],
   structure: {
     "realm-voice": "grim",
+    "realm-frame-w": "4px",
+    // Pitted iron, close to a fire.
+    "realm-sheen": `linear-gradient(168deg, rgb(255 226 170 / 0.3), #fff0 42%), ${noise(140, "0.45", 0.12, { seed: 9, octaves: 4 })}`,
+    "realm-grain": noise(240, "0.32", 0.075, { seed: 5, octaves: 5 }),
+    "realm-panel": `radial-gradient(75% 65% at 50% 0%, rgb(190 90 40 / 0.1), #fff0), radial-gradient(130% 110% at 50% 40%, #fff0 55%, rgb(0 0 0 / 0.3)), ${noise(240, "0.05 0.09", 0.035, { seed: 5, octaves: 5 })}`,
+    "realm-lit": "0.22",
+    "realm-shade": "0.5",
+    "realm-glow": "var(--vermilion)",
     "realm-font-display": '"Metamorphous", "Palatino Linotype", Palatino, serif',
     "realm-font-body": '"Spectral", "Palatino Linotype", Palatino, serif',
     "realm-scoop": "0",
@@ -336,6 +385,8 @@ export const grim = {
       radius: "0rem",
     },
     pigments: {
+      button: "#9c8650",
+      "button-ink": "#13100d",
       metal: "#9c8650",
       "metal-ink": "#4b3d1b",
       gold: "#a68c46",
@@ -369,6 +420,8 @@ export const grim = {
       ring: "#c2a96f",
     },
     pigments: {
+      button: "#a08a56",
+      "button-ink": "#0f0d0b",
       metal: "#a08a56",
       "metal-ink": "#b39c68",
       gold: "#b0924a",
@@ -388,7 +441,10 @@ export const grim = {
   },
 }
 
-export const realms = { manuscript, epic, celestial, grim }
+export const realms = { celestial, manuscript, epic, grim }
+
+/** The realm used when no data-realm is set. */
+export const BASE = "celestial"
 
 /** Fills in the shadcn tokens that always follow from the others. */
 export function baseTokens({ base, pigments }) {
@@ -409,6 +465,16 @@ export const themeTokens = {
   "animate-fantasi-wave": "fantasi-wave calc(3.2s * var(--realm-tempo, 1)) linear infinite",
   "animate-fantasi-bubble": "fantasi-bubble calc(2.8s * var(--realm-tempo, 1)) ease-in infinite",
   "animate-fantasi-flame": "fantasi-flame calc(900ms * var(--realm-tempo, 1)) ease-in-out infinite alternate",
+  "animate-fantasi-float": "fantasi-float calc(3.6s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
+  "animate-fantasi-sway": "fantasi-sway calc(2.8s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
+  "animate-fantasi-turn": "fantasi-turn calc(24s * var(--realm-tempo, 1)) linear infinite",
+  "animate-fantasi-glow": "fantasi-glow calc(1.8s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
+  "animate-fantasi-rise": "fantasi-rise calc(2.6s * var(--realm-tempo, 1)) ease-out infinite",
+  "animate-fantasi-twinkle": "fantasi-twinkle calc(2.2s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
+  "animate-fantasi-arrive": "fantasi-arrive calc(420ms * var(--realm-tempo, 1)) cubic-bezier(0.2, 1.4, 0.4, 1) both",
+  "animate-fantasi-leave": "fantasi-leave calc(200ms * var(--realm-tempo, 1)) ease-in both",
+  "animate-fantasi-unfurl": "fantasi-unfurl calc(520ms * var(--realm-tempo, 1)) cubic-bezier(0.2, 1.1, 0.4, 1) both",
+  "animate-fantasi-gleam": "fantasi-gleam calc(5s * var(--realm-tempo, 1)) ease-in-out infinite",
   // Tailwind drops theme keyframes that no --animate-* token refers to.
   "animate-fantasi-cooldown": "fantasi-cooldown 3s linear forwards",
 }
@@ -427,13 +493,64 @@ const round = (side) =>
   `min(calc(var(--notch, 8px) * var(--realm-round-${side}, 0)), var(--realm-round-max, 999px))`
 const innerRound = (side) => `max(0px, calc(${round(side)} - var(--edge-w, 1px)))`
 
+const lit = "rgb(255 255 255 / var(--realm-lit, 0.5))"
+const shade = "rgb(0 0 0 / var(--realm-shade, 0.24))"
+
+// What things are made of: a texture plus the way light catches the edges.
+const materials = {
+  metal: {
+    "background-image": "var(--realm-sheen)",
+    "box-shadow": `inset 0 1px 0 ${lit}, inset 0 -2px 0 ${shade}`,
+  },
+  enamel: {
+    "background-image": "linear-gradient(#0000 35%, rgb(0 0 0 / 0.24)), var(--realm-grain)",
+    "box-shadow": `inset 0 1.5px 0 rgb(255 255 255 / 0.38), inset 0 -2px 0 ${shade}`,
+  },
+  stone: {
+    "background-image": "linear-gradient(160deg, rgb(255 255 255 / 0.12), #0000 45%, rgb(0 0 0 / 0.14)), var(--realm-grain)",
+    "box-shadow": `inset 0 2px 0 rgb(255 255 255 / 0.2), inset 0 -4px 0 ${shade}`,
+  },
+  panel: { "background-image": "var(--realm-panel)" },
+  wood: {
+    "background-image": noise(260, "0.006 0.22", 0.16, { seed: 12, octaves: 4 }),
+    "box-shadow": "inset 0 2px 0 rgb(255 255 255 / 0.14), inset 0 -4px 0 rgb(0 0 0 / 0.28)",
+  },
+  // A hole cut into the surface: slots, tracks and wells.
+  pit: {
+    "background-image": "linear-gradient(rgb(0 0 0 / 0.18), #0000 60%)",
+    "box-shadow": "inset 0 2px 5px rgb(0 0 0 / 0.38), inset 0 -1px 0 rgb(255 255 255 / 0.14)",
+  },
+}
+
 export const css = {
+  // mat-* dresses an ordinary element, notch-* dresses the inside of a notch.
+  ...Object.fromEntries(
+    Object.entries(materials).flatMap(([name, look]) => [
+      [`@utility mat-${name}`, look],
+      [`@utility notch-${name}`, { "&::before": look }],
+    ])
+  ),
+  // Light that follows the pointer. Pair it with onPointerMove={gleam}.
+  "@utility realm-gleam": {
+    "&::after": {
+      content: '""',
+      position: "absolute",
+      inset: "0",
+      "pointer-events": "none",
+      background:
+        "radial-gradient(circle at var(--gleam-x, 50%) var(--gleam-y, 50%), color-mix(in oklab, var(--realm-glow) 45%, #fff8), #fff0 45%)",
+      "mix-blend-mode": "soft-light",
+      opacity: "0",
+      transition: "opacity 250ms",
+    },
+    "&:hover::after": { opacity: "1" },
+  },
   // The realm's corner shape with a real border.
   // Set --notch, --edge, --edge-w and --fill on the element.
   "@utility notch": {
     position: "relative",
     isolation: "isolate",
-    background: "var(--edge, currentColor)",
+    "background-color": "var(--edge, currentColor)",
     "border-radius": `${round("a")} ${round("b")}`,
     "clip-path": cut,
     mask,
@@ -442,7 +559,7 @@ export const css = {
       position: "absolute",
       inset: "var(--edge-w, 1px)",
       "z-index": "-1",
-      background: "var(--fill, transparent)",
+      "background-color": "var(--fill, transparent)",
       "border-radius": `${innerRound("a")} ${innerRound("b")}`,
       "clip-path": cut,
       mask,
@@ -470,5 +587,34 @@ export const css = {
   },
   "@keyframes fantasi-cooldown": {
     to: { "stroke-dashoffset": "-1" },
+  },
+  "@keyframes fantasi-float": { from: { translate: "0 3px" }, to: { translate: "0 -5px" } },
+  "@keyframes fantasi-sway": { from: { rotate: "-2.5deg" }, to: { rotate: "2.5deg" } },
+  "@keyframes fantasi-turn": { to: { rotate: "360deg" } },
+  "@keyframes fantasi-glow": { from: { opacity: "0.35" }, to: { opacity: "1" } },
+  "@keyframes fantasi-rise": {
+    "0%": { translate: "0 0", opacity: "0" },
+    "25%": { opacity: "1" },
+    "100%": { translate: "0 -36px", opacity: "0" },
+  },
+  "@keyframes fantasi-twinkle": {
+    from: { scale: "0.5", opacity: "0.2" },
+    to: { scale: "1", opacity: "1" },
+  },
+  "@keyframes fantasi-arrive": {
+    from: { opacity: "0", scale: "0.86", translate: "0 10px" },
+    to: { opacity: "1", scale: "1", translate: "0 0" },
+  },
+  "@keyframes fantasi-leave": {
+    from: { opacity: "1", scale: "1" },
+    to: { opacity: "0", scale: "0.94" },
+  },
+  "@keyframes fantasi-unfurl": {
+    from: { "clip-path": "inset(0 0 100% 0)", translate: "0 -8px" },
+    to: { "clip-path": "inset(0 -20% -20% -20%)", translate: "0 0" },
+  },
+  "@keyframes fantasi-gleam": {
+    "0%, 55%": { "background-position": "160% 0" },
+    "85%, 100%": { "background-position": "-60% 0" },
   },
 }

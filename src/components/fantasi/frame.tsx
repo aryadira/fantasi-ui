@@ -13,22 +13,22 @@ function Frame({ className, children, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="fantasi-frame"
-      className={cn("relative isolate p-6 text-card-foreground", className)}
+      className={cn("relative isolate p-7 text-card-foreground drop-shadow-[0_6px_10px_rgb(0_0_0/0.22)]", className)}
       {...props}
     >
       <span
         aria-hidden
-        className="notch absolute! inset-0 -z-10 [--edge-w:1.5px] [--edge:var(--metal-ink)] [--fill:var(--card)] [--notch:16px]"
+        className="notch mat-metal notch-panel absolute! inset-0 -z-10 [--edge-w:var(--realm-frame-w,4px)] [--edge:var(--metal)] [--fill:var(--card)] [--notch:18px]"
       />
       <span
         aria-hidden
-        className="notch pointer-events-none absolute! inset-[6px] -z-10 opacity-45 [--edge-w:1px] [--edge:var(--metal-ink)] [--fill:var(--card)] [--notch:16px]"
+        className="notch pointer-events-none absolute! inset-[9px] -z-10 opacity-55 [--edge-w:1px] [--edge:var(--metal-ink)] [--fill:var(--card)] [--notch:16px] before:[background-image:var(--realm-panel)]"
       />
       {corners.map((position) => (
         <span
           key={position}
           aria-hidden
-          className={cn("realm-ornament pointer-events-none absolute size-(--realm-ornament-size) bg-metal", position)}
+          className={cn("realm-ornament pointer-events-none absolute size-(--realm-ornament-size) bg-metal bg-(image:--realm-sheen)", position)}
         />
       ))}
       {children}

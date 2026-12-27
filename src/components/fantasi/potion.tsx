@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { playFx, pop } from "@/lib/fantasi-fx"
 import { playSfx } from "@/lib/fantasi-sfx"
 import { cn } from "@/lib/utils"
 
@@ -26,6 +27,14 @@ const tones = {
   gold: "fill-gold",
 }
 
+const pigments = {
+  health: "vermilion",
+  mana: "lapis",
+  stamina: "verdigris",
+  arcane: "amethyst",
+  gold: "gold",
+}
+
 function Potion({
   value,
   max = 100,
@@ -49,12 +58,17 @@ function Potion({
   const previous = React.useRef(value)
 
   React.useEffect(() => {
-    if (sound && value !== previous.current)
-      playSfx(value > previous.current ? "fill" : "drink", drawing.current, { auto: true })
+    if (value !== previous.current) {
+      const rising = value > previous.current
+      if (sound) playSfx(rising ? "fill" : "drink", drawing.current, { auto: true })
+      if (rising) playFx("motes", drawing.current, { color: pigments[tone], amount: 0.6 })
+      pop(drawing.current, 0.06)
+    }
     previous.current = value
-  }, [sound, value])
+  }, [sound, tone, value])
 
   const clipId = React.useId()
+  const glassId = React.useId()
   const { path, top, bottom, shine } = shapes[shape]
   const amount = Math.min(Math.max(value, 0), max)
   const ratio = max > 0 ? amount / max : 0
@@ -68,10 +82,25 @@ function Potion({
       aria-valuemax={max}
       aria-valuenow={amount}
       data-slot="fantasi-potion"
-      className={cn("inline-block w-28", className)}
+      className={cn("relative inline-block w-28", className)}
       {...props}
     >
-      <svg ref={drawing} aria-hidden viewBox="0 0 120 160" className="block h-auto w-full">
+      <svg ref={drawing} aria-hidden viewBox="0 0 120 160" className="block h-auto w-full overflow-visible">
+        <defs>
+          <radialGradient id={glassId} cx="0.35" cy="0.3" r="0.85">
+            <stop offset="0" stopColor="white" stopOpacity="0.42" />
+            <stop offset="0.45" stopColor="white" stopOpacity="0" />
+            <stop offset="1" stopColor="black" stopOpacity="0.45" />
+          </radialGradient>
+        </defs>
+        <ellipse
+          cx="60"
+          cy="100"
+          rx="64"
+          ry="58"
+          className={cn("animate-fantasi-glow blur-xl motion-reduce:animate-none", tones[tone])}
+          style={{ fillOpacity: ratio * 0.42 }}
+        />
         <clipPath id={clipId}>
           <path d={path} />
         </clipPath>
@@ -95,11 +124,14 @@ function Potion({
             <g fill="rgb(255 255 255 / 0.55)" className="motion-reduce:hidden">
               <circle cx="52" cy="140" r="2.5" className="animate-fantasi-bubble opacity-0" />
               <circle cx="66" cy="136" r="1.8" className="animate-fantasi-bubble opacity-0 [animation-delay:900ms]" />
+              <circle cx="40" cy="134" r="3" className="animate-fantasi-bubble opacity-0 [animation-delay:500ms]" />
+              <circle cx="76" cy="130" r="2.2" className="animate-fantasi-bubble opacity-0 [animation-delay:2200ms]" />
               <circle cx="59" cy="142" r="1.4" className="animate-fantasi-bubble opacity-0 [animation-delay:1700ms]" />
             </g>
           ) : null}
         </g>
-        <path d={shine} fill="none" stroke="rgb(255 255 255 / 0.55)" strokeWidth="4" strokeLinecap="round" />
+        <path d={path} fill={`url(#${glassId})`} />
+        <path d={shine} fill="none" stroke="rgb(255 255 255 / 0.75)" strokeWidth="5" strokeLinecap="round" />
         <path d={path} className="fill-none stroke-foreground" strokeWidth="3" strokeLinejoin="round" />
         <path d={shape === "vial" ? "M46 6h28v18H46z" : "M51 6h18v18H51z"} className="fill-wood" />
         <rect

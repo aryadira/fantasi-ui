@@ -6,9 +6,9 @@ import { cn } from "@/lib/utils"
 function Rod({ className }: { className?: string }) {
   return (
     <span aria-hidden className={cn("absolute inset-0 -z-10 block", className)}>
-      <span className="absolute inset-y-[22%] left-0 w-3 rounded-l-full bg-metal" />
-      <span className="absolute inset-y-[22%] right-0 w-3 rounded-r-full bg-metal" />
-      <span className="absolute inset-x-2.5 inset-y-0 rounded-[3px] bg-wood shadow-[inset_0_3px_0_rgb(255_255_255/0.14),inset_0_-4px_0_rgb(0_0_0/0.22)]" />
+      <span className="absolute inset-y-[22%] left-0 w-3 rounded-l-full mat-metal bg-metal" />
+      <span className="absolute inset-y-[22%] right-0 w-3 rounded-r-full mat-metal bg-metal" />
+      <span className="absolute inset-x-2.5 inset-y-0 rounded-[3px] mat-wood bg-wood" />
     </span>
   )
 }
@@ -68,12 +68,12 @@ function Scroll({
         id={contentId}
         inert={!open}
         className={cn(
-          "mx-5 grid transition-[grid-template-rows] duration-500 ease-in-out motion-reduce:transition-none",
+          "mx-5 grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.3,1.25,0.5,1)] motion-reduce:transition-none",
           open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         )}
       >
-        <div className="min-h-0 overflow-hidden bg-vellum text-ink shadow-[inset_10px_0_12px_-10px_rgb(74_48_20/0.55),inset_-10px_0_12px_-10px_rgb(74_48_20/0.55)]">
-          <div className="px-6 py-5">{children}</div>
+        <div className="min-h-0 overflow-hidden bg-vellum bg-(image:--realm-grain) text-ink shadow-[inset_10px_0_12px_-10px_rgb(74_48_20/0.55),inset_-10px_0_12px_-10px_rgb(74_48_20/0.55)]">
+          <div className="bg-[linear-gradient(rgb(74_48_20/0.35),transparent_18px,transparent_calc(100%-18px),rgb(74_48_20/0.35))] px-7 py-7">{children}</div>
         </div>
       </div>
       <div className="relative isolate h-5">

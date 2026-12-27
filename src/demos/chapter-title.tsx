@@ -1,0 +1,13 @@
+import { ChapterTitle } from "@/components/fantasi/chapter-title"
+
+export default function ChapterTitleDemo() {
+  return (
+    <ChapterTitle
+      className="@container max-w-2xl"
+      act="Babak Tiga"
+      title="Kota di Bawah Bulan"
+      subtitle="Lampunya menyala, tapi tidak ada yang pulang."
+      replayLabel="Putar lagi"
+    />
+  )
+}

@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { playFx, pop, shake } from "@/lib/fantasi-fx"
 import { playSfx } from "@/lib/fantasi-sfx"
 import { cn } from "@/lib/utils"
 
@@ -50,6 +51,11 @@ function WaxSeal({
     timer.current = window.setTimeout(() => {
       stopMelting.current?.()
       playSfx("stamp", element)
+      const seal = element.querySelector("svg")
+      playFx("sparks", seal, { color: "vermilion" })
+      playFx("puff", seal)
+      pop(seal, 0.1)
+      shake(element, 3)
       setHolding(false)
       setInnerSealed(true)
       onSeal?.()
@@ -63,6 +69,7 @@ function WaxSeal({
   }
 
   const melted = holding || sealed
+  const wax = React.useId()
 
   return (
     <button
@@ -92,7 +99,12 @@ function WaxSeal({
       )}
       {...props}
     >
-      <svg aria-hidden viewBox="0 0 100 100" className="size-28 overflow-visible">
+      <svg aria-hidden viewBox="0 0 100 100" className="size-32 overflow-visible drop-shadow-[0_5px_5px_rgb(0_0_0/0.35)]">
+        <radialGradient id={wax} cx="0.32" cy="0.24" r="0.9">
+          <stop offset="0" stopColor="color-mix(in oklab, var(--vermilion) 60%, white)" />
+          <stop offset="0.35" stopColor="var(--vermilion)" />
+          <stop offset="1" stopColor="color-mix(in oklab, var(--vermilion) 55%, black)" />
+        </radialGradient>
         <circle
           cx="50"
           cy="50"
@@ -106,7 +118,8 @@ function WaxSeal({
         />
         <path
           d={BLOB}
-          className="origin-center fill-vermilion transition-transform ease-in"
+          fill={`url(#${wax})`}
+          className="origin-center transition-transform ease-in"
           style={{
             transform: melted ? "scale(1)" : "scale(0.22)",
             transitionDuration: holding ? `${duration}ms` : "260ms",

@@ -1,14 +1,15 @@
 import * as React from "react"
 
+import { gleam, playFx, pop } from "@/lib/fantasi-fx"
 import { playSfx } from "@/lib/fantasi-sfx"
 import { cn } from "@/lib/utils"
 
 const tones = {
-  vermilion: "[--fill:var(--vermilion)] text-white",
-  verdigris: "[--fill:var(--verdigris)] text-white",
-  lapis: "[--fill:var(--lapis)] text-white",
-  amethyst: "[--fill:var(--amethyst)] text-white",
-  gold: "[--fill:var(--gold)] text-ink",
+  vermilion: "notch-enamel [--fill:var(--vermilion)] text-white",
+  verdigris: "notch-enamel [--fill:var(--verdigris)] text-white",
+  lapis: "notch-enamel [--fill:var(--lapis)] text-white",
+  amethyst: "notch-enamel [--fill:var(--amethyst)] text-white",
+  gold: "notch-metal [--fill:var(--gold)] text-ink",
 }
 
 function SpellButton({
@@ -44,15 +45,18 @@ function SpellButton({
       if (left === 0) {
         window.clearInterval(interval)
         playSfx("ready", face.current, { auto: true })
+        playFx("ring", face.current, { color: tone })
+        pop(face.current)
       }
     }, 100)
     return () => window.clearInterval(interval)
-  }, [readyAt])
+  }, [readyAt, tone])
 
   function cast() {
     if (disabled) return
     if (cooling) return void playSfx("denied", face.current)
     playSfx("cast", face.current)
+    playFx("burst", face.current, { color: tone, amount: 0.8 })
     onCast?.()
     if (cooldown > 0) {
       setReadyAt(Date.now() + cooldown)
@@ -91,8 +95,9 @@ function SpellButton({
       aria-keyshortcuts={hotkey}
       disabled={disabled}
       onClick={cast}
+      onPointerMove={gleam}
       className={cn(
-        "notch size-16 shrink-0 outline-none transition-[translate] duration-100 [--edge-w:3px] [--edge:var(--metal-ink)] [--notch:9px] focus-visible:[--edge-w:5px] focus-visible:[--edge:var(--ring)] disabled:opacity-50 [&_svg:not([class*='size-'])]:size-7",
+        "notch mat-metal realm-gleam size-18 [--realm-round-max:999px] shrink-0 outline-none transition-[translate] duration-100 [--edge-w:calc(var(--realm-frame-w,4px)+1px)] [--edge:var(--metal)] [--notch:12px] focus-visible:[--edge-w:6px] focus-visible:[--edge:var(--ring)] disabled:opacity-50 [&_svg]:size-10",
         cooling ? "cursor-default" : "cursor-pointer hover:brightness-110 active:translate-y-0.5",
         tones[tone],
         className
@@ -103,7 +108,7 @@ function SpellButton({
         {children}
       </span>
       {cooling ? (
-        <span aria-hidden className="realm-round absolute inset-[3px] overflow-hidden [--notch:8px]">
+        <span aria-hidden className="realm-round absolute inset-[calc(var(--realm-frame-w,4px)+1px)] overflow-hidden [--notch:10px]">
           <svg key={readyAt} viewBox="0 0 40 40" className="absolute inset-0 size-full -rotate-90 scale-150">
             <circle
               cx="20"
@@ -126,7 +131,7 @@ function SpellButton({
       {hotkey ? (
         <kbd
           aria-hidden
-          className="absolute bottom-[7px] right-[11px] font-sans text-xs font-bold uppercase leading-none"
+          className="absolute bottom-[8px] right-[10px] rounded-xs bg-ink/80 px-1 py-px text-white font-sans text-[11px] font-bold uppercase leading-none"
         >
           {hotkey}
         </kbd>

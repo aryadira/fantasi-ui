@@ -1,8 +1,11 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
-import { baseTokens, css, manuscript, realms, themeTokens } from "./theme.mjs"
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs"
+import { BASE, baseTokens, css, realms, themeTokens } from "./theme.mjs"
 
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"))
-const items = readJson("scripts/components.json")
+const items = readdirSync("scripts/components")
+  .filter((file) => file.endsWith(".json"))
+  .sort()
+  .flatMap((file) => readJson(`scripts/components/${file}`))
 const realmList = readJson("scripts/realms.json")
 
 const custom = (object) =>
@@ -14,7 +17,8 @@ const colors = (object) =>
       .map((name) => [`color-${name}`, `var(--${name})`])
   )
 
-const pigmentColors = colors(manuscript.light.pigments)
+const base = realms[BASE]
+const pigmentColors = colors(base.light.pigments)
 
 /** The selector blocks that switch a page, or part of one, to a realm. */
 function realmCss(id, { structure, light, dark }) {
@@ -50,13 +54,13 @@ writeFileSync(
 
 ${rules({
   ":root": custom({
-    ...manuscript.structure,
-    ...baseTokens(manuscript.light),
-    ...manuscript.light.pigments,
+    ...base.structure,
+    ...baseTokens(base.light),
+    ...base.light.pigments,
   }),
-  ".dark": custom({ ...baseTokens(manuscript.dark), ...manuscript.dark.pigments }),
+  ".dark": custom({ ...baseTokens(base.dark), ...base.dark.pigments }),
   "@theme inline": custom({
-    ...colors(baseTokens(manuscript.light)),
+    ...colors(baseTokens(base.light)),
     ...pigmentColors,
     ...themeTokens,
   }),
@@ -82,27 +86,18 @@ const registry = {
       extends: "none",
       title: "Fantasi foundation",
       description: "Pigments, corner shapes, ornaments and keyframes used by every component.",
-      dependencies: manuscript.fonts.map(packageName),
+      dependencies: base.fonts.map(packageName),
       cssVars: {
         theme: { ...pigmentColors, ...themeTokens },
-        light: { ...manuscript.structure, ...manuscript.light.pigments },
-        dark: manuscript.dark.pigments,
+        light: { ...base.structure, ...base.light.pigments },
+        dark: base.dark.pigments,
       },
-      css: { ...fontImports(manuscript.fonts), ...css },
+      css: { ...fontImports(base.fonts), ...css },
       files: [],
     },
-    ...realmList.map(({ id, item, title, description }) => {
+    ...realmList.flatMap(({ id, item, title, description }) => {
       const realm = realms[id]
-      if (id === "manuscript")
-        return {
-          name: item,
-          type: "registry:theme",
-          title,
-          description,
-          cssVars: { light: baseTokens(realm.light), dark: baseTokens(realm.dark) },
-          files: [],
-        }
-      return {
+      const scoped = {
         name: item,
         type: "registry:style",
         extends: "none",
@@ -113,6 +108,19 @@ const registry = {
         css: { ...fontImports(realm.fonts), ...realmCss(id, realm) },
         files: [],
       }
+      if (id !== BASE) return scoped
+      // The base realm also comes as plain shadcn tokens for a whole project.
+      return [
+        scoped,
+        {
+          name: "realm",
+          type: "registry:theme",
+          title,
+          description,
+          cssVars: { light: baseTokens(realm.light), dark: baseTokens(realm.dark) },
+          files: [],
+        },
+      ]
     }),
     {
       name: "sfx",
@@ -123,9 +131,18 @@ const registry = {
         { path: "src/lib/fantasi-sfx.ts", type: "registry:lib", target: "lib/fantasi-sfx.ts" },
       ],
     },
-    ...items.map(({ name, title, description, dependencies = [], uses = [] }) => ({
+    {
+      name: "fx",
+      type: "registry:lib",
+      title: "Fantasi effects",
+      description: "Particles, shakes and pointer light, styled by the realm around the element.",
+      files: [
+        { path: "src/lib/fantasi-fx.ts", type: "registry:lib", target: "lib/fantasi-fx.ts" },
+      ],
+    },
+    ...items.map(({ name, title, description, dependencies = [], uses = [], set = false }) => ({
       name,
-      type: "registry:component",
+      type: set ? "registry:block" : "registry:component",
       title,
       description,
       dependencies,

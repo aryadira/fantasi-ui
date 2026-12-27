@@ -1,14 +1,19 @@
 import * as React from "react"
-import { Check, Copy } from "lucide-react"
 
 import { Button } from "@/components/fantasi/button"
+import { EmberField } from "@/components/fantasi/ember-field"
 import { Divider } from "@/components/fantasi/divider"
+import { Glyph } from "@/components/fantasi/glyph"
+import { Scene } from "@/components/fantasi/scene"
 import { SoundToggle } from "@/components/fantasi/sound-toggle"
 import { TorchSwitch } from "@/components/fantasi/torch-switch"
-import { cn } from "@/lib/utils"
-import manifest from "../../scripts/components.json"
+
+import { gleam } from "@/lib/fantasi-fx"
 
 import { Battle } from "./battle"
+import { items, sets } from "./catalog"
+import { Code } from "./code"
+import { Gallery, Sets } from "./gallery"
 import { RealmPicker, realms } from "./realm-picker"
 import { Soundboard } from "./soundboard"
 
@@ -19,86 +24,6 @@ const REGISTRY = `{
   }
 }`
 
-const demos = import.meta.glob<React.ComponentType>("../demos/*.tsx", {
-  eager: true,
-  import: "default",
-})
-const sources = import.meta.glob<string>("../demos/*.tsx", {
-  eager: true,
-  import: "default",
-  query: "?raw",
-})
-const groups = [...new Set(manifest.map((item) => item.group))]
-
-function CopyButton({ text, label }: { text: string; label: string }) {
-  const [copied, setCopied] = React.useState(false)
-
-  async function copy() {
-    await navigator.clipboard.writeText(text)
-    setCopied(true)
-    window.setTimeout(() => setCopied(false), 1600)
-  }
-
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      onClick={copy}
-      className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-    >
-      {copied ? <Check className="size-4 text-verdigris-ink" /> : <Copy className="size-4" />}
-      <span role="status" className="sr-only">{copied ? "Tersalin" : ""}</span>
-    </button>
-  )
-}
-
-function Code({ children, className }: { children: string; className?: string }) {
-  return (
-    <div className={cn("relative border border-border bg-card", className)}>
-      <pre tabIndex={0} className="max-h-[28rem] overflow-auto p-4 pr-12 font-mono text-[13px] leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-ring">
-        {children}
-      </pre>
-      <div className="absolute right-1 top-1 bg-card">
-        <CopyButton text={children} label="Salin kode" />
-      </div>
-    </div>
-  )
-}
-
-function Example({ item }: { item: (typeof manifest)[number] }) {
-  const [showCode, setShowCode] = React.useState(false)
-  const path = `../demos/${item.name}.tsx`
-  const Demo = demos[path]
-  const command = `npx shadcn@latest add @fantasi/${item.name}`
-
-  return (
-    <section id={item.name} aria-labelledby={`${item.name}-title`} className="min-w-0">
-      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-        <div className="max-w-xl">
-          <h3 id={`${item.name}-title`} className="font-display text-4xl font-semibold leading-none">
-            {item.title}
-          </h3>
-          <p className="mt-2 text-muted-foreground">{item.description}</p>
-        </div>
-        <Button variant="outline" size="sm" aria-pressed={showCode} onClick={() => setShowCode(!showCode)}>
-          {showCode ? "Lihat hasil" : "Lihat kode"}
-        </Button>
-      </div>
-      {showCode ? (
-        <Code className="mt-4">{sources[path].trim()}</Code>
-      ) : (
-        <div className="mt-4 flex min-h-72 items-center justify-center border border-border px-4 py-10 sm:px-8">
-          <Demo />
-        </div>
-      )}
-      <div className="flex items-center justify-between border border-t-0 border-border bg-card py-0.5 pl-4 pr-1">
-        <code className="overflow-x-auto whitespace-nowrap font-mono text-[13px]">{command}</code>
-        <CopyButton text={command} label={`Salin perintah instal ${item.title}`} />
-      </div>
-    </section>
-  )
-}
-
 export function App() {
   const [light, setLight] = React.useState(
     () => !document.documentElement.classList.contains("dark")
@@ -106,9 +31,28 @@ export function App() {
 
   const [realm, setRealm] = React.useState(() => {
     const saved = document.documentElement.dataset.realm
-    return realms.some(({ id }) => id === saved) ? saved! : "manuscript"
+    return realms.some(({ id }) => id === saved) ? saved! : "celestial"
   })
   const { item: realmItem } = realms.find(({ id }) => id === realm)!
+
+  // The page renders after the browser looks for the #component in the address.
+  // Demos above it still grow while they load, so hold on until things settle
+  // or the reader scrolls.
+  React.useEffect(() => {
+    const target = location.hash && document.getElementById(location.hash.slice(1))
+    if (!target) return
+    const hold = new ResizeObserver(() => target.scrollIntoView())
+    const release = () => hold.disconnect()
+    const events = ["wheel", "touchstart", "keydown", "pointerdown"] as const
+    hold.observe(document.body)
+    events.forEach((name) => window.addEventListener(name, release, { once: true, passive: true }))
+    const timer = window.setTimeout(release, 5000)
+    return () => {
+      release()
+      window.clearTimeout(timer)
+      events.forEach((name) => window.removeEventListener(name, release))
+    }
+  }, [])
 
   function changeRealm(next: string) {
     setRealm(next)
@@ -137,6 +81,7 @@ export function App() {
           <a href="#top" className="mr-auto whitespace-nowrap font-display text-(length:--brand-size) font-bold leading-none">
             Fantasi UI
           </a>
+          <a href="#set" className="hidden font-semibold hover:text-metal-ink md:block">Set</a>
           <a href="#tema" className="hidden font-semibold hover:text-metal-ink md:block">Tema</a>
           <a href="#pasang" className="hidden font-semibold hover:text-metal-ink sm:block">Pasang</a>
           <a href="#komponen" className="hidden font-semibold hover:text-metal-ink sm:block">Komponen</a>
@@ -156,112 +101,96 @@ export function App() {
         </div>
       </header>
 
-      <main id="top" className="mx-auto max-w-7xl px-4 sm:px-8">
-        <div className="grid items-center gap-12 py-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-20">
-          <div>
-            <h1 className="text-balance font-display text-(length:--hero-size) font-bold leading-[0.95]">
-              Komponen React untuk aplikasi yang punya naga
-            </h1>
-            <p className="mt-6 max-w-lg text-xl leading-snug text-muted-foreground">
-              {manifest.length} komponen fantasi dalam empat tema, dibangun dengan Tailwind CSS dan
-              Radix. Kodenya disalin ke proyekmu, jadi bebas kamu ubah.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild size="lg">
-                <a href="#komponen">Jelajahi komponen</a>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <a href="#pasang">Cara pasang</a>
-              </Button>
-            </div>
-          </div>
-          <Battle />
-        </div>
-
-        <section id="tema" className="pb-16">
-          <h2 className="font-display text-(length:--heading-size) font-bold leading-none">Empat tema, komponen yang sama</h2>
-          <p className="mb-8 mt-3 max-w-xl text-muted-foreground">
-            Warna, huruf, bentuk sudut, hiasan, suara, dan tempo geraknya berubah. Kode komponennya tidak.
-          </p>
-          <RealmPicker value={realm} onValueChange={changeRealm} />
-        </section>
-
-        <section id="suara" className="pb-16">
-          <h2 className="font-display text-(length:--heading-size) font-bold leading-none">Tiap tema punya suaranya</h2>
-          <p className="mb-8 mt-3 max-w-xl text-muted-foreground">
-            Semua suara dibuat langsung oleh browser, tanpa file audio. Ganti temanya, lalu tekan
-            tombol yang sama untuk mendengar bedanya.
-          </p>
-          <Soundboard />
-        </section>
-
-        <Divider variant="sword" />
-
-        <section id="pasang" className="grid gap-8 py-16 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
-          <div>
-            <h2 className="font-display text-(length:--heading-size) font-bold leading-none">Pasang</h2>
-            <p className="mt-3 max-w-sm text-muted-foreground">
-              Butuh proyek React dengan Tailwind CSS 4 dan shadcn yang sudah di-init.
-            </p>
-          </div>
-          <ol className="grid min-w-0 gap-8">
-            <li className="min-w-0">
-              <p className="mb-3">
-                Daftarkan registry Fantasi di <code className="font-mono text-[0.85em]">components.json</code>.
+      <main id="top">
+        <Scene onPointerMove={gleam}>
+          <EmberField className="absolute inset-0" />
+          <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-12 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-20">
+            <div>
+              <h1 className="text-balance font-display text-(length:--hero-size) font-bold leading-[0.95] [text-shadow:0_2px_24px_rgb(0_0_0/0.5)]">
+                Komponen React untuk aplikasi yang punya naga
+              </h1>
+              <p className="mt-6 max-w-lg text-xl leading-snug [text-shadow:0_1px_8px_rgb(0_0_0/0.8)]">
+                {items.length} komponen fantasi dan {sets.length} layar game siap pakai dalam empat tema, dibangun dengan Tailwind CSS dan
+                Radix. Kodenya disalin ke proyekmu, jadi bebas kamu ubah.
               </p>
-              <Code>{REGISTRY}</Code>
-            </li>
-            <li className="min-w-0">
-              <p className="mb-3">Tambahkan komponen yang kamu mau. Pigmen dan animasinya ikut terpasang.</p>
-              <Code>npx shadcn@latest add @fantasi/potion</Code>
-            </li>
-            <li className="min-w-0">
-              <p className="mb-3">
-                {realm === "manuscript"
-                  ? "Mau seluruh palet tema Manuskrip juga? Langkah ini opsional dan mengganti warna dasar shadcn milikmu."
-                  : "Pasang tema yang sedang kamu pilih, lalu aktifkan di elemen html atau di bagian halaman mana pun."}
-              </p>
-              <Code>{`npx shadcn@latest add @fantasi/${realmItem}`}</Code>
-              {realm === "manuscript" ? null : (
-                <Code className="mt-3">{`<html data-realm="${realm}">`}</Code>
-              )}
-            </li>
-          </ol>
-        </section>
-
-        <div id="komponen" className="grid gap-12 pb-24 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-16">
-          <nav aria-label="Daftar komponen" className="hidden lg:block">
-            <div className="sticky top-24 grid max-h-[calc(100vh-7rem)] gap-5 overflow-y-auto pb-6">
-              {groups.map((group) => (
-                <div key={group}>
-                  <p className="font-display text-2xl font-semibold leading-tight text-metal-ink">{group}</p>
-                  <ul className="mt-1">
-                    {manifest
-                      .filter((item) => item.group === group)
-                      .map((item) => (
-                        <li key={item.name}>
-                          <a href={`#${item.name}`} className="block py-0.5 leading-snug text-muted-foreground hover:text-foreground">
-                            {item.title}
-                          </a>
-                        </li>
-                      ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </nav>
-          <div className="grid min-w-0 gap-20">
-            {groups.map((group) => (
-              <div key={group} className="grid min-w-0 gap-16">
-                <h2 className="font-display text-(length:--heading-size) font-bold leading-none text-metal-ink">{group}</h2>
-                {manifest
-                  .filter((item) => item.group === group)
-                  .map((item) => (
-                    <Example key={item.name} item={item} />
-                  ))}
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button asChild size="lg" seal={<Glyph name="star" />}>
+                  <a href="#set">Mainkan layarnya</a>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                  <a href="#komponen">Jelajahi komponen</a>
+                </Button>
               </div>
-            ))}
+            </div>
+            <Battle />
           </div>
+        </Scene>
+
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+
+          {sets.length > 0 ? (
+            <section id="set" className="py-16">
+              <h2 className="font-display text-(length:--heading-size) font-bold leading-none">Dirakit jadi layar game</h2>
+              <p className="mb-6 mt-3 max-w-xl text-muted-foreground">
+                Tiap layar tersusun dari komponen satuan dan benar-benar jalan. Pasang satu layar, semua
+                komponennya ikut.
+              </p>
+              <Sets />
+            </section>
+          ) : null}
+
+          <section id="tema" className="pb-16">
+            <h2 className="font-display text-(length:--heading-size) font-bold leading-none">Empat tema, komponen yang sama</h2>
+            <p className="mb-8 mt-3 max-w-xl text-muted-foreground">
+              Warna, huruf, bentuk sudut, hiasan, suara, dan tempo geraknya berubah. Kode komponennya tidak.
+            </p>
+            <RealmPicker value={realm} onValueChange={changeRealm} />
+          </section>
+
+          <section id="suara" className="pb-16">
+            <h2 className="font-display text-(length:--heading-size) font-bold leading-none">Tiap tema punya suaranya</h2>
+            <p className="mb-8 mt-3 max-w-xl text-muted-foreground">
+              Semua suara dibuat langsung oleh browser, tanpa file audio. Ganti temanya, lalu tekan
+              tombol yang sama untuk mendengar bedanya.
+            </p>
+            <Soundboard />
+          </section>
+
+          <Divider variant="sword" />
+
+          <section id="pasang" className="grid gap-8 py-16 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+            <div>
+              <h2 className="font-display text-(length:--heading-size) font-bold leading-none">Pasang</h2>
+              <p className="mt-3 max-w-sm text-muted-foreground">
+                Butuh proyek React dengan Tailwind CSS 4 dan shadcn yang sudah di-init.
+              </p>
+            </div>
+            <ol className="grid min-w-0 gap-8">
+              <li className="min-w-0">
+                <p className="mb-3">
+                  Daftarkan registry Fantasi di <code className="font-mono text-[0.85em]">components.json</code>.
+                </p>
+                <Code>{REGISTRY}</Code>
+              </li>
+              <li className="min-w-0">
+                <p className="mb-3">Tambahkan komponen yang kamu mau. Pigmen dan animasinya ikut terpasang.</p>
+                <Code>npx shadcn@latest add @fantasi/potion</Code>
+              </li>
+              <li className="min-w-0">
+                <p className="mb-3">
+                  {realm === "celestial"
+                    ? "Mau seluruh palet tema Celestial juga? Langkah ini opsional dan mengganti warna dasar shadcn milikmu."
+                    : "Pasang tema yang sedang kamu pilih, lalu aktifkan di elemen html atau di bagian halaman mana pun."}
+                </p>
+                <Code>{`npx shadcn@latest add @fantasi/${realm === "celestial" ? "realm" : realmItem}`}</Code>
+                {realm === "celestial" ? null : (
+                  <Code className="mt-3">{`<html data-realm="${realm}">`}</Code>
+                )}
+              </li>
+            </ol>
+          </section>
+
+          <Gallery />
         </div>
       </main>
 

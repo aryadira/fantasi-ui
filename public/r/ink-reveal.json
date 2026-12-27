@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ink-reveal",
+  "title": "Ink Reveal",
+  "description": "Isi yang muncul seperti tinta merembes di kertas begitu terlihat di layar.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@fantasi/theme",
+    "@fantasi/sfx",
+    "@fantasi/fx"
+  ],
+  "files": [
+    {
+      "path": "src/components/fantasi/ink-reveal.tsx",
+      "content": "import * as React from \"react\"\n\nimport { prefersReducedMotion } from \"@/lib/fantasi-fx\"\nimport { playSfx } from \"@/lib/fantasi-sfx\"\nimport { cn } from \"@/lib/utils\"\n\n// x and y in percent, then how early and how far each drop spreads.\nconst drops = [\n  [50, 46, 0, 78], [22, 26, 0.1, 52], [78, 30, 0.16, 56], [30, 76, 0.2, 56], [72, 78, 0.12, 54],\n  [6, 52, 0.34, 46], [95, 56, 0.36, 46], [50, 6, 0.3, 46], [50, 97, 0.36, 46], [4, 4, 0.46, 44], [97, 4, 0.48, 44], [3, 97, 0.5, 44], [97, 97, 0.5, 44],\n]\n\nconst mask = (progress: number, lead: number) =>\n  drops\n    .map(([x, y, delay, reach]) => {\n      const t = Math.min(Math.max((progress + lead - delay) / (1 - delay), 0), 1)\n      const radius = (1 - (1 - t) ** 2.2) * reach * 1.25\n      return `radial-gradient(circle at ${x}% ${y}%, #000 ${Math.max(radius - 5, 0)}cqw, #0000 ${radius}cqw)`\n    })\n    .join(\",\")\n\n/** Content that bleeds onto the page like wet ink, as soon as it is seen. */\nfunction InkReveal({\n  revealed,\n  duration = 1800,\n  tone = \"ink\",\n  className,\n  children,\n  ...props\n}: React.ComponentProps<\"div\"> & {\n  /** Leave it out to start when the element scrolls into view. */\n  revealed?: boolean\n  duration?: number\n  /** Color of the wet edge. */\n  tone?: \"ink\" | \"lapis\" | \"vermilion\" | \"verdigris\" | \"amethyst\"\n}) {\n  const root = React.useRef<HTMLDivElement>(null)\n  const page = React.useRef<HTMLDivElement>(null)\n  const wet = React.useRef<HTMLDivElement>(null)\n  const [seen, setSeen] = React.useState(false)\n  const open = revealed ?? seen\n\n  React.useEffect(() => {\n    if (revealed !== undefined) return\n    const observer = new IntersectionObserver(([entry]) => {\n      if (!entry.isIntersecting) return\n      setSeen(true)\n      observer.disconnect()\n    }, { threshold: 0.35 })\n    observer.observe(root.current!)\n    return () => observer.disconnect()\n  }, [revealed])\n\n  React.useLayoutEffect(() => {\n    const paint = (progress: number) => {\n      const done = progress >= 1\n      page.current!.style.maskImage = done ? \"\" : mask(progress, 0)\n      wet.current!.style.maskImage = mask(progress, 0.14)\n      wet.current!.style.opacity = String(progress <= 0 || done ? 0 : Math.min(1, (1 - progress) * 2.4))\n    }\n    if (!open) return paint(0)\n    if (prefersReducedMotion()) return paint(1)\n    playSfx(\"fill\", root.current, { auto: true })\n    const start = performance.now()\n    let frame = requestAnimationFrame(function step(now) {\n      const progress = Math.min((now - start) / duration, 1)\n      paint(progress)\n      if (progress < 1) frame = requestAnimationFrame(step)\n    })\n    return () => cancelAnimationFrame(frame)\n  }, [duration, open])\n\n  return (\n    <div\n      ref={root}\n      data-slot=\"fantasi-ink-reveal\"\n      data-state={open ? \"revealed\" : \"hidden\"}\n      className={cn(\"@container relative w-full\", className)}\n      {...props}\n    >\n      <div\n        ref={wet}\n        aria-hidden\n        className=\"pointer-events-none absolute inset-0 bg-(--wet) opacity-0\"\n        style={{ \"--wet\": `var(--${tone})` } as React.CSSProperties}\n      />\n      <div ref={page} inert={!open} className=\"relative\">{children}</div>\n    </div>\n  )\n}\n\nexport { InkReveal }\n",
+      "type": "registry:component",
+      "target": "components/fantasi/ink-reveal.tsx"
+    }
+  ],
+  "type": "registry:component"
+}
