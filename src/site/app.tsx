@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils"
 import manifest from "../../scripts/components.json"
 
 import { Battle } from "./battle"
+import { RealmPicker, realms } from "./realm-picker"
 
 const REPO = "https://github.com/aryadira/fantasi-ui"
 const REGISTRY = `{
@@ -101,6 +102,22 @@ export function App() {
     () => !document.documentElement.classList.contains("dark")
   )
 
+  const [realm, setRealm] = React.useState(() => {
+    const saved = document.documentElement.dataset.realm
+    return realms.some(({ id }) => id === saved) ? saved! : "manuscript"
+  })
+  const { item: realmItem } = realms.find(({ id }) => id === realm)!
+
+  function changeRealm(next: string) {
+    setRealm(next)
+    document.documentElement.dataset.realm = next
+    try {
+      localStorage.setItem("fantasi-realm", next)
+    } catch {
+      // Private browsing: the realm just won't be remembered.
+    }
+  }
+
   function changeTheme(next: boolean) {
     setLight(next)
     document.documentElement.classList.toggle("dark", !next)
@@ -114,13 +131,24 @@ export function App() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-border bg-background">
-        <div className="mx-auto flex h-16 max-w-7xl items-center gap-5 px-4 sm:gap-7 sm:px-8">
-          <a href="#top" className="mr-auto whitespace-nowrap font-display text-3xl font-bold leading-none">
+        <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:gap-7 sm:px-8">
+          <a href="#top" className="mr-auto whitespace-nowrap font-display text-(length:--brand-size) font-bold leading-none">
             Fantasi UI
           </a>
-          <a href="#pasang" className="hidden font-semibold hover:text-gold-ink sm:block">Pasang</a>
-          <a href="#komponen" className="hidden font-semibold hover:text-gold-ink sm:block">Komponen</a>
-          <a href={REPO} className="font-semibold hover:text-gold-ink">GitHub</a>
+          <a href="#tema" className="hidden font-semibold hover:text-metal-ink md:block">Tema</a>
+          <a href="#pasang" className="hidden font-semibold hover:text-metal-ink sm:block">Pasang</a>
+          <a href="#komponen" className="hidden font-semibold hover:text-metal-ink sm:block">Komponen</a>
+          <a href={REPO} className="hidden font-semibold hover:text-metal-ink sm:block">GitHub</a>
+          <select
+            aria-label="Tema"
+            value={realm}
+            onChange={(event) => changeRealm(event.target.value)}
+            className="h-9 cursor-pointer rounded-sm border border-input bg-card px-2 font-semibold text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {realms.map(({ id, title }) => (
+              <option key={id} value={id}>{title}</option>
+            ))}
+          </select>
           <TorchSwitch aria-label="Nyalakan obor (tema terang)" checked={light} onCheckedChange={changeTheme} />
         </div>
       </header>
@@ -128,11 +156,11 @@ export function App() {
       <main id="top" className="mx-auto max-w-7xl px-4 sm:px-8">
         <div className="grid items-center gap-12 py-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-20">
           <div>
-            <h1 className="text-balance font-display text-6xl font-bold leading-[0.88] sm:text-8xl">
+            <h1 className="text-balance font-display text-(length:--hero-size) font-bold leading-[0.95]">
               Komponen React untuk aplikasi yang punya naga
             </h1>
             <p className="mt-6 max-w-lg text-xl leading-snug text-muted-foreground">
-              {manifest.length} komponen bergaya manuskrip dan RPG, dibangun dengan Tailwind CSS dan
+              {manifest.length} komponen fantasi dalam empat tema, dibangun dengan Tailwind CSS dan
               Radix. Kodenya disalin ke proyekmu, jadi bebas kamu ubah.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -147,11 +175,19 @@ export function App() {
           <Battle />
         </div>
 
+        <section id="tema" className="pb-16">
+          <h2 className="font-display text-(length:--heading-size) font-bold leading-none">Empat tema, komponen yang sama</h2>
+          <p className="mb-8 mt-3 max-w-xl text-muted-foreground">
+            Warna, huruf, bentuk sudut, hiasan, dan tempo geraknya berubah. Kode komponennya tidak.
+          </p>
+          <RealmPicker value={realm} onValueChange={changeRealm} />
+        </section>
+
         <Divider variant="sword" />
 
         <section id="pasang" className="grid gap-8 py-16 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
           <div>
-            <h2 className="font-display text-5xl font-bold leading-none">Pasang</h2>
+            <h2 className="font-display text-(length:--heading-size) font-bold leading-none">Pasang</h2>
             <p className="mt-3 max-w-sm text-muted-foreground">
               Butuh proyek React dengan Tailwind CSS 4 dan shadcn yang sudah di-init.
             </p>
@@ -169,9 +205,14 @@ export function App() {
             </li>
             <li className="min-w-0">
               <p className="mb-3">
-                Mau seluruh palet halaman ini juga? Langkah ini opsional dan mengganti warna dasar shadcn milikmu.
+                {realm === "manuscript"
+                  ? "Mau seluruh palet tema Manuskrip juga? Langkah ini opsional dan mengganti warna dasar shadcn milikmu."
+                  : "Pasang tema yang sedang kamu pilih, lalu aktifkan di elemen html atau di bagian halaman mana pun."}
               </p>
-              <Code>npx shadcn@latest add @fantasi/realm</Code>
+              <Code>{`npx shadcn@latest add @fantasi/${realmItem}`}</Code>
+              {realm === "manuscript" ? null : (
+                <Code className="mt-3">{`<html data-realm="${realm}">`}</Code>
+              )}
             </li>
           </ol>
         </section>
@@ -181,7 +222,7 @@ export function App() {
             <div className="sticky top-24 grid max-h-[calc(100vh-7rem)] gap-5 overflow-y-auto pb-6">
               {groups.map((group) => (
                 <div key={group}>
-                  <p className="font-display text-2xl font-semibold leading-tight text-gold-ink">{group}</p>
+                  <p className="font-display text-2xl font-semibold leading-tight text-metal-ink">{group}</p>
                   <ul className="mt-1">
                     {manifest
                       .filter((item) => item.group === group)
@@ -200,7 +241,7 @@ export function App() {
           <div className="grid min-w-0 gap-20">
             {groups.map((group) => (
               <div key={group} className="grid min-w-0 gap-16">
-                <h2 className="font-display text-6xl font-bold leading-none text-gold-ink">{group}</h2>
+                <h2 className="font-display text-(length:--heading-size) font-bold leading-none text-metal-ink">{group}</h2>
                 {manifest
                   .filter((item) => item.group === group)
                   .map((item) => (

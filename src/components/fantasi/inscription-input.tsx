@@ -36,7 +36,7 @@ function InscriptionInput({
           aria-hidden
           viewBox="0 0 300 8"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-x-0 -bottom-1 h-2 w-full fill-none stroke-gold-ink stroke-[3] transition-[clip-path] duration-500 ease-out [clip-path:inset(0_100%_0_0)] peer-focus:[clip-path:inset(0)] peer-aria-invalid:stroke-vermilion-ink motion-reduce:transition-none"
+          className="pointer-events-none absolute inset-x-0 -bottom-1 h-2 w-full fill-none stroke-metal-ink stroke-[3] transition-[clip-path] duration-500 ease-out [clip-path:inset(0_100%_0_0)] peer-focus:[clip-path:inset(0)] peer-aria-invalid:stroke-vermilion-ink motion-reduce:transition-none"
         >
           <path
             vectorEffect="non-scaling-stroke"

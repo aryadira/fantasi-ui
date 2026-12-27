@@ -130,7 +130,7 @@ function Inventory({
                   setOver(null)
                 }}
                 className={cn(
-                  "relative grid aspect-square place-items-center border-2 bg-muted outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&_svg]:size-1/2",
+                  "realm-round relative grid aspect-square place-items-center border-2 bg-muted outline-none [--notch:4px] transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&_svg]:size-1/2",
                   item
                     ? cn("cursor-grab border-current active:cursor-grabbing", rarityInk[item.rarity ?? "common"])
                     : "border-dashed border-border",

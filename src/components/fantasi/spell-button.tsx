@@ -85,7 +85,7 @@ function SpellButton({
       disabled={disabled}
       onClick={cast}
       className={cn(
-        "notch size-16 shrink-0 outline-none transition-[translate] duration-100 [--edge-w:3px] [--edge:var(--gold-ink)] [--notch:9px] focus-visible:[--edge-w:5px] focus-visible:[--edge:var(--ring)] disabled:opacity-50 [&_svg:not([class*='size-'])]:size-7",
+        "notch size-16 shrink-0 outline-none transition-[translate] duration-100 [--edge-w:3px] [--edge:var(--metal-ink)] [--notch:9px] focus-visible:[--edge-w:5px] focus-visible:[--edge:var(--ring)] disabled:opacity-50 [&_svg:not([class*='size-'])]:size-7",
         cooling ? "cursor-default" : "cursor-pointer hover:brightness-110 active:translate-y-0.5",
         tones[tone],
         className
@@ -96,7 +96,7 @@ function SpellButton({
         {children}
       </span>
       {cooling ? (
-        <span aria-hidden className="absolute inset-[3px] overflow-hidden">
+        <span aria-hidden className="realm-round absolute inset-[3px] overflow-hidden [--notch:8px]">
           <svg key={readyAt} viewBox="0 0 40 40" className="absolute inset-0 size-full -rotate-90 scale-150">
             <circle
               cx="20"

@@ -30,18 +30,16 @@ function SpellSlots({
   }
 
   const gem = (filled: boolean) => (
-    <svg aria-hidden viewBox="0 0 28 28" className="size-7">
-      <path d="M14 1l11 13-11 13L3 14z" className="fill-muted stroke-lapis-ink" strokeWidth="1.5" />
-      <g
+    <span aria-hidden className="relative block size-7">
+      <span className="realm-pip absolute inset-0 bg-lapis-ink" />
+      <span className="realm-pip absolute inset-[2.5px] bg-muted" />
+      <span
         className={cn(
-          "origin-center transition-[scale,opacity] duration-300 ease-out motion-reduce:transition-none",
+          "realm-pip absolute inset-[4px] bg-lapis bg-[linear-gradient(rgb(255_255_255/0.3)_50%,transparent_50%)] transition-[scale,opacity] duration-300 ease-out motion-reduce:transition-none",
           filled ? "scale-100 opacity-100" : "scale-0 opacity-0"
         )}
-      >
-        <path d="M14 5l7.6 9L14 23l-7.6-9z" className="fill-lapis" />
-        <path d="M14 5l7.6 9H6.4z" fill="rgb(255 255 255 / 0.3)" />
-      </g>
-    </svg>
+      />
+    </span>
   )
 
   return (

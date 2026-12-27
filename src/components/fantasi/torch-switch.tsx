@@ -8,7 +8,7 @@ function TorchSwitch({ className, ...props }: React.ComponentProps<typeof Switch
     <Switch.Root
       data-slot="fantasi-torch-switch"
       className={cn(
-        "group relative inline-flex h-8 w-16 shrink-0 cursor-pointer items-center rounded-full border border-input bg-muted outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-gold-ink data-[state=checked]:bg-[color-mix(in_oklab,var(--gold)_45%,var(--card))]",
+        "group relative inline-flex h-8 w-16 shrink-0 cursor-pointer items-center rounded-full border border-input bg-muted outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-metal-ink data-[state=checked]:bg-[color-mix(in_oklab,var(--gold)_45%,var(--card))]",
         className
       )}
       {...props}
@@ -30,7 +30,7 @@ function TorchSwitch({ className, ...props }: React.ComponentProps<typeof Switch
             strokeWidth="1.5"
             strokeLinecap="round"
           />
-          <path d="M8 16h12l-1.5 4h-9z" className="fill-gold-ink" />
+          <path d="M8 16h12l-1.5 4h-9z" className="fill-metal-ink" />
           <path d="M11 20h6l-1.2 8h-3.6z" className="fill-wood" />
         </svg>
       </Switch.Thumb>

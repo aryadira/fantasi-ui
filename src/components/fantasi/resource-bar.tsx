@@ -45,9 +45,9 @@ function ResourceBar({
         aria-valuemin={0}
         aria-valuemax={max}
         aria-valuenow={amount}
-        className="notch h-5 [--edge-w:2px] [--edge:var(--gold-ink)] [--fill:var(--muted)] [--notch:5px]"
+        className="notch h-5 [--edge-w:2px] [--edge:var(--metal-ink)] [--fill:var(--muted)] [--notch:5px]"
       >
-        <div className="absolute inset-[4px] overflow-hidden">
+        <div className="realm-round absolute inset-[4px] overflow-hidden [--notch:4px]">
           <div
             className="absolute inset-y-0 left-0 bg-foreground/45 transition-[width] delay-300 duration-700 ease-out motion-reduce:transition-none"
             style={{ width }}

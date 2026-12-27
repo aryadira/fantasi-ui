@@ -1,6 +1,6 @@
 # Fantasi UI
 
-Komponen React bergaya manuskrip dan RPG, dibangun dengan Tailwind CSS 4 dan Radix. Dipasang lewat shadcn CLI, jadi kodenya disalin ke proyekmu dan bebas kamu ubah.
+Komponen React bergaya fantasi dengan empat tema, dibangun dengan Tailwind CSS 4 dan Radix. Dipasang lewat shadcn CLI, jadi kodenya disalin ke proyekmu dan bebas kamu ubah.
 
 **[Lihat semua komponen](https://aryadira.github.io/fantasi-ui/)**
 
@@ -24,11 +24,28 @@ Butuh proyek React dengan Tailwind CSS 4 dan shadcn yang sudah di-init.
    npx shadcn@latest add @fantasi/potion
    ```
 
-3. Opsional, pakai seluruh palet Fantasi. Ini mengganti warna dasar shadcn milikmu:
+## Tema
 
-   ```bash
-   npx shadcn@latest add @fantasi/realm
-   ```
+Tema mengubah warna, huruf, bentuk sudut, hiasan, dan tempo gerak. Kode komponennya tetap sama. Semua tema punya mode terang dan gelap (class `.dark`).
+
+| Tema | Perintah | `data-realm` |
+| --- | --- | --- |
+| Manuskrip | bawaan | tidak perlu |
+| Epic | `npx shadcn@latest add @fantasi/realm-epic` | `epic` |
+| Celestial | `npx shadcn@latest add @fantasi/realm-celestial` | `celestial` |
+| Dark | `npx shadcn@latest add @fantasi/realm-grim` | `grim` |
+
+Aktifkan untuk seluruh halaman, atau hanya sebagian:
+
+```html
+<html data-realm="celestial">
+
+<section data-realm="grim">...</section>
+```
+
+Id tema Dark adalah `grim` supaya tidak tertukar dengan mode gelap.
+
+Tema Manuskrip hanya menambah warna yang dibutuhkan komponen. Untuk mengganti warna dasar shadcn milikmu juga, jalankan `npx shadcn@latest add @fantasi/realm`.
 
 ## Pakai
 
@@ -73,9 +90,12 @@ npm run dev
 | --- | --- |
 | `src/components/fantasi` | Kode komponen |
 | `src/demos` | Contoh yang tampil di docs |
-| `scripts/theme.mjs` | Warna, utility, dan animasi |
+| `scripts/theme.mjs` | Warna, bentuk, hiasan, dan animasi tiap tema |
+| `scripts/realms.json` | Daftar tema untuk docs dan registry |
 | `scripts/components.json` | Daftar komponen untuk docs dan registry |
 | `public/r` | Registry hasil generate. Jalankan `npm run registry` setelah mengubah komponen, lalu ikut di-commit |
+
+`npm run build` gagal kalau ada teks di tema mana pun yang kontrasnya di bawah WCAG AA.
 
 Setiap push ke `main` membangun ulang docs dan menerbitkannya ke branch `gh-pages`.
 

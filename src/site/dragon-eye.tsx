@@ -52,7 +52,7 @@ export function DragonEye({ openness, hurt }: { openness: number; hurt: number }
         ).reverse()}
       </g>
       <path d={almond} className="fill-ink stroke-ink" strokeWidth="18" strokeLinejoin="round" opacity="0.85" />
-      <path d={almond} className="fill-verdigris stroke-gold-ink" strokeWidth="2" />
+      <path d={almond} className="fill-verdigris stroke-metal-ink" strokeWidth="2" />
       <g clipPath={`url(#${clipId})`}>
         <rect width="400" height="240" className="fill-vermilion" />
         <g ref={iris} className="transition-transform duration-200 ease-out">

@@ -8,12 +8,19 @@
     "dev": "npm run registry && vite",
     "registry": "node scripts/build-registry.mjs && shadcn build",
     "typecheck": "tsc --noEmit",
-    "build": "npm run registry && npm run typecheck && vite build",
-    "preview": "vite preview"
+    "build": "npm run contrast && npm run registry && npm run typecheck && vite build",
+    "preview": "vite preview",
+    "contrast": "node scripts/check-contrast.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/alegreya": "^6.0.1",
     "@fontsource-variable/grenze-gotisch": "^6.0.1",
+    "@fontsource-variable/nunito": "^6.0.1",
     "@fontsource/grenze": "^6.0.1",
+    "@fontsource/metamorphous": "^6.0.0",
+    "@fontsource/philosopher": "^6.0.1",
+    "@fontsource/spectral": "^6.0.1",
+    "@fontsource/uncial-antiqua": "^6.0.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.96.0",

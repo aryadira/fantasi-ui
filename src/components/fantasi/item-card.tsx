@@ -28,18 +28,18 @@ function ItemCard({
     <div
       data-slot="fantasi-item-card"
       className={cn(
-        "w-72 border border-current bg-popover p-1 text-left",
+        "realm-round w-72 border border-current bg-popover p-1 text-left [--notch:6px]",
         rarityInk[rarity],
         className
       )}
       {...props}
     >
-      <div className="border border-current/35 p-4">
+      <div className="realm-round border border-current/35 p-4 [--notch:5px]">
         <div className="flex items-start gap-3">
           {icon ? (
             <span
               aria-hidden
-              className="grid size-12 shrink-0 place-items-center border border-current/50 bg-muted [&_svg]:size-6"
+              className="realm-round grid size-12 shrink-0 place-items-center border border-current/50 bg-muted [--notch:4px] [&_svg]:size-6"
             >
               {icon}
             </span>
