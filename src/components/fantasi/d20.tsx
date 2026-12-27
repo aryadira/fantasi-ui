@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { playSfx } from "@/lib/fantasi-sfx"
 import { cn } from "@/lib/utils"
 
 const facets: [points: string, shade: number][] = [
@@ -34,6 +35,7 @@ function D20({
   const [turns, setTurns] = React.useState(0)
   const [rolling, setRolling] = React.useState(false)
   const [landed, setLanded] = React.useState<number | null>(null)
+  const drawing = React.useRef<SVGSVGElement>(null)
   const timers = React.useRef<{ spin?: number; land?: number }>({})
 
   React.useEffect(
@@ -53,10 +55,12 @@ function D20({
     setRolling(true)
     setLanded(null)
     setTurns((t) => t + 1)
+    if (!reduced) playSfx("roll", drawing.current)
     if (!reduced) timers.current.spin = window.setInterval(() => setFace(random()), 70)
     timers.current.land = window.setTimeout(
       () => {
         window.clearInterval(timers.current.spin)
+        playSfx(result === 20 ? "crit" : result === 1 ? "fumble" : "land", drawing.current)
         setFace(result)
         setLanded(result)
         setRolling(false)
@@ -85,6 +89,7 @@ function D20({
       {...props}
     >
       <svg
+        ref={drawing}
         aria-hidden
         viewBox="0 0 120 120"
         className={cn(

@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { playSfx } from "@/lib/fantasi-sfx"
 import { cn } from "@/lib/utils"
 
 function InscriptionInput({
@@ -8,6 +9,7 @@ function InscriptionInput({
   error,
   id,
   className,
+  onFocus,
   ...props
 }: React.ComponentProps<"input"> & {
   label: React.ReactNode
@@ -27,6 +29,10 @@ function InscriptionInput({
       <div className="relative">
         <input
           id={inputId}
+          onFocus={(event) => {
+            playSfx("quill", event.currentTarget)
+            onFocus?.(event)
+          }}
           aria-invalid={error ? true : undefined}
           aria-describedby={message ? messageId : undefined}
           className="peer h-10 w-full border-b border-input bg-transparent text-lg text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-vermilion-ink"

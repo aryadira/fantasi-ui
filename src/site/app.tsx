@@ -3,12 +3,14 @@ import { Check, Copy } from "lucide-react"
 
 import { Button } from "@/components/fantasi/button"
 import { Divider } from "@/components/fantasi/divider"
+import { SoundToggle } from "@/components/fantasi/sound-toggle"
 import { TorchSwitch } from "@/components/fantasi/torch-switch"
 import { cn } from "@/lib/utils"
 import manifest from "../../scripts/components.json"
 
 import { Battle } from "./battle"
 import { RealmPicker, realms } from "./realm-picker"
+import { Soundboard } from "./soundboard"
 
 const REPO = "https://github.com/aryadira/fantasi-ui"
 const REGISTRY = `{
@@ -143,12 +145,13 @@ export function App() {
             aria-label="Tema"
             value={realm}
             onChange={(event) => changeRealm(event.target.value)}
-            className="h-9 cursor-pointer rounded-sm border border-input bg-card px-2 font-semibold text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="hidden h-9 cursor-pointer rounded-sm min-[440px]:block border border-input bg-card px-2 font-semibold text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {realms.map(({ id, title }) => (
               <option key={id} value={id}>{title}</option>
             ))}
           </select>
+          <SoundToggle label="Efek suara" />
           <TorchSwitch aria-label="Nyalakan obor (tema terang)" checked={light} onCheckedChange={changeTheme} />
         </div>
       </header>
@@ -178,9 +181,18 @@ export function App() {
         <section id="tema" className="pb-16">
           <h2 className="font-display text-(length:--heading-size) font-bold leading-none">Empat tema, komponen yang sama</h2>
           <p className="mb-8 mt-3 max-w-xl text-muted-foreground">
-            Warna, huruf, bentuk sudut, hiasan, dan tempo geraknya berubah. Kode komponennya tidak.
+            Warna, huruf, bentuk sudut, hiasan, suara, dan tempo geraknya berubah. Kode komponennya tidak.
           </p>
           <RealmPicker value={realm} onValueChange={changeRealm} />
+        </section>
+
+        <section id="suara" className="pb-16">
+          <h2 className="font-display text-(length:--heading-size) font-bold leading-none">Tiap tema punya suaranya</h2>
+          <p className="mb-8 mt-3 max-w-xl text-muted-foreground">
+            Semua suara dibuat langsung oleh browser, tanpa file audio. Ganti temanya, lalu tekan
+            tombol yang sama untuk mendengar bedanya.
+          </p>
+          <Soundboard />
         </section>
 
         <Divider variant="sword" />

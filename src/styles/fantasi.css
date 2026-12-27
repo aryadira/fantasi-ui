@@ -2,6 +2,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  --realm-voice: manuscript;
   --realm-font-display: "Grenze Gotisch Variable", "Iowan Old Style", Georgia, serif;
   --realm-font-body: "Grenze", "Iowan Old Style", Georgia, serif;
   --realm-scoop: 1;
@@ -132,6 +133,7 @@
 [data-realm="manuscript"] {
   font-family: var(--realm-font-body);
   font-synthesis-weight: none;
+  --realm-voice: manuscript;
   --realm-font-display: "Grenze Gotisch Variable", "Iowan Old Style", Georgia, serif;
   --realm-font-body: "Grenze", "Iowan Old Style", Georgia, serif;
   --realm-scoop: 1;
@@ -222,6 +224,7 @@
 [data-realm="epic"] {
   font-family: var(--realm-font-body);
   font-synthesis-weight: none;
+  --realm-voice: epic;
   --realm-font-display: "Uncial Antiqua", "Iowan Old Style", Georgia, serif;
   --realm-font-body: "Alegreya Variable", "Iowan Old Style", Georgia, serif;
   --realm-scoop: 0;
@@ -312,6 +315,7 @@
 [data-realm="celestial"] {
   font-family: var(--realm-font-body);
   font-synthesis-weight: none;
+  --realm-voice: celestial;
   --realm-font-display: "Philosopher", "Trebuchet MS", sans-serif;
   --realm-font-body: "Nunito Variable", "Trebuchet MS", sans-serif;
   --realm-scoop: 0;
@@ -402,6 +406,7 @@
 [data-realm="grim"] {
   font-family: var(--realm-font-body);
   font-synthesis-weight: none;
+  --realm-voice: grim;
   --realm-font-display: "Metamorphous", "Palatino Linotype", Palatino, serif;
   --realm-font-body: "Spectral", "Palatino Linotype", Palatino, serif;
   --realm-scoop: 0;

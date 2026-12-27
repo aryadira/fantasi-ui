@@ -18,6 +18,7 @@
     "[data-realm=\"epic\"]": {
       "font-family": "var(--realm-font-body)",
       "font-synthesis-weight": "none",
+      "--realm-voice": "epic",
       "--realm-font-display": "\"Uncial Antiqua\", \"Iowan Old Style\", Georgia, serif",
       "--realm-font-body": "\"Alegreya Variable\", \"Iowan Old Style\", Georgia, serif",
       "--realm-scoop": "0",

@@ -1,6 +1,7 @@
 import * as React from "react"
 import { Tooltip } from "radix-ui"
 
+import { playSfx } from "@/lib/fantasi-sfx"
 import { cn } from "@/lib/utils"
 import { ItemCard, type ItemStat } from "@/components/fantasi/item-card"
 import { rarityInk, type Rarity } from "@/components/fantasi/rarity-badge"
@@ -57,6 +58,7 @@ function Inventory({
     setHeld(null)
     setOver(null)
     if (!item || from === to) return setStatus(text.cancelled)
+    playSfx("drop", buttons.current[to])
     const next = [...slots]
     next[from] = slots[to]
     next[to] = item
@@ -68,6 +70,7 @@ function Inventory({
     const item = slots[index]
     if (held !== null) return move(held, index)
     if (!item) return
+    playSfx("pickup", buttons.current[index])
     setHeld(index)
     setStatus(text.pickedUp(item))
   }
@@ -114,6 +117,7 @@ function Inventory({
                 onDragStart={(event) => {
                   event.dataTransfer.setData("text/plain", String(index))
                   event.dataTransfer.effectAllowed = "move"
+                  playSfx("pickup", event.currentTarget)
                   setHeld(index)
                 }}
                 onDragOver={(event) => {

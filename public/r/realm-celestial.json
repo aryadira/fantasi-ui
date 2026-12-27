@@ -19,6 +19,7 @@
     "[data-realm=\"celestial\"]": {
       "font-family": "var(--realm-font-body)",
       "font-synthesis-weight": "none",
+      "--realm-voice": "celestial",
       "--realm-font-display": "\"Philosopher\", \"Trebuchet MS\", sans-serif",
       "--realm-font-body": "\"Nunito Variable\", \"Trebuchet MS\", sans-serif",
       "--realm-scoop": "0",

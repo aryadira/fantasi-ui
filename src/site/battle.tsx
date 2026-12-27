@@ -65,7 +65,7 @@ export function Battle() {
     <div className="border-2 border-metal-ink bg-card">
       <DragonEye openness={state.dragon / DRAGON} hurt={state.turn} />
       <div className="grid gap-5 border-t-2 border-metal-ink p-5 sm:p-6">
-        <ResourceBar label="Naga Tua" value={state.dragon} max={DRAGON} segments={6} />
+        <ResourceBar label="Naga Tua" value={state.dragon} max={DRAGON} segments={6} sound />
         <div className="flex items-center justify-center gap-5 sm:gap-8">
           <D20
             label="Serang dengan d20"

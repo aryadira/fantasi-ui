@@ -2,6 +2,7 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { Slot } from "radix-ui"
 
+import { playSfx, type SfxName } from "@/lib/fantasi-sfx"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
@@ -34,15 +35,25 @@ function Button({
   variant,
   size,
   asChild = false,
+  sfx = "press",
+  onClick,
   ...props
 }: React.ComponentProps<"button"> &
-  VariantProps<typeof buttonVariants> & { asChild?: boolean }) {
+  VariantProps<typeof buttonVariants> & {
+    asChild?: boolean
+    /** Sound played on click, or false for a silent button. */
+    sfx?: SfxName | false
+  }) {
   const Comp = asChild ? Slot.Root : "button"
 
   return (
     <Comp
       data-slot="fantasi-button"
       className={cn(buttonVariants({ variant, size }), className)}
+      onClick={(event: React.MouseEvent<HTMLButtonElement>) => {
+        if (sfx) playSfx(sfx, event.currentTarget)
+        onClick?.(event)
+      }}
       {...props}
     />
   )

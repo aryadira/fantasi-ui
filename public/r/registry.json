@@ -36,6 +36,7 @@
           "animate-fantasi-cooldown": "fantasi-cooldown 3s linear forwards"
         },
         "light": {
+          "realm-voice": "manuscript",
           "realm-font-display": "\"Grenze Gotisch Variable\", \"Iowan Old Style\", Georgia, serif",
           "realm-font-body": "\"Grenze\", \"Iowan Old Style\", Georgia, serif",
           "realm-scoop": "1",
@@ -222,6 +223,7 @@
         "[data-realm=\"epic\"]": {
           "font-family": "var(--realm-font-body)",
           "font-synthesis-weight": "none",
+          "--realm-voice": "epic",
           "--realm-font-display": "\"Uncial Antiqua\", \"Iowan Old Style\", Georgia, serif",
           "--realm-font-body": "\"Alegreya Variable\", \"Iowan Old Style\", Georgia, serif",
           "--realm-scoop": "0",
@@ -332,6 +334,7 @@
         "[data-realm=\"celestial\"]": {
           "font-family": "var(--realm-font-body)",
           "font-synthesis-weight": "none",
+          "--realm-voice": "celestial",
           "--realm-font-display": "\"Philosopher\", \"Trebuchet MS\", sans-serif",
           "--realm-font-body": "\"Nunito Variable\", \"Trebuchet MS\", sans-serif",
           "--realm-scoop": "0",
@@ -443,6 +446,7 @@
         "[data-realm=\"grim\"]": {
           "font-family": "var(--realm-font-body)",
           "font-synthesis-weight": "none",
+          "--realm-voice": "grim",
           "--realm-font-display": "\"Metamorphous\", \"Palatino Linotype\", Palatino, serif",
           "--realm-font-body": "\"Spectral\", \"Palatino Linotype\", Palatino, serif",
           "--realm-scoop": "0",
@@ -534,6 +538,19 @@
       "files": []
     },
     {
+      "name": "sfx",
+      "type": "registry:lib",
+      "title": "Fantasi sound effects",
+      "description": "Synthesized sound effects with a different voice for every realm. No audio files.",
+      "files": [
+        {
+          "path": "src/lib/fantasi-sfx.ts",
+          "type": "registry:lib",
+          "target": "lib/fantasi-sfx.ts"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:component",
       "title": "Button",
@@ -543,7 +560,8 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "@fantasi/theme"
+        "@fantasi/theme",
+        "@fantasi/sfx"
       ],
       "files": [
         {
@@ -611,7 +629,8 @@
       "description": "Input dengan garis tinta yang tergores saat difokuskan.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme"
+        "@fantasi/theme",
+        "@fantasi/sfx"
       ],
       "files": [
         {
@@ -630,13 +649,32 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "@fantasi/theme"
+        "@fantasi/theme",
+        "@fantasi/sfx"
       ],
       "files": [
         {
           "path": "src/components/fantasi/torch-switch.tsx",
           "type": "registry:component",
           "target": "components/fantasi/torch-switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sound-toggle",
+      "type": "registry:component",
+      "title": "Sound Toggle",
+      "description": "Terompet untuk menyalakan dan membisukan semua efek suara. Pilihannya diingat browser.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@fantasi/theme",
+        "@fantasi/sfx"
+      ],
+      "files": [
+        {
+          "path": "src/components/fantasi/sound-toggle.tsx",
+          "type": "registry:component",
+          "target": "components/fantasi/sound-toggle.tsx"
         }
       ]
     },
@@ -649,7 +687,8 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "@fantasi/theme"
+        "@fantasi/theme",
+        "@fantasi/sfx"
       ],
       "files": [
         {
@@ -666,7 +705,8 @@
       "description": "Gulungan perkamen yang terbuka dan tertutup.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme"
+        "@fantasi/theme",
+        "@fantasi/sfx"
       ],
       "files": [
         {
@@ -700,7 +740,8 @@
       "description": "Konfirmasi dengan tekan-tahan. Lilin meleleh, lalu stempel tercetak.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme"
+        "@fantasi/theme",
+        "@fantasi/sfx"
       ],
       "files": [
         {
@@ -717,7 +758,8 @@
       "description": "Indikator progres berupa botol ramuan dengan cairan bergelombang.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme"
+        "@fantasi/theme",
+        "@fantasi/sfx"
       ],
       "files": [
         {
@@ -734,7 +776,8 @@
       "description": "Bar HP, mana, stamina, dan XP. Nilai yang hilang meninggalkan jejak sesaat.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme"
+        "@fantasi/theme",
+        "@fantasi/sfx"
       ],
       "files": [
         {
@@ -751,7 +794,8 @@
       "description": "Slot mantra yang bisa dipakai dan dipulihkan.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme"
+        "@fantasi/theme",
+        "@fantasi/sfx"
       ],
       "files": [
         {
@@ -768,7 +812,8 @@
       "description": "Tombol kemampuan dengan cooldown melingkar dan hotkey.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme"
+        "@fantasi/theme",
+        "@fantasi/sfx"
       ],
       "files": [
         {
@@ -785,7 +830,8 @@
       "description": "Dadu dua puluh sisi. Angka 20 berkilau emas, angka 1 memerah.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme"
+        "@fantasi/theme",
+        "@fantasi/sfx"
       ],
       "files": [
         {
@@ -823,6 +869,7 @@
       ],
       "registryDependencies": [
         "@fantasi/theme",
+        "@fantasi/sfx",
         "@fantasi/item-card",
         "@fantasi/rarity-badge"
       ],
@@ -841,7 +888,8 @@
       "description": "Daftar misi dengan tujuan yang bisa dicoret.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme"
+        "@fantasi/theme",
+        "@fantasi/sfx"
       ],
       "files": [
         {
@@ -858,7 +906,8 @@
       "description": "Kotak percakapan NPC dengan teks mengetik dan pilihan jawaban.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme"
+        "@fantasi/theme",
+        "@fantasi/sfx"
       ],
       "files": [
         {

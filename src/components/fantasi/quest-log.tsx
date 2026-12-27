@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { playSfx } from "@/lib/fantasi-sfx"
 import { cn } from "@/lib/utils"
 
 function QuestLog({ className, ...props }: React.ComponentProps<"ul">) {
@@ -28,6 +29,15 @@ function Quest({
   completed?: boolean
   completedLabel?: string
 }) {
+  const heading = React.useRef<HTMLHeadingElement>(null)
+  const wasCompleted = React.useRef(completed)
+
+  React.useEffect(() => {
+    if (completed && !wasCompleted.current)
+      playSfx("complete", heading.current, { auto: true })
+    wasCompleted.current = completed
+  }, [completed])
+
   return (
     <li
       data-slot="fantasi-quest"
@@ -37,7 +47,7 @@ function Quest({
     >
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h4 className="font-display text-2xl font-semibold leading-tight">{title}</h4>
+          <h4 ref={heading} className="font-display text-2xl font-semibold leading-tight">{title}</h4>
           {giver ? <p className="text-muted-foreground">{giver}</p> : null}
         </div>
         {completed ? (
@@ -78,7 +88,10 @@ function QuestObjective({
           type="checkbox"
           checked={checked}
           disabled={disabled}
-          onChange={(event) => onCheckedChange?.(event.target.checked)}
+          onChange={(event) => {
+            playSfx(event.target.checked ? "scratch" : "erase", event.target)
+            onCheckedChange?.(event.target.checked)
+          }}
           className="peer sr-only"
         />
         <span

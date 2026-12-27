@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { playSfx } from "@/lib/fantasi-sfx"
 import { cn } from "@/lib/utils"
 
 type DialogueChoice = { label: React.ReactNode; value: string }
@@ -37,6 +38,7 @@ function DialogueBox({
   const length = characters.length
   const done = shown >= length
   const last = index >= lines.length - 1
+  const paper = React.useRef<HTMLDivElement>(null)
 
   React.useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -52,7 +54,14 @@ function DialogueBox({
     return () => window.clearInterval(interval)
   }, [index, length, speed])
 
+  const typed = !done && shown > 0 && shown % 2 === 0 && characters[shown - 1].trim() !== ""
+
+  React.useEffect(() => {
+    if (typed) playSfx("type", paper.current, { auto: true })
+  }, [typed, shown])
+
   function advance() {
+    playSfx("press", paper.current)
     if (!done) return setShown(length)
     if (last) return onEnd?.()
     setShown(0)
@@ -73,7 +82,7 @@ function DialogueBox({
       <p className="absolute left-5 top-0 z-10 realm-round bg-metal px-5 py-1 font-display text-2xl font-semibold leading-tight text-ink [--notch:7px] [clip-path:polygon(0_0,100%_0,calc(100%-var(--realm-banner,10px))_50%,100%_100%,0_100%,var(--realm-banner,10px)_50%)]">
         {speaker}
       </p>
-      <div className="notch [--edge-w:2px] [--edge:var(--metal-ink)] [--fill:var(--card)] [--notch:14px]">
+      <div ref={paper} className="notch [--edge-w:2px] [--edge:var(--metal-ink)] [--fill:var(--card)] [--notch:14px]">
         <div className="flex gap-5 px-6 pb-5 pt-8">
           {portrait ? <div className="hidden shrink-0 sm:block">{portrait}</div> : null}
           <div className="min-w-0 flex-1">
@@ -93,7 +102,10 @@ function DialogueBox({
                     <li key={choice.value}>
                       <button
                         type="button"
-                        onClick={() => onChoice?.(choice.value)}
+                        onClick={() => {
+                          playSfx("choose", paper.current)
+                          onChoice?.(choice.value)
+                        }}
                         className="group flex w-full cursor-pointer items-center gap-3 rounded-sm py-1 text-left text-lg font-semibold text-metal-ink outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <span
