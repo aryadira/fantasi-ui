@@ -15,6 +15,7 @@ import { MiniMap } from "@/components/fantasi/mini-map"
 import { PartyFrame, type PartyMember } from "@/components/fantasi/party-frame"
 import { ResourceBar } from "@/components/fantasi/resource-bar"
 import { Scene } from "@/components/fantasi/scene"
+import { StoneGuardian } from "@/components/fantasi/stone-guardian"
 
 const BOSS = 2400
 const heroes: PartyMember[] = [
@@ -33,35 +34,6 @@ const moves: Record<string, { low: number; high: number }> = {
   comet: { low: 420, high: 640 },
 }
 const between = (low: number, high: number) => Math.round(low + Math.random() * (high - low))
-
-/** A floating stone guardian. Its plates drift apart as it weakens. */
-function Guardian({ health }: { health: number }) {
-  const gap = (1 - health) * 14
-  const stone = "color-mix(in oklab, var(--lapis) 26%, #2a2c3a)"
-  const plate = (d: string, x: number, y: number, light = false) => (
-    <g style={{ transform: `translate(${x * gap}px, ${y * gap}px)` }} className="transition-transform duration-700 ease-out">
-      <path d={d} fill={light ? "color-mix(in oklab, var(--lapis) 34%, #5b6073)" : stone} stroke="#0b0d16" strokeWidth="2" strokeLinejoin="round" />
-    </g>
-  )
-  return (
-    <svg aria-hidden viewBox="0 0 300 320" className="h-full overflow-visible drop-shadow-[0_24px_18px_rgb(0_0_0/0.5)]">
-      <circle cx="150" cy="140" r="128" fill="none" stroke="var(--gold)" strokeOpacity="0.5" strokeWidth="1.5" strokeDasharray="3 12 40 12" className="origin-[150px_140px] animate-fantasi-turn motion-reduce:animate-none" />
-      {plate("M150 6l34 40-12 38h-44l-12-38Z", 0, -1.4, true)}
-      {plate("M108 50l18 42-24 40-52-14-8-46Z", -1.2, -0.7)}
-      {plate("M192 50l-18 42 24 40 52-14 8-46Z", 1.2, -0.7)}
-      {plate("M46 128l54 16 12 40-28 30-46-26Z", -1.4, 0.4, true)}
-      {plate("M254 128l-54 16-12 40 28 30 46-26Z", 1.4, 0.4)}
-      {plate("M92 222l28-34h60l28 34-34 60-24 32-24-32Z", 0, 1.4)}
-      {plate("M20 92l14 40-22 34-10-38ZM280 92l-14 40 22 34 10-38Z", 0, 0.6, true)}
-      <path d="M150 88l42 50-42 52-42-52Z" fill="color-mix(in oklab, var(--vermilion) 80%, black)" stroke="var(--gold)" strokeWidth="3" />
-      <path d="M150 104l28 34-28 36-28-36Z" fill="var(--vermilion)" />
-      <path d="M150 112c9 16 9 38 0 54-9-16-9-38 0-54Z" fill="color-mix(in oklab, var(--gold) 60%, white)" className="animate-fantasi-glow motion-reduce:animate-none" />
-      <g fill="none" stroke="var(--gold)" strokeWidth="2.5" strokeLinecap="round" opacity="0.85">
-        <path d="M150 24v30M140 34l10-10 10 10M66 76l28 28M234 76l-28 28M60 158l34 14M240 158l-34 14M150 232v40M136 246h28" />
-      </g>
-    </svg>
-  )
-}
 
 /** A playable fight: use the action bar, switch heroes, collect the loot. */
 function BattleScreen({ className, ...props }: Omit<React.ComponentProps<"div">, "children">) {
@@ -170,7 +142,7 @@ function BattleScreen({ className, ...props }: Omit<React.ComponentProps<"div">,
               />
             ) : (
               <div ref={foe} className="h-full animate-fantasi-float motion-reduce:animate-none">
-                <Guardian health={boss / BOSS} />
+                <StoneGuardian aria-hidden health={boss / BOSS} className="h-full drop-shadow-[0_24px_18px_rgb(0_0_0/0.5)]" />
               </div>
             )}
           </div>
