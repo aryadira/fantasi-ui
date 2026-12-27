@@ -36,8 +36,22 @@ export function App() {
   const { item: realmItem } = realms.find(({ id }) => id === realm)!
 
   // The page renders after the browser looks for the #component in the address.
+  // Demos above it still grow while they load, so hold on until things settle
+  // or the reader scrolls.
   React.useEffect(() => {
-    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()
+    const target = location.hash && document.getElementById(location.hash.slice(1))
+    if (!target) return
+    const hold = new ResizeObserver(() => target.scrollIntoView())
+    const release = () => hold.disconnect()
+    const events = ["wheel", "touchstart", "keydown", "pointerdown"] as const
+    hold.observe(document.body)
+    events.forEach((name) => window.addEventListener(name, release, { once: true, passive: true }))
+    const timer = window.setTimeout(release, 5000)
+    return () => {
+      release()
+      window.clearTimeout(timer)
+      events.forEach((name) => window.removeEventListener(name, release))
+    }
   }, [])
 
   function changeRealm(next: string) {
