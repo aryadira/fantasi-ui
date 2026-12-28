@@ -107,13 +107,17 @@ Layar utuh yang dirakit dari komponen satuan dan benar-benar jalan. Memasang sat
 
 ### Pakai gambarmu sendiri
 
-`hero-screen` dan `battle-screen` memakai ilustrasi dari [`public/art`](public/art), dimuat dari situs docs. Untuk aplikasi sungguhan, salin gambarnya ke proyekmu lalu ganti alamat di `lib/fantasy-art.ts`. Tiap gambar juga bisa diganti satu per satu:
+Semua layar game memakai ilustrasi dari [`public/art`](public/art), dimuat dari situs docs. Untuk aplikasi sungguhan, salin gambarnya ke proyekmu lalu ganti alamat di `lib/fantasy-art.ts`. Tiap gambar juga bisa diganti satu per satu:
 
 ```tsx
 <Scene image="/art/pantai.webp">…</Scene>
 <HeroFigure name="kirana" src="/art/tokohku.webp" className="h-96" />
 <StoneGuardian health={0.4} src="/art/bos.webp" brokenSrc="/art/bos-retak.webp" className="h-80" />
+<WorldMap image="/art/petaku.webp" places={places} label="Peta" />
+<CampfireSaves image="/art/kemah.webp" saves={saves} label="Simpanan" />
 ```
+
+Atur bagian gambar latar yang tetap terlihat dengan `--scene-focus`, misalnya `className="[--scene-focus:50%_20%]"`.
 
 Latar ikut berubah suasana mengikuti tema. Untuk tokoh dan bos, pakai gambar berlatar transparan.
 

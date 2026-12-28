@@ -2879,6 +2879,7 @@
       "dependencies": [],
       "registryDependencies": [
         "@fantasy/theme",
+        "@fantasy/art",
         "@fantasy/fx",
         "@fantasy/sfx",
         "@fantasy/button",
@@ -2976,6 +2977,7 @@
       "dependencies": [],
       "registryDependencies": [
         "@fantasy/theme",
+        "@fantasy/art",
         "@fantasy/fx",
         "@fantasy/button",
         "@fantasy/coin-purse",
@@ -3001,12 +3003,12 @@
       "dependencies": [],
       "registryDependencies": [
         "@fantasy/theme",
+        "@fantasy/art",
         "@fantasy/fx",
         "@fantasy/coin-purse",
         "@fantasy/dialogue-box",
         "@fantasy/glyph",
         "@fantasy/merchant-stall",
-        "@fantasy/portrait",
         "@fantasy/scene"
       ],
       "files": [
@@ -3025,6 +3027,7 @@
       "dependencies": [],
       "registryDependencies": [
         "@fantasy/theme",
+        "@fantasy/art",
         "@fantasy/fx",
         "@fantasy/sfx",
         "@fantasy/button",
@@ -3051,6 +3054,7 @@
       "dependencies": [],
       "registryDependencies": [
         "@fantasy/theme",
+        "@fantasy/art",
         "@fantasy/fx",
         "@fantasy/dialogue-box",
         "@fantasy/ember-field",
@@ -3073,6 +3077,7 @@
       "dependencies": [],
       "registryDependencies": [
         "@fantasy/theme",
+        "@fantasy/art",
         "@fantasy/fx",
         "@fantasy/sfx",
         "@fantasy/button",

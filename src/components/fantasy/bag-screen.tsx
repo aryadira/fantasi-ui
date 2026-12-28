@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { art } from "@/lib/fantasy-art"
 import { gleam } from "@/lib/fantasy-fx"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/fantasy/button"
@@ -67,8 +68,8 @@ function BagScreen({ className, ...props }: Omit<React.ComponentProps<"div">, "c
   const slots = Array.from({ length: Math.max(18, shelf.items.length) }, (_, i) => shelf.items[i] ?? null)
 
   return (
-    <Scene place="hall" onPointerMove={gleam} data-slot="fantasy-bag-screen" className={cn("min-h-[42rem]", className)} {...props}>
-      <div className="absolute inset-0 bg-[color-mix(in_oklab,var(--background)_82%,transparent)]" />
+    <Scene image={art("tent")} onPointerMove={gleam} data-slot="fantasy-bag-screen" className={cn("min-h-[42rem]", className)} {...props}>
+      <div className="absolute inset-0 bg-[color-mix(in_oklab,var(--background)_62%,transparent)]" />
       <div className="relative p-5 @4xl:p-8">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <h2 className="flex items-center gap-3 font-display text-3xl font-bold">

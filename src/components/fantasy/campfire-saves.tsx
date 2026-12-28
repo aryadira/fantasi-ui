@@ -25,6 +25,7 @@ function CampfireSaves({
   onValueChange,
   onCreate,
   emptyLabel = "New journey",
+  image,
   className,
   ...props
 }: Omit<React.ComponentProps<"div">, "children" | "defaultValue"> & {
@@ -37,10 +38,12 @@ function CampfireSaves({
   /** Called with the index of the empty slot that was chosen. */
   onCreate?: (index: number) => void
   emptyLabel?: string
+  /** Your own wide picture instead of the drawn camp, with the fire at its lower center. */
+  image?: string
 }) {
   const [inner, setInner] = React.useState(defaultValue)
   const value = valueProp ?? inner
-  const fire = React.useRef<SVGGElement>(null)
+  const fire = React.useRef<Element>(null)
 
   function choose(save: CampfireSave, index: number) {
     playSfx("ignite", fire.current)
@@ -52,9 +55,19 @@ function CampfireSaves({
     onValueChange?.(save.id)
   }
 
+  const setFire = (element: Element | null) => {
+    fire.current = element
+  }
+
   return (
     <div data-slot="fantasy-campfire-saves" className={cn("w-full max-w-lg", className)} {...props}>
-      <svg
+      {image ? (
+        <div className="relative aspect-[336/176] overflow-hidden rounded-2xl [mask:linear-gradient(#000_80%,transparent)]">
+          <img src={image} alt="" draggable={false} className="size-full select-none object-cover" />
+          <span aria-hidden className="absolute bottom-0 left-1/2 aspect-square w-3/5 -translate-x-1/2 translate-y-1/4 animate-fantasy-glow bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--gold)_55%,transparent),transparent)] mix-blend-screen motion-reduce:animate-none" />
+          <span ref={setFire} aria-hidden className="absolute bottom-[16%] left-1/2 size-10 -translate-x-1/2" />
+        </div>
+      ) : <svg
         aria-hidden
         viewBox="0 0 336 176"
         strokeLinejoin="round"
@@ -106,14 +119,14 @@ function CampfireSaves({
           <circle cx="156" cy="153" r="3.2" fill="color-mix(in oklab, var(--wood) 50%, var(--vellum))" />
           <circle cx="204" cy="153" r="3.2" fill="color-mix(in oklab, var(--wood) 50%, var(--vellum))" />
         </g>
-        <g ref={fire} className="origin-bottom [transform-box:fill-box]">
+        <g ref={setFire} className="origin-bottom [transform-box:fill-box]">
           <g className="origin-bottom animate-fantasy-flame [transform-box:fill-box] motion-reduce:animate-none">
             <path d="M182 96c2 14 20 24 20 42 0 12-10 18-22 18s-22-6-22-18c0-9 6-13 9-22 4 3 5 6 7 8 5-8 5-18 8-28Z" fill="var(--vermilion)" />
             <path d="M181 114c2 9 13 15 13 26 0 9-6 14-14 14s-14-5-14-14c0-6 4-8 6-14 3 2 3 3 5 4 3-5 3-10 4-16Z" fill="var(--gold)" />
             <path d="M180 132c1 5 7 8 7 14 0 5-3 8-7 8s-7-3-7-8 5-8 7-14Z" fill="var(--vellum)" />
           </g>
         </g>
-      </svg>
+      </svg>}
       <div role="group" aria-label={label} className="relative z-10 -mt-3 grid gap-2.5 px-2 sm:px-6">
         {saves.map((save, index) => {
           const active = save !== null && save.id === value
