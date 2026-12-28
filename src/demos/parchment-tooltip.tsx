@@ -1,6 +1,6 @@
-import { Button } from "@/components/fantasi/button"
-import { Glyph } from "@/components/fantasi/glyph"
-import { ParchmentTooltip } from "@/components/fantasi/parchment-tooltip"
+import { Button } from "@/components/fantasy/button"
+import { Glyph } from "@/components/fantasy/glyph"
+import { ParchmentTooltip } from "@/components/fantasy/parchment-tooltip"
 
 export default function ParchmentTooltipDemo() {
   return (

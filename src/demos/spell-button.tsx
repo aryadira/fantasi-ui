@@ -1,6 +1,6 @@
 import * as React from "react"
-import { Glyph } from "@/components/fantasi/glyph"
-import { SpellButton } from "@/components/fantasi/spell-button"
+import { Glyph } from "@/components/fantasy/glyph"
+import { SpellButton } from "@/components/fantasy/spell-button"
 
 export default function SpellButtonDemo() {
   const [last, setLast] = React.useState("Tekan tombolnya, atau 1 sampai 4 di keyboard.")

@@ -1,5 +1,5 @@
-import { Cauldron } from "@/components/fantasi/cauldron"
-import { Glyph } from "@/components/fantasi/glyph"
+import { Cauldron } from "@/components/fantasy/cauldron"
+import { Glyph } from "@/components/fantasy/glyph"
 
 export default function CauldronDemo() {
   return (

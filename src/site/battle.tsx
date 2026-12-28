@@ -1,11 +1,11 @@
 import * as React from "react"
-import { Glyph } from "@/components/fantasi/glyph"
-import { Button } from "@/components/fantasi/button"
-import { D20 } from "@/components/fantasi/d20"
-import { Frame } from "@/components/fantasi/frame"
-import { ResourceBar } from "@/components/fantasi/resource-bar"
-import { SpellButton } from "@/components/fantasi/spell-button"
-import { SpellSlots } from "@/components/fantasi/spell-slots"
+import { Glyph } from "@/components/fantasy/glyph"
+import { Button } from "@/components/fantasy/button"
+import { D20 } from "@/components/fantasy/d20"
+import { Frame } from "@/components/fantasy/frame"
+import { ResourceBar } from "@/components/fantasy/resource-bar"
+import { SpellButton } from "@/components/fantasy/spell-button"
+import { SpellSlots } from "@/components/fantasy/spell-slots"
 
 import { DragonEye } from "./dragon-eye"
 

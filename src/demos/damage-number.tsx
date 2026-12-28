@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { Button } from "@/components/fantasi/button"
-import { throwNumber } from "@/components/fantasi/damage-number"
+import { Button } from "@/components/fantasy/button"
+import { throwNumber } from "@/components/fantasy/damage-number"
 
 export default function DamageNumberDemo() {
   const dummy = React.useRef<HTMLButtonElement>(null)

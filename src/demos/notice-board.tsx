@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { Notice, NoticeBoard } from "@/components/fantasi/notice-board"
+import { Notice, NoticeBoard } from "@/components/fantasy/notice-board"
 
 const jobs = [
   { title: "Kucing hilang", text: "Belang tiga, bisa bicara, suka berbohong soal makan malam.", reward: "15 emas", pin: "gold" },

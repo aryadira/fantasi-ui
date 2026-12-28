@@ -1,5 +1,5 @@
-import { SoundToggle } from "@/components/fantasi/sound-toggle"
-import { useSfx } from "@/lib/fantasi-sfx"
+import { SoundToggle } from "@/components/fantasy/sound-toggle"
+import { useSfx } from "@/lib/fantasy-sfx"
 
 export default function SoundToggleDemo() {
   const [enabled] = useSfx()

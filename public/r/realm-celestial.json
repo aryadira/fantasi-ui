@@ -9,7 +9,7 @@
     "@fontsource-variable/nunito"
   ],
   "registryDependencies": [
-    "@fantasi/theme"
+    "@fantasy/theme"
   ],
   "files": [],
   "css": {

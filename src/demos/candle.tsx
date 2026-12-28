@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { Button } from "@/components/fantasi/button"
-import { Candle } from "@/components/fantasi/candle"
+import { Button } from "@/components/fantasy/button"
+import { Candle } from "@/components/fantasy/candle"
 
 export default function CandleDemo() {
   const [wax, setWax] = React.useState(80)

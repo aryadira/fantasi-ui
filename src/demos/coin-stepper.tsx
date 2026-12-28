@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { CoinStepper } from "@/components/fantasi/coin-stepper"
+import { CoinStepper } from "@/components/fantasy/coin-stepper"
 
 export default function CoinStepperDemo() {
   const [offer, setOffer] = React.useState(5)

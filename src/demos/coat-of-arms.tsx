@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { Button } from "@/components/fantasi/button"
-import { CoatOfArms, randomArms, type Arms } from "@/components/fantasi/coat-of-arms"
+import { Button } from "@/components/fantasy/button"
+import { CoatOfArms, randomArms, type Arms } from "@/components/fantasy/coat-of-arms"
 
 export default function CoatOfArmsDemo() {
   const [arms, setArms] = React.useState<Arms>({ division: "chevron", primary: "lapis", secondary: "ink", charge: "tower", chargeColor: "gold" })

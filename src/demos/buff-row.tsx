@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { BuffRow, type Buff } from "@/components/fantasi/buff-row"
-import { Button } from "@/components/fantasi/button"
+import { BuffRow, type Buff } from "@/components/fantasy/buff-row"
+import { Button } from "@/components/fantasy/button"
 
 const start: Buff[] = [
   { id: "berkah", label: "Berkah Fajar", glyph: "sun", tone: "gold", description: "Pertahanan naik 10." },

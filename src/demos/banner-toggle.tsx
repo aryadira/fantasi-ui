@@ -1,5 +1,5 @@
-import { BannerToggle } from "@/components/fantasi/banner-toggle"
-import { Glyph } from "@/components/fantasi/glyph"
+import { BannerToggle } from "@/components/fantasy/banner-toggle"
+import { Glyph } from "@/components/fantasy/glyph"
 
 export default function BannerToggleDemo() {
   return (

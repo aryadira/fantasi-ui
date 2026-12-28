@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { Button } from "@/components/fantasi/button"
-import { Potion } from "@/components/fantasi/potion"
+import { Button } from "@/components/fantasy/button"
+import { Potion } from "@/components/fantasy/potion"
 
 export default function PotionDemo() {
   const [value, setValue] = React.useState(65)

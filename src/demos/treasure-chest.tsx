@@ -1,5 +1,5 @@
-import { Glyph, type GlyphName } from "@/components/fantasi/glyph"
-import { TreasureChest } from "@/components/fantasi/treasure-chest"
+import { Glyph, type GlyphName } from "@/components/fantasy/glyph"
+import { TreasureChest } from "@/components/fantasy/treasure-chest"
 
 const loot: [GlyphName, string, string][] = [
   ["ring", "Cincin Kabut", "from-lapis"],

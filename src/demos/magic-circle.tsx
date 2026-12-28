@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { Button } from "@/components/fantasi/button"
-import { MagicCircle } from "@/components/fantasi/magic-circle"
+import { Button } from "@/components/fantasy/button"
+import { MagicCircle } from "@/components/fantasy/magic-circle"
 
 export default function MagicCircleDemo() {
   const [value, setValue] = React.useState(60)

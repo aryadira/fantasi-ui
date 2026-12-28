@@ -1,4 +1,4 @@
-import { ChapterTitle } from "@/components/fantasi/chapter-title"
+import { ChapterTitle } from "@/components/fantasy/chapter-title"
 
 export default function ChapterTitleDemo() {
   return (

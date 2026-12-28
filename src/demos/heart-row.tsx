@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { Button } from "@/components/fantasi/button"
-import { HeartRow } from "@/components/fantasi/heart-row"
+import { Button } from "@/components/fantasy/button"
+import { HeartRow } from "@/components/fantasy/heart-row"
 
 export default function HeartRowDemo() {
   const [hearts, setHearts] = React.useState(3.5)

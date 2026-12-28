@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { Quest, QuestLog, QuestObjective } from "@/components/fantasi/quest-log"
+import { Quest, QuestLog, QuestObjective } from "@/components/fantasy/quest-log"
 
 const quests = [
   {

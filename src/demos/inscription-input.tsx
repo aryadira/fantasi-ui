@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { InscriptionInput } from "@/components/fantasi/inscription-input"
+import { InscriptionInput } from "@/components/fantasy/inscription-input"
 
 export default function InscriptionInputDemo() {
   const [password, setPassword] = React.useState("teman")

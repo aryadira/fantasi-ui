@@ -1,5 +1,5 @@
-import { Glyph } from "@/components/fantasi/glyph"
-import { RadialMenu } from "@/components/fantasi/radial-menu"
+import { Glyph } from "@/components/fantasy/glyph"
+import { RadialMenu } from "@/components/fantasy/radial-menu"
 
 export default function RadialMenuDemo() {
   return (

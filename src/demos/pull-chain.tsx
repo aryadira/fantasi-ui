@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { PullChain } from "@/components/fantasi/pull-chain"
+import { PullChain } from "@/components/fantasy/pull-chain"
 
 const replies = ["Tarik talinya.", "Langkah kaki terdengar dari dapur.", "“Sebentar, Tuan!”", "Pelayan datang membawa teh.", "Ia mulai kesal. Tehnya juga."]
 

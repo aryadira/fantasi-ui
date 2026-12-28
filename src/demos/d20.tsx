@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { D20 } from "@/components/fantasi/d20"
+import { D20 } from "@/components/fantasy/d20"
 
 export default function D20Demo() {
   const [message, setMessage] = React.useState("Klik dadunya untuk melempar.")

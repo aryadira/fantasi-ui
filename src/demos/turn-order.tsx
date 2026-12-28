@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { Button } from "@/components/fantasi/button"
-import { TurnOrder, type TurnUnit } from "@/components/fantasi/turn-order"
+import { Button } from "@/components/fantasy/button"
+import { TurnOrder, type TurnUnit } from "@/components/fantasy/turn-order"
 
 const units: TurnUnit[] = [
   { id: "sari", name: "Sari", glyph: "bow" },

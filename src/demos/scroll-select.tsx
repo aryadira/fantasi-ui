@@ -1,5 +1,5 @@
-import { Glyph } from "@/components/fantasi/glyph"
-import { ScrollSelect } from "@/components/fantasi/scroll-select"
+import { Glyph } from "@/components/fantasy/glyph"
+import { ScrollSelect } from "@/components/fantasy/scroll-select"
 
 export default function ScrollSelectDemo() {
   return (

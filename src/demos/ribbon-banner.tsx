@@ -1,4 +1,4 @@
-import { RibbonBanner } from "@/components/fantasi/ribbon-banner"
+import { RibbonBanner } from "@/components/fantasy/ribbon-banner"
 
 export default function RibbonBannerDemo() {
   return (

@@ -1,4 +1,4 @@
-import { Glyph, glyphNames } from "@/components/fantasi/glyph"
+import { Glyph, glyphNames } from "@/components/fantasy/glyph"
 
 const pigments = ["text-metal", "text-vermilion", "text-verdigris", "text-lapis", "text-amethyst", "text-gold"]
 

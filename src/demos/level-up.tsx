@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { Button } from "@/components/fantasi/button"
-import { LevelUp, LevelUpOverlay } from "@/components/fantasi/level-up"
+import { Button } from "@/components/fantasy/button"
+import { LevelUp, LevelUpOverlay } from "@/components/fantasy/level-up"
 
 export default function LevelUpDemo() {
   const [level, setLevel] = React.useState(12)

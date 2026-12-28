@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { Signpost, type SignpostItem } from "@/components/fantasi/signpost"
+import { Signpost, type SignpostItem } from "@/components/fantasy/signpost"
 
 const places: SignpostItem[] = [
   { label: "Pasar Malam", href: "#pasar", glyph: "coin", distance: "1 km" },

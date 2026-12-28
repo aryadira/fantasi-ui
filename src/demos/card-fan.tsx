@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { CardFan, type FanCard } from "@/components/fantasi/card-fan"
+import { CardFan, type FanCard } from "@/components/fantasy/card-fan"
 
 const hand: FanCard[] = [
   { id: "api", name: "Bola Api", glyph: "flame", cost: 3, tone: "vermilion", stars: 4, description: "8 luka ke satu musuh" },

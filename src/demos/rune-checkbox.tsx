@@ -1,4 +1,4 @@
-import { RuneCheckbox } from "@/components/fantasi/rune-checkbox"
+import { RuneCheckbox } from "@/components/fantasy/rune-checkbox"
 
 export default function RuneCheckboxDemo() {
   return (

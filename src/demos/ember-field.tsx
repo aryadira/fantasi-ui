@@ -1,4 +1,4 @@
-import { EmberField } from "@/components/fantasi/ember-field"
+import { EmberField } from "@/components/fantasy/ember-field"
 
 export default function EmberFieldDemo() {
   return (

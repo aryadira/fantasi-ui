@@ -1,4 +1,4 @@
-import { Scroll } from "@/components/fantasi/scroll"
+import { Scroll } from "@/components/fantasy/scroll"
 
 export default function ScrollDemo() {
   return (

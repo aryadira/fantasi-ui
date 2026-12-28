@@ -1,13 +1,13 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "fantasi",
+  "name": "fantasy",
   "homepage": "https://github.com/aryadira/fantasi-ui",
   "items": [
     {
       "name": "theme",
       "type": "registry:style",
       "extends": "none",
-      "title": "Fantasi foundation",
+      "title": "Fantasy foundation",
       "description": "Pigments, corner shapes, ornaments and keyframes used by every component.",
       "dependencies": [
         "@fontsource/philosopher",
@@ -34,20 +34,20 @@
           "color-ink": "var(--ink)",
           "color-wood": "var(--wood)",
           "font-display": "var(--realm-font-display)",
-          "animate-fantasi-wave": "fantasi-wave calc(3.2s * var(--realm-tempo, 1)) linear infinite",
-          "animate-fantasi-bubble": "fantasi-bubble calc(2.8s * var(--realm-tempo, 1)) ease-in infinite",
-          "animate-fantasi-flame": "fantasi-flame calc(900ms * var(--realm-tempo, 1)) ease-in-out infinite alternate",
-          "animate-fantasi-float": "fantasi-float calc(3.6s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
-          "animate-fantasi-sway": "fantasi-sway calc(2.8s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
-          "animate-fantasi-turn": "fantasi-turn calc(24s * var(--realm-tempo, 1)) linear infinite",
-          "animate-fantasi-glow": "fantasi-glow calc(1.8s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
-          "animate-fantasi-rise": "fantasi-rise calc(2.6s * var(--realm-tempo, 1)) ease-out infinite",
-          "animate-fantasi-twinkle": "fantasi-twinkle calc(2.2s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
-          "animate-fantasi-arrive": "fantasi-arrive calc(420ms * var(--realm-tempo, 1)) cubic-bezier(0.2, 1.4, 0.4, 1) both",
-          "animate-fantasi-leave": "fantasi-leave calc(200ms * var(--realm-tempo, 1)) ease-in both",
-          "animate-fantasi-unfurl": "fantasi-unfurl calc(520ms * var(--realm-tempo, 1)) cubic-bezier(0.2, 1.1, 0.4, 1) both",
-          "animate-fantasi-gleam": "fantasi-gleam calc(5s * var(--realm-tempo, 1)) ease-in-out infinite",
-          "animate-fantasi-cooldown": "fantasi-cooldown 3s linear forwards"
+          "animate-fantasy-wave": "fantasy-wave calc(3.2s * var(--realm-tempo, 1)) linear infinite",
+          "animate-fantasy-bubble": "fantasy-bubble calc(2.8s * var(--realm-tempo, 1)) ease-in infinite",
+          "animate-fantasy-flame": "fantasy-flame calc(900ms * var(--realm-tempo, 1)) ease-in-out infinite alternate",
+          "animate-fantasy-float": "fantasy-float calc(3.6s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
+          "animate-fantasy-sway": "fantasy-sway calc(2.8s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
+          "animate-fantasy-turn": "fantasy-turn calc(24s * var(--realm-tempo, 1)) linear infinite",
+          "animate-fantasy-glow": "fantasy-glow calc(1.8s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
+          "animate-fantasy-rise": "fantasy-rise calc(2.6s * var(--realm-tempo, 1)) ease-out infinite",
+          "animate-fantasy-twinkle": "fantasy-twinkle calc(2.2s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
+          "animate-fantasy-arrive": "fantasy-arrive calc(420ms * var(--realm-tempo, 1)) cubic-bezier(0.2, 1.4, 0.4, 1) both",
+          "animate-fantasy-leave": "fantasy-leave calc(200ms * var(--realm-tempo, 1)) ease-in both",
+          "animate-fantasy-unfurl": "fantasy-unfurl calc(520ms * var(--realm-tempo, 1)) cubic-bezier(0.2, 1.1, 0.4, 1) both",
+          "animate-fantasy-gleam": "fantasy-gleam calc(5s * var(--realm-tempo, 1)) ease-in-out infinite",
+          "animate-fantasy-cooldown": "fantasy-cooldown 3s linear forwards"
         },
         "light": {
           "realm-voice": "celestial",
@@ -220,12 +220,12 @@
         "@utility realm-divider": {
           "mask": "var(--realm-divider) center / contain no-repeat"
         },
-        "@keyframes fantasi-wave": {
+        "@keyframes fantasy-wave": {
           "to": {
             "transform": "translateX(-60px)"
           }
         },
-        "@keyframes fantasi-bubble": {
+        "@keyframes fantasy-bubble": {
           "0%": {
             "transform": "translateY(0)",
             "opacity": "0"
@@ -238,7 +238,7 @@
             "opacity": "0"
           }
         },
-        "@keyframes fantasi-flame": {
+        "@keyframes fantasy-flame": {
           "from": {
             "transform": "scale(1, 1) skewX(-3deg)"
           },
@@ -246,12 +246,12 @@
             "transform": "scale(0.92, 1.1) skewX(4deg)"
           }
         },
-        "@keyframes fantasi-cooldown": {
+        "@keyframes fantasy-cooldown": {
           "to": {
             "stroke-dashoffset": "-1"
           }
         },
-        "@keyframes fantasi-float": {
+        "@keyframes fantasy-float": {
           "from": {
             "translate": "0 3px"
           },
@@ -259,7 +259,7 @@
             "translate": "0 -5px"
           }
         },
-        "@keyframes fantasi-sway": {
+        "@keyframes fantasy-sway": {
           "from": {
             "rotate": "-2.5deg"
           },
@@ -267,12 +267,12 @@
             "rotate": "2.5deg"
           }
         },
-        "@keyframes fantasi-turn": {
+        "@keyframes fantasy-turn": {
           "to": {
             "rotate": "360deg"
           }
         },
-        "@keyframes fantasi-glow": {
+        "@keyframes fantasy-glow": {
           "from": {
             "opacity": "0.35"
           },
@@ -280,7 +280,7 @@
             "opacity": "1"
           }
         },
-        "@keyframes fantasi-rise": {
+        "@keyframes fantasy-rise": {
           "0%": {
             "translate": "0 0",
             "opacity": "0"
@@ -293,7 +293,7 @@
             "opacity": "0"
           }
         },
-        "@keyframes fantasi-twinkle": {
+        "@keyframes fantasy-twinkle": {
           "from": {
             "scale": "0.5",
             "opacity": "0.2"
@@ -303,7 +303,7 @@
             "opacity": "1"
           }
         },
-        "@keyframes fantasi-arrive": {
+        "@keyframes fantasy-arrive": {
           "from": {
             "opacity": "0",
             "scale": "0.86",
@@ -315,7 +315,7 @@
             "translate": "0 0"
           }
         },
-        "@keyframes fantasi-leave": {
+        "@keyframes fantasy-leave": {
           "from": {
             "opacity": "1",
             "scale": "1"
@@ -325,7 +325,7 @@
             "scale": "0.94"
           }
         },
-        "@keyframes fantasi-unfurl": {
+        "@keyframes fantasy-unfurl": {
           "from": {
             "clip-path": "inset(0 0 100% 0)",
             "translate": "0 -8px"
@@ -335,7 +335,7 @@
             "translate": "0 0"
           }
         },
-        "@keyframes fantasi-gleam": {
+        "@keyframes fantasy-gleam": {
           "0%, 55%": {
             "background-position": "160% 0"
           },
@@ -357,7 +357,7 @@
         "@fontsource-variable/nunito"
       ],
       "registryDependencies": [
-        "@fantasi/theme"
+        "@fantasy/theme"
       ],
       "css": {
         "@import \"@fontsource/philosopher/400.css\"": {},
@@ -528,7 +528,7 @@
         "@fontsource-variable/grenze-gotisch"
       ],
       "registryDependencies": [
-        "@fantasi/theme"
+        "@fantasy/theme"
       ],
       "css": {
         "@import \"@fontsource-variable/grenze-gotisch\"": {},
@@ -648,7 +648,7 @@
         "@fontsource-variable/alegreya"
       ],
       "registryDependencies": [
-        "@fantasi/theme"
+        "@fantasy/theme"
       ],
       "css": {
         "@import \"@fontsource/uncial-antiqua\"": {},
@@ -769,7 +769,7 @@
         "@fontsource/spectral"
       ],
       "registryDependencies": [
-        "@fantasi/theme"
+        "@fantasy/theme"
       ],
       "css": {
         "@import \"@fontsource/metamorphous\"": {},
@@ -884,26 +884,26 @@
     {
       "name": "sfx",
       "type": "registry:lib",
-      "title": "Fantasi sound effects",
+      "title": "Fantasy sound effects",
       "description": "Synthesized sound effects with a different voice for every realm. No audio files.",
       "files": [
         {
-          "path": "src/lib/fantasi-sfx.ts",
+          "path": "src/lib/fantasy-sfx.ts",
           "type": "registry:lib",
-          "target": "lib/fantasi-sfx.ts"
+          "target": "lib/fantasy-sfx.ts"
         }
       ]
     },
     {
       "name": "fx",
       "type": "registry:lib",
-      "title": "Fantasi effects",
+      "title": "Fantasy effects",
       "description": "Particles, shakes and pointer light, styled by the realm around the element.",
       "files": [
         {
-          "path": "src/lib/fantasi-fx.ts",
+          "path": "src/lib/fantasy-fx.ts",
           "type": "registry:lib",
-          "target": "lib/fantasi-fx.ts"
+          "target": "lib/fantasy-fx.ts"
         }
       ]
     },
@@ -917,15 +917,15 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/button.tsx",
+          "path": "src/components/fantasy/button.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/button.tsx"
+          "target": "components/fantasy/button.tsx"
         }
       ]
     },
@@ -936,13 +936,13 @@
       "description": "46 ikon fantasi dua warna, dari pedang sampai jejak kaki, yang mengikuti pigmen tema.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme"
+        "@fantasy/theme"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/glyph.tsx",
+          "path": "src/components/fantasy/glyph.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/glyph.tsx"
+          "target": "components/fantasy/glyph.tsx"
         }
       ]
     },
@@ -953,13 +953,13 @@
       "description": "Label kelangkaan dari biasa sampai legendaris. Jumlah permata ikut menandai tingkatnya, jadi tidak bergantung pada warna.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme"
+        "@fantasy/theme"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/rarity-badge.tsx",
+          "path": "src/components/fantasy/rarity-badge.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/rarity-badge.tsx"
+          "target": "components/fantasy/rarity-badge.tsx"
         }
       ]
     },
@@ -970,13 +970,13 @@
       "description": "Kartu berbingkai ganda dengan permata di tiap sudut.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme"
+        "@fantasy/theme"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/frame.tsx",
+          "path": "src/components/fantasy/frame.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/frame.tsx"
+          "target": "components/fantasy/frame.tsx"
         }
       ]
     },
@@ -987,13 +987,13 @@
       "description": "Pemisah bagian berbentuk permata atau pedang.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme"
+        "@fantasy/theme"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/divider.tsx",
+          "path": "src/components/fantasy/divider.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/divider.tsx"
+          "target": "components/fantasy/divider.tsx"
         }
       ]
     },
@@ -1004,15 +1004,15 @@
       "description": "Input dengan garis tinta yang tergores saat difokuskan.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/inscription-input.tsx",
+          "path": "src/components/fantasy/inscription-input.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/inscription-input.tsx"
+          "target": "components/fantasy/inscription-input.tsx"
         }
       ]
     },
@@ -1025,15 +1025,15 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/torch-switch.tsx",
+          "path": "src/components/fantasy/torch-switch.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/torch-switch.tsx"
+          "target": "components/fantasy/torch-switch.tsx"
         }
       ]
     },
@@ -1044,14 +1044,14 @@
       "description": "Terompet untuk menyalakan dan membisukan semua efek suara. Pilihannya diingat browser.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx"
+        "@fantasy/theme",
+        "@fantasy/sfx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/sound-toggle.tsx",
+          "path": "src/components/fantasy/sound-toggle.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/sound-toggle.tsx"
+          "target": "components/fantasy/sound-toggle.tsx"
         }
       ]
     },
@@ -1064,14 +1064,14 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx"
+        "@fantasy/theme",
+        "@fantasy/sfx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/grimoire-tabs.tsx",
+          "path": "src/components/fantasy/grimoire-tabs.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/grimoire-tabs.tsx"
+          "target": "components/fantasy/grimoire-tabs.tsx"
         }
       ]
     },
@@ -1082,14 +1082,14 @@
       "description": "Gulungan perkamen yang terbuka dan tertutup.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx"
+        "@fantasy/theme",
+        "@fantasy/sfx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/scroll.tsx",
+          "path": "src/components/fantasy/scroll.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/scroll.tsx"
+          "target": "components/fantasy/scroll.tsx"
         }
       ]
     },
@@ -1100,13 +1100,13 @@
       "description": "Paragraf dengan huruf awal berhias seperti naskah kuno.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme"
+        "@fantasy/theme"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/illuminated.tsx",
+          "path": "src/components/fantasy/illuminated.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/illuminated.tsx"
+          "target": "components/fantasy/illuminated.tsx"
         }
       ]
     },
@@ -1117,15 +1117,15 @@
       "description": "Konfirmasi dengan tekan-tahan. Lilin meleleh, lalu stempel tercetak.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/wax-seal.tsx",
+          "path": "src/components/fantasy/wax-seal.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/wax-seal.tsx"
+          "target": "components/fantasy/wax-seal.tsx"
         }
       ]
     },
@@ -1136,15 +1136,15 @@
       "description": "Indikator progres berupa botol ramuan dengan cairan bergelombang.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/potion.tsx",
+          "path": "src/components/fantasy/potion.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/potion.tsx"
+          "target": "components/fantasy/potion.tsx"
         }
       ]
     },
@@ -1155,15 +1155,15 @@
       "description": "Bar HP, mana, stamina, dan XP. Nilai yang hilang meninggalkan jejak sesaat.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/resource-bar.tsx",
+          "path": "src/components/fantasy/resource-bar.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/resource-bar.tsx"
+          "target": "components/fantasy/resource-bar.tsx"
         }
       ]
     },
@@ -1174,15 +1174,15 @@
       "description": "Slot mantra yang bisa dipakai dan dipulihkan.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/spell-slots.tsx",
+          "path": "src/components/fantasy/spell-slots.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/spell-slots.tsx"
+          "target": "components/fantasy/spell-slots.tsx"
         }
       ]
     },
@@ -1193,15 +1193,15 @@
       "description": "Tombol kemampuan dengan cooldown melingkar dan hotkey.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/spell-button.tsx",
+          "path": "src/components/fantasy/spell-button.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/spell-button.tsx"
+          "target": "components/fantasy/spell-button.tsx"
         }
       ]
     },
@@ -1212,15 +1212,15 @@
       "description": "Dadu dua puluh sisi. Angka 20 berkilau emas, angka 1 memerah.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/d20.tsx",
+          "path": "src/components/fantasy/d20.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/d20.tsx"
+          "target": "components/fantasy/d20.tsx"
         }
       ]
     },
@@ -1231,15 +1231,15 @@
       "description": "Kartu detail barang: kelangkaan, atribut, dan kisahnya.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/rarity-badge",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/rarity-badge",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/item-card.tsx",
+          "path": "src/components/fantasy/item-card.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/item-card.tsx"
+          "target": "components/fantasy/item-card.tsx"
         }
       ]
     },
@@ -1252,17 +1252,17 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/item-card",
-        "@fantasi/rarity-badge",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/item-card",
+        "@fantasy/rarity-badge",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/inventory.tsx",
+          "path": "src/components/fantasy/inventory.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/inventory.tsx"
+          "target": "components/fantasy/inventory.tsx"
         }
       ]
     },
@@ -1273,15 +1273,15 @@
       "description": "Daftar misi dengan tujuan yang bisa dicoret.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/quest-log.tsx",
+          "path": "src/components/fantasy/quest-log.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/quest-log.tsx"
+          "target": "components/fantasy/quest-log.tsx"
         }
       ]
     },
@@ -1292,15 +1292,15 @@
       "description": "Kotak percakapan NPC dengan teks mengetik dan pilihan jawaban.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/dialogue-box.tsx",
+          "path": "src/components/fantasy/dialogue-box.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/dialogue-box.tsx"
+          "target": "components/fantasy/dialogue-box.tsx"
         }
       ]
     },
@@ -1311,15 +1311,15 @@
       "description": "Kotak centang berupa batu rune. Ukirannya menyala saat dipilih.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/rune-checkbox.tsx",
+          "path": "src/components/fantasy/rune-checkbox.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/rune-checkbox.tsx"
+          "target": "components/fantasy/rune-checkbox.tsx"
         }
       ]
     },
@@ -1330,15 +1330,15 @@
       "description": "Pilihan tunggal berupa permata. Yang dipilih bangun di dudukannya.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/gem-radio.tsx",
+          "path": "src/components/fantasy/gem-radio.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/gem-radio.tsx"
+          "target": "components/fantasy/gem-radio.tsx"
         }
       ]
     },
@@ -1349,15 +1349,15 @@
       "description": "Slider berupa pedang. Tarik gagangnya untuk menghunus bilah.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/sword-slider.tsx",
+          "path": "src/components/fantasy/sword-slider.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/sword-slider.tsx"
+          "target": "components/fantasy/sword-slider.tsx"
         }
       ]
     },
@@ -1368,15 +1368,15 @@
       "description": "Penilaian dengan gugus kristal yang menyala satu per satu.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/crystal-rating.tsx",
+          "path": "src/components/fantasy/crystal-rating.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/crystal-rating.tsx"
+          "target": "components/fantasy/crystal-rating.tsx"
         }
       ]
     },
@@ -1387,15 +1387,15 @@
       "description": "Tuas dua posisi untuk keputusan besar, lengkap dengan hentakannya.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/lever.tsx",
+          "path": "src/components/fantasy/lever.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/lever.tsx"
+          "target": "components/fantasy/lever.tsx"
         }
       ]
     },
@@ -1406,15 +1406,15 @@
       "description": "Gembok kombinasi. Putar rodanya dengan seret, ketuk, atau keyboard.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/lock-dial.tsx",
+          "path": "src/components/fantasy/lock-dial.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/lock-dial.tsx"
+          "target": "components/fantasy/lock-dial.tsx"
         }
       ]
     },
@@ -1425,15 +1425,15 @@
       "description": "Input kode sekali pakai yang terukir di pecahan batu. Bisa ditempel sekaligus.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/rune-code.tsx",
+          "path": "src/components/fantasy/rune-code.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/rune-code.tsx"
+          "target": "components/fantasy/rune-code.tsx"
         }
       ]
     },
@@ -1446,15 +1446,15 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/scroll-select.tsx",
+          "path": "src/components/fantasy/scroll-select.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/scroll-select.tsx"
+          "target": "components/fantasy/scroll-select.tsx"
         }
       ]
     },
@@ -1465,15 +1465,15 @@
       "description": "Lembar surat dengan botol tinta yang berkurang selama kamu menulis.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/quill-textarea.tsx",
+          "path": "src/components/fantasy/quill-textarea.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/quill-textarea.tsx"
+          "target": "components/fantasy/quill-textarea.tsx"
         }
       ]
     },
@@ -1484,15 +1484,15 @@
       "description": "Input angka dengan tumpukan koin yang naik dan turun.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/coin-stepper.tsx",
+          "path": "src/components/fantasy/coin-stepper.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/coin-stepper.tsx"
+          "target": "components/fantasy/coin-stepper.tsx"
         }
       ]
     },
@@ -1503,15 +1503,15 @@
       "description": "Tombol berupa lonceng dengan tali sutra.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/pull-chain.tsx",
+          "path": "src/components/fantasy/pull-chain.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/pull-chain.tsx"
+          "target": "components/fantasy/pull-chain.tsx"
         }
       ]
     },
@@ -1522,15 +1522,15 @@
       "description": "Kunci pola: hubungkan bintang dengan seret, ketuk, atau keyboard.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/sigil-lock.tsx",
+          "path": "src/components/fantasy/sigil-lock.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/sigil-lock.tsx"
+          "target": "components/fantasy/sigil-lock.tsx"
         }
       ]
     },
@@ -1541,14 +1541,14 @@
       "description": "Kenop putar berupa kompas saku, dari 0 sampai 359 derajat.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx"
+        "@fantasy/theme",
+        "@fantasy/sfx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/compass-dial.tsx",
+          "path": "src/components/fantasy/compass-dial.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/compass-dial.tsx"
+          "target": "components/fantasy/compass-dial.tsx"
         }
       ]
     },
@@ -1559,15 +1559,15 @@
       "description": "Tahan untuk mengumpulkan tenaga, lepas untuk merapal.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/charge-button.tsx",
+          "path": "src/components/fantasy/charge-button.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/charge-button.tsx"
+          "target": "components/fantasy/charge-button.tsx"
         }
       ]
     },
@@ -1578,15 +1578,15 @@
       "description": "Roda perlengkapan untuk memilih satu dari beberapa alat.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/radial-menu.tsx",
+          "path": "src/components/fantasy/radial-menu.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/radial-menu.tsx"
+          "target": "components/fantasy/radial-menu.tsx"
         }
       ]
     },
@@ -1597,15 +1597,15 @@
       "description": "Pencarian perintah dalam buku terbuka, dengan rincian di halaman kiri.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/command-tome.tsx",
+          "path": "src/components/fantasy/command-tome.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/command-tome.tsx"
+          "target": "components/fantasy/command-tome.tsx"
         }
       ]
     },
@@ -1616,15 +1616,15 @@
       "description": "Geser anak kunci ke lubangnya untuk mengonfirmasi.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/key-lock.tsx",
+          "path": "src/components/fantasy/key-lock.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/key-lock.tsx"
+          "target": "components/fantasy/key-lock.tsx"
         }
       ]
     },
@@ -1635,15 +1635,15 @@
       "description": "Pilihan bersegmen dari panji. Panji yang aktif terjulur penuh.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/banner-toggle.tsx",
+          "path": "src/components/fantasy/banner-toggle.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/banner-toggle.tsx"
+          "target": "components/fantasy/banner-toggle.tsx"
         }
       ]
     },
@@ -1654,15 +1654,15 @@
       "description": "Lempar bahan ke kuali. Warna ramuannya mencampur semua bahan.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/cauldron.tsx",
+          "path": "src/components/fantasy/cauldron.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/cauldron.tsx"
+          "target": "components/fantasy/cauldron.tsx"
         }
       ]
     },
@@ -1673,15 +1673,15 @@
       "description": "Rapal mantra dengan urutan tombol arah.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/spell-combo.tsx",
+          "path": "src/components/fantasy/spell-combo.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/spell-combo.tsx"
+          "target": "components/fantasy/spell-combo.tsx"
         }
       ]
     },
@@ -1694,15 +1694,15 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/portal-dialog.tsx",
+          "path": "src/components/fantasy/portal-dialog.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/portal-dialog.tsx"
+          "target": "components/fantasy/portal-dialog.tsx"
         }
       ]
     },
@@ -1715,15 +1715,15 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/raven-toast.tsx",
+          "path": "src/components/fantasy/raven-toast.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/raven-toast.tsx"
+          "target": "components/fantasy/raven-toast.tsx"
         }
       ]
     },
@@ -1736,14 +1736,14 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx"
+        "@fantasy/theme",
+        "@fantasy/sfx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/parchment-tooltip.tsx",
+          "path": "src/components/fantasy/parchment-tooltip.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/parchment-tooltip.tsx"
+          "target": "components/fantasy/parchment-tooltip.tsx"
         }
       ]
     },
@@ -1756,15 +1756,15 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/glyph"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/glyph"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/tavern-menu.tsx",
+          "path": "src/components/fantasy/tavern-menu.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/tavern-menu.tsx"
+          "target": "components/fantasy/tavern-menu.tsx"
         }
       ]
     },
@@ -1777,15 +1777,15 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/portcullis-accordion.tsx",
+          "path": "src/components/fantasy/portcullis-accordion.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/portcullis-accordion.tsx"
+          "target": "components/fantasy/portcullis-accordion.tsx"
         }
       ]
     },
@@ -1796,15 +1796,15 @@
       "description": "Peti yang memancarkan cahaya dan mengangkat isinya saat dibuka. Bisa juga dikunci.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/treasure-chest.tsx",
+          "path": "src/components/fantasy/treasure-chest.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/treasure-chest.tsx"
+          "target": "components/fantasy/treasure-chest.tsx"
         }
       ]
     },
@@ -1815,15 +1815,15 @@
       "description": "Pintu ganda melengkung yang terbuka ke dalam untuk memperlihatkan isinya.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/castle-door.tsx",
+          "path": "src/components/fantasy/castle-door.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/castle-door.tsx"
+          "target": "components/fantasy/castle-door.tsx"
         }
       ]
     },
@@ -1834,15 +1834,15 @@
       "description": "Buku terbuka dengan halaman yang benar-benar terbalik. Menjadi satu halaman di layar sempit.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/spellbook.tsx",
+          "path": "src/components/fantasy/spellbook.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/spellbook.tsx"
+          "target": "components/fantasy/spellbook.tsx"
         }
       ]
     },
@@ -1853,15 +1853,15 @@
       "description": "Amplop bersegel lilin. Pecahkan segelnya dan suratnya meluncur keluar.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/letter.tsx",
+          "path": "src/components/fantasy/letter.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/letter.tsx"
+          "target": "components/fantasy/letter.tsx"
         }
       ]
     },
@@ -1874,15 +1874,15 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/glyph"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/glyph"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/banner-drawer.tsx",
+          "path": "src/components/fantasy/banner-drawer.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/banner-drawer.tsx"
+          "target": "components/fantasy/banner-drawer.tsx"
         }
       ]
     },
@@ -1893,16 +1893,16 @@
       "description": "Tahapan di sepanjang jalan berkelok. Garis emas menandai yang sudah dilewati.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx",
-        "@fantasi/glyph"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx",
+        "@fantasy/glyph"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/path-steps.tsx",
+          "path": "src/components/fantasy/path-steps.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/path-steps.tsx"
+          "target": "components/fantasy/path-steps.tsx"
         }
       ]
     },
@@ -1913,15 +1913,15 @@
       "description": "Nomor halaman di deretan batu penanda jalan. Batu yang aktif berdiri lebih tinggi.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/milestone-pagination.tsx",
+          "path": "src/components/fantasy/milestone-pagination.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/milestone-pagination.tsx"
+          "target": "components/fantasy/milestone-pagination.tsx"
         }
       ]
     },
@@ -1932,15 +1932,15 @@
       "description": "Navigasi berupa papan panah di satu tiang, yang berayun saat disentuh.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/glyph"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/glyph"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/signpost.tsx",
+          "path": "src/components/fantasy/signpost.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/signpost.tsx"
+          "target": "components/fantasy/signpost.tsx"
         }
       ]
     },
@@ -1951,15 +1951,15 @@
       "description": "Papan pengumuman dengan catatan berpin yang agak miring dan bisa diambil.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/notice-board.tsx",
+          "path": "src/components/fantasy/notice-board.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/notice-board.tsx"
+          "target": "components/fantasy/notice-board.tsx"
         }
       ]
     },
@@ -1970,16 +1970,16 @@
       "description": "Kartu arcana bergambar yang miring mengikuti kursor dan terbalik saat diklik.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx",
-        "@fantasi/glyph"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx",
+        "@fantasy/glyph"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/tarot-card.tsx",
+          "path": "src/components/fantasy/tarot-card.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/tarot-card.tsx"
+          "target": "components/fantasy/tarot-card.tsx"
         }
       ]
     },
@@ -1990,16 +1990,16 @@
       "description": "Kipas kartu di tangan. Klik pertama mengangkat kartu, klik kedua memainkannya.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx",
-        "@fantasi/glyph"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx",
+        "@fantasy/glyph"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/card-fan.tsx",
+          "path": "src/components/fantasy/card-fan.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/card-fan.tsx"
+          "target": "components/fantasy/card-fan.tsx"
         }
       ]
     },
@@ -2010,14 +2010,14 @@
       "description": "Potret bundar dengan cincin kemajuan, tingkat, dan status.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/glyph"
+        "@fantasy/theme",
+        "@fantasy/glyph"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/portrait.tsx",
+          "path": "src/components/fantasy/portrait.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/portrait.tsx"
+          "target": "components/fantasy/portrait.tsx"
         }
       ]
     },
@@ -2028,13 +2028,13 @@
       "description": "Judul di atas pita terlipat yang terbentang saat muncul.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme"
+        "@fantasy/theme"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/ribbon-banner.tsx",
+          "path": "src/components/fantasy/ribbon-banner.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/ribbon-banner.tsx"
+          "target": "components/fantasy/ribbon-banner.tsx"
         }
       ]
     },
@@ -2045,15 +2045,15 @@
       "description": "Bola kristal berkabut yang berputar lalu menampilkan jawaban.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/crystal-ball.tsx",
+          "path": "src/components/fantasy/crystal-ball.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/crystal-ball.tsx"
+          "target": "components/fantasy/crystal-ball.tsx"
         }
       ]
     },
@@ -2064,15 +2064,15 @@
       "description": "Navigasi berupa punggung buku. Buku yang dipilih menonjol dari barisan.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/glyph"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/glyph"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/bookshelf.tsx",
+          "path": "src/components/fantasy/bookshelf.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/bookshelf.tsx"
+          "target": "components/fantasy/bookshelf.tsx"
         }
       ]
     },
@@ -2083,15 +2083,15 @@
       "description": "Bola kaca berisi darah atau mana, diapit sepasang sayap ramping. Cairannya berombak, naik turun, dan berdenyut saat hampir habis.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/life-orb.tsx",
+          "path": "src/components/fantasy/life-orb.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/life-orb.tsx"
+          "target": "components/fantasy/life-orb.tsx"
         }
       ]
     },
@@ -2102,15 +2102,15 @@
       "description": "Deretan hati permata yang bisa penuh atau separuh. Retak saat terluka, menyatu lagi saat sembuh.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/heart-row.tsx",
+          "path": "src/components/fantasy/heart-row.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/heart-row.tsx"
+          "target": "components/fantasy/heart-row.tsx"
         }
       ]
     },
@@ -2121,15 +2121,15 @@
       "description": "Penghitung waktu dengan pasir yang benar-benar jatuh. Klik untuk membaliknya, dan waktu ikut berbalik.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/hourglass.tsx",
+          "path": "src/components/fantasy/hourglass.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/hourglass.tsx"
+          "target": "components/fantasy/hourglass.tsx"
         }
       ]
     },
@@ -2140,15 +2140,15 @@
       "description": "Lilin yang memendek seiring nilainya, atau terbakar sendiri selama durasi tertentu, lalu padam berasap.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/candle.tsx",
+          "path": "src/components/fantasy/candle.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/candle.tsx"
+          "target": "components/fantasy/candle.tsx"
         }
       ]
     },
@@ -2159,16 +2159,16 @@
       "description": "Bilah darah bos yang ramping dengan nama, julukan, dan bintang untuk tiap fase.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx",
-        "@fantasi/glyph"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx",
+        "@fantasy/glyph"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/boss-bar.tsx",
+          "path": "src/components/fantasy/boss-bar.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/boss-bar.tsx"
+          "target": "components/fantasy/boss-bar.tsx"
         }
       ]
     },
@@ -2179,15 +2179,15 @@
       "description": "Angka yang terlempar dari elemen mana pun: serangan, kritis, racun, meleset, atau penyembuhan.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/damage-number.tsx",
+          "path": "src/components/fantasy/damage-number.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/damage-number.tsx"
+          "target": "components/fantasy/damage-number.tsx"
         }
       ]
     },
@@ -2200,16 +2200,16 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx",
-        "@fantasi/glyph"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx",
+        "@fantasy/glyph"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/buff-row.tsx",
+          "path": "src/components/fantasy/buff-row.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/buff-row.tsx"
+          "target": "components/fantasy/buff-row.tsx"
         }
       ]
     },
@@ -2220,15 +2220,15 @@
       "description": "Hitungan pukulan beruntun di atas sabetan pedang. Sumbunya terbakar, jadi jangan berhenti memukul.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/combo-counter.tsx",
+          "path": "src/components/fantasy/combo-counter.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/combo-counter.tsx"
+          "target": "components/fantasy/combo-counter.tsx"
         }
       ]
     },
@@ -2239,16 +2239,16 @@
       "description": "Urutan giliran bertarung sebagai panji sutra. Yang sedang bergerak menggantung paling panjang.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx",
-        "@fantasi/glyph"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx",
+        "@fantasy/glyph"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/turn-order.tsx",
+          "path": "src/components/fantasy/turn-order.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/turn-order.tsx"
+          "target": "components/fantasy/turn-order.tsx"
         }
       ]
     },
@@ -2259,16 +2259,16 @@
       "description": "Pohon keahlian berbentuk rasi bintang, lengkap dengan syarat, biaya poin, dan cahaya yang merambat.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx",
-        "@fantasi/glyph"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx",
+        "@fantasy/glyph"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/skill-tree.tsx",
+          "path": "src/components/fantasy/skill-tree.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/skill-tree.tsx"
+          "target": "components/fantasy/skill-tree.tsx"
         }
       ]
     },
@@ -2279,14 +2279,14 @@
       "description": "Atribut tokoh sebagai kristal yang berubah bentuk mengikuti angkanya.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/attribute-radar.tsx",
+          "path": "src/components/fantasy/attribute-radar.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/attribute-radar.tsx"
+          "target": "components/fantasy/attribute-radar.tsx"
         }
       ]
     },
@@ -2297,16 +2297,16 @@
       "description": "Pembagi poin atribut. Tiap poin menggeser satu manik permata di kawatnya.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx",
-        "@fantasi/glyph"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx",
+        "@fantasy/glyph"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/attribute-points.tsx",
+          "path": "src/components/fantasy/attribute-points.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/attribute-points.tsx"
+          "target": "components/fantasy/attribute-points.tsx"
         }
       ]
     },
@@ -2319,16 +2319,16 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx",
-        "@fantasi/button"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx",
+        "@fantasy/button"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/level-up.tsx",
+          "path": "src/components/fantasy/level-up.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/level-up.tsx"
+          "target": "components/fantasy/level-up.tsx"
         }
       ]
     },
@@ -2339,16 +2339,16 @@
       "description": "Bilah aksi berisi jurus bundar dengan tombol angka, jumlah, jeda melingkar, dan jurus pamungkas.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx",
-        "@fantasi/glyph"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx",
+        "@fantasy/glyph"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/hotbar.tsx",
+          "path": "src/components/fantasy/hotbar.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/hotbar.tsx"
+          "target": "components/fantasy/hotbar.tsx"
         }
       ]
     },
@@ -2359,17 +2359,17 @@
       "description": "Jarahan yang jatuh, memantul, lalu memancarkan cahaya sesuai kelangkaannya. Klik untuk mengambil.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx",
-        "@fantasi/glyph",
-        "@fantasi/rarity-badge"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx",
+        "@fantasy/glyph",
+        "@fantasy/rarity-badge"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/loot-drop.tsx",
+          "path": "src/components/fantasy/loot-drop.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/loot-drop.tsx"
+          "target": "components/fantasy/loot-drop.tsx"
         }
       ]
     },
@@ -2380,15 +2380,15 @@
       "description": "Kantong beludru yang menggembung seiring isinya, dengan angka emas, perak, dan tembaga yang bergulir.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/coin-purse.tsx",
+          "path": "src/components/fantasy/coin-purse.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/coin-purse.tsx"
+          "target": "components/fantasy/coin-purse.tsx"
         }
       ]
     },
@@ -2399,15 +2399,15 @@
       "description": "Kemajuan yang dibaca dari bulan, dari gelap sampai purnama atau satu siklus penuh.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/moon-phase.tsx",
+          "path": "src/components/fantasy/moon-phase.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/moon-phase.tsx"
+          "target": "components/fantasy/moon-phase.tsx"
         }
       ]
     },
@@ -2418,16 +2418,16 @@
       "description": "Kompas melengkung di tepi layar dengan penanda tempat. Bisa digeser untuk menoleh.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx",
-        "@fantasi/glyph"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx",
+        "@fantasy/glyph"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/compass-bar.tsx",
+          "path": "src/components/fantasy/compass-bar.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/compass-bar.tsx"
+          "target": "components/fantasy/compass-bar.tsx"
         }
       ]
     },
@@ -2438,16 +2438,16 @@
       "description": "Rombongan di sisi layar: potret bundar, darah, tenaga, dan tanda saat ada yang tumbang.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx",
-        "@fantasi/glyph"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx",
+        "@fantasy/glyph"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/party-frame.tsx",
+          "path": "src/components/fantasy/party-frame.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/party-frame.tsx"
+          "target": "components/fantasy/party-frame.tsx"
         }
       ]
     },
@@ -2458,16 +2458,16 @@
       "description": "Nampan beludru untuk melempar beberapa dadu sekaligus, dari d4 sampai d20, lengkap dengan jumlahnya.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx",
-        "@fantasi/button"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx",
+        "@fantasy/button"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/dice-tray.tsx",
+          "path": "src/components/fantasy/dice-tray.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/dice-tray.tsx"
+          "target": "components/fantasy/dice-tray.tsx"
         }
       ]
     },
@@ -2478,16 +2478,16 @@
       "description": "Peta dunia bergambar gunung, hutan, dan jalan. Pilih tempat, bintang penunjuk pindah ke sana.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx",
-        "@fantasi/glyph"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx",
+        "@fantasy/glyph"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/world-map.tsx",
+          "path": "src/components/fantasy/world-map.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/world-map.tsx"
+          "target": "components/fantasy/world-map.tsx"
         }
       ]
     },
@@ -2498,15 +2498,15 @@
       "description": "Peta bundar yang berputar mengikuti arah hadap pahlawan. Klik untuk memberi tanda.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/mini-map.tsx",
+          "path": "src/components/fantasy/mini-map.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/mini-map.tsx"
+          "target": "components/fantasy/mini-map.tsx"
         }
       ]
     },
@@ -2517,15 +2517,15 @@
       "description": "Kabut yang bisa diusap sampai isinya terlihat, atau disingkirkan lewat tombol.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/fog-reveal.tsx",
+          "path": "src/components/fantasy/fog-reveal.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/fog-reveal.tsx"
+          "target": "components/fantasy/fog-reveal.tsx"
         }
       ]
     },
@@ -2536,15 +2536,15 @@
       "description": "Lingkaran tempa sembilan lubang. Susunan bahan yang cocok memunculkan hasilnya.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/crafting-grid.tsx",
+          "path": "src/components/fantasy/crafting-grid.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/crafting-grid.tsx"
+          "target": "components/fantasy/crafting-grid.tsx"
         }
       ]
     },
@@ -2555,17 +2555,17 @@
       "description": "Lapak pedagang dengan tenda bergaris, barang di rak, harga, dan kantong koin.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx",
-        "@fantasi/glyph",
-        "@fantasi/rarity-badge"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx",
+        "@fantasy/glyph",
+        "@fantasy/rarity-badge"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/merchant-stall.tsx",
+          "path": "src/components/fantasy/merchant-stall.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/merchant-stall.tsx"
+          "target": "components/fantasy/merchant-stall.tsx"
         }
       ]
     },
@@ -2576,17 +2576,17 @@
       "description": "Sosok pahlawan yang benar-benar memakai isi delapan slot perlengkapannya.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx",
-        "@fantasi/glyph",
-        "@fantasi/rarity-badge"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx",
+        "@fantasy/glyph",
+        "@fantasy/rarity-badge"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/equipment-doll.tsx",
+          "path": "src/components/fantasy/equipment-doll.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/equipment-doll.tsx"
+          "target": "components/fantasy/equipment-doll.tsx"
         }
       ]
     },
@@ -2597,16 +2597,16 @@
       "description": "Halaman buku monster lengkap dengan gambar, tingkat bahaya, dan kelemahan. Sentuh monsternya, ia mengaum.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx",
-        "@fantasi/glyph"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx",
+        "@fantasy/glyph"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/bestiary-entry.tsx",
+          "path": "src/components/fantasy/bestiary-entry.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/bestiary-entry.tsx"
+          "target": "components/fantasy/bestiary-entry.tsx"
         }
       ]
     },
@@ -2617,15 +2617,15 @@
       "description": "Papan peringkat dengan tiga patung di podium. Klik patung untuk memberi hormat.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/hall-of-heroes.tsx",
+          "path": "src/components/fantasy/hall-of-heroes.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/hall-of-heroes.tsx"
+          "target": "components/fantasy/hall-of-heroes.tsx"
         }
       ]
     },
@@ -2636,15 +2636,15 @@
       "description": "Pilihan simpanan permainan di sekitar api unggun yang menyala saat slot dipilih.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/campfire-saves.tsx",
+          "path": "src/components/fantasy/campfire-saves.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/campfire-saves.tsx"
+          "target": "components/fantasy/campfire-saves.tsx"
         }
       ]
     },
@@ -2655,15 +2655,15 @@
       "description": "Judul babak sinematik: bintang terbuka, garis emas memanjang, lalu huruf naik satu per satu.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/chapter-title.tsx",
+          "path": "src/components/fantasy/chapter-title.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/chapter-title.tsx"
+          "target": "components/fantasy/chapter-title.tsx"
         }
       ]
     },
@@ -2674,15 +2674,15 @@
       "description": "Peta bintang yang dinyalakan satu per satu sampai membentuk rasi utuh.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/constellation.tsx",
+          "path": "src/components/fantasy/constellation.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/constellation.tsx"
+          "target": "components/fantasy/constellation.tsx"
         }
       ]
     },
@@ -2693,15 +2693,15 @@
       "description": "Aksara kuno di batu yang berubah menjadi tulisan biasa saat dibaca.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/rune-text.tsx",
+          "path": "src/components/fantasy/rune-text.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/rune-text.tsx"
+          "target": "components/fantasy/rune-text.tsx"
         }
       ]
     },
@@ -2712,15 +2712,15 @@
       "description": "Isi yang muncul seperti tinta merembes di kertas begitu terlihat di layar.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/ink-reveal.tsx",
+          "path": "src/components/fantasy/ink-reveal.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/ink-reveal.tsx"
+          "target": "components/fantasy/ink-reveal.tsx"
         }
       ]
     },
@@ -2731,14 +2731,14 @@
       "description": "Latar partikel hidup: bintang, daun, bara, atau serpih emas sesuai dunia. Berhenti saat di luar layar.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/ember-field.tsx",
+          "path": "src/components/fantasy/ember-field.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/ember-field.tsx"
+          "target": "components/fantasy/ember-field.tsx"
         }
       ]
     },
@@ -2749,15 +2749,15 @@
       "description": "Lingkaran sihir berputar untuk pemuat, atau pengisi daya kalau diberi nilai.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/magic-circle.tsx",
+          "path": "src/components/fantasy/magic-circle.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/magic-circle.tsx"
+          "target": "components/fantasy/magic-circle.tsx"
         }
       ]
     },
@@ -2768,16 +2768,16 @@
       "description": "Panji kain yang berkibar. Lewatkan kursor untuk memanggil angin kencang.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/glyph",
-        "@fantasi/coat-of-arms"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/glyph",
+        "@fantasy/coat-of-arms"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/heraldic-flag.tsx",
+          "path": "src/components/fantasy/heraldic-flag.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/heraldic-flag.tsx"
+          "target": "components/fantasy/heraldic-flag.tsx"
         }
       ]
     },
@@ -2788,16 +2788,16 @@
       "description": "Lambang keluarga yang dirakit dari pembagian perisai, warna, simbol, dan semboyan.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx",
-        "@fantasi/glyph"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx",
+        "@fantasy/glyph"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/coat-of-arms.tsx",
+          "path": "src/components/fantasy/coat-of-arms.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/coat-of-arms.tsx"
+          "target": "components/fantasy/coat-of-arms.tsx"
         }
       ]
     },
@@ -2808,16 +2808,16 @@
       "description": "Timbangan reputasi yang miring dari dibenci sampai dihormati.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx",
-        "@fantasi/glyph"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx",
+        "@fantasy/glyph"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/faction-standing.tsx",
+          "path": "src/components/fantasy/faction-standing.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/faction-standing.tsx"
+          "target": "components/fantasy/faction-standing.tsx"
         }
       ]
     },
@@ -2828,16 +2828,16 @@
       "description": "Garis waktu dari untaian medali. Buka satu medali untuk membaca kisahnya.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/sfx",
-        "@fantasi/fx",
-        "@fantasi/glyph"
+        "@fantasy/theme",
+        "@fantasy/sfx",
+        "@fantasy/fx",
+        "@fantasy/glyph"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/chronicle.tsx",
+          "path": "src/components/fantasy/chronicle.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/chronicle.tsx"
+          "target": "components/fantasy/chronicle.tsx"
         }
       ]
     },
@@ -2848,13 +2848,13 @@
       "description": "Latar lukisan untuk layar game: puncak, hutan, gua, dan balai. Lapisannya bergeser mengikuti kursor.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme"
+        "@fantasy/theme"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/scene.tsx",
+          "path": "src/components/fantasy/scene.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/scene.tsx"
+          "target": "components/fantasy/scene.tsx"
         }
       ]
     },
@@ -2865,21 +2865,21 @@
       "description": "Layar judul dengan simpanan di sekitar api unggun, lalu pembuka babak.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/fx",
-        "@fantasi/sfx",
-        "@fantasi/button",
-        "@fantasi/campfire-saves",
-        "@fantasi/chapter-title",
-        "@fantasi/ember-field",
-        "@fantasi/glyph",
-        "@fantasi/scene"
+        "@fantasy/theme",
+        "@fantasy/fx",
+        "@fantasy/sfx",
+        "@fantasy/button",
+        "@fantasy/campfire-saves",
+        "@fantasy/chapter-title",
+        "@fantasy/ember-field",
+        "@fantasy/glyph",
+        "@fantasy/scene"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/title-screen.tsx",
+          "path": "src/components/fantasy/title-screen.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/title-screen.tsx"
+          "target": "components/fantasy/title-screen.tsx"
         }
       ]
     },
@@ -2890,32 +2890,32 @@
       "description": "Pertarungan yang bisa dimainkan: jurus, ganti karakter, bar bos, combo, dan jarahan.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/fx",
-        "@fantasi/sfx",
-        "@fantasi/boss-bar",
-        "@fantasi/buff-row",
-        "@fantasi/button",
-        "@fantasi/combo-counter",
-        "@fantasi/damage-number",
-        "@fantasi/glyph",
-        "@fantasi/hotbar",
-        "@fantasi/loot-drop",
-        "@fantasi/mini-map",
-        "@fantasi/party-frame",
-        "@fantasi/resource-bar",
-        "@fantasi/scene"
+        "@fantasy/theme",
+        "@fantasy/fx",
+        "@fantasy/sfx",
+        "@fantasy/boss-bar",
+        "@fantasy/buff-row",
+        "@fantasy/button",
+        "@fantasy/combo-counter",
+        "@fantasy/damage-number",
+        "@fantasy/glyph",
+        "@fantasy/hotbar",
+        "@fantasy/loot-drop",
+        "@fantasy/mini-map",
+        "@fantasy/party-frame",
+        "@fantasy/resource-bar",
+        "@fantasy/scene"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/battle-screen.tsx",
+          "path": "src/components/fantasy/battle-screen.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/battle-screen.tsx"
+          "target": "components/fantasy/battle-screen.tsx"
         },
         {
-          "path": "src/components/fantasi/stone-guardian.tsx",
+          "path": "src/components/fantasy/stone-guardian.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/stone-guardian.tsx"
+          "target": "components/fantasy/stone-guardian.tsx"
         }
       ]
     },
@@ -2926,30 +2926,30 @@
       "description": "Ganti karakter, lihat atribut, atur perlengkapan, dan nyalakan rasi bintang.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/fx",
-        "@fantasi/sfx",
-        "@fantasi/attribute-radar",
-        "@fantasi/button",
-        "@fantasi/constellation",
-        "@fantasi/ember-field",
-        "@fantasi/equipment-doll",
-        "@fantasi/glyph",
-        "@fantasi/magic-circle",
-        "@fantasi/portrait",
-        "@fantasi/resource-bar",
-        "@fantasi/scene"
+        "@fantasy/theme",
+        "@fantasy/fx",
+        "@fantasy/sfx",
+        "@fantasy/attribute-radar",
+        "@fantasy/button",
+        "@fantasy/constellation",
+        "@fantasy/ember-field",
+        "@fantasy/equipment-doll",
+        "@fantasy/glyph",
+        "@fantasy/magic-circle",
+        "@fantasy/portrait",
+        "@fantasy/resource-bar",
+        "@fantasy/scene"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/hero-screen.tsx",
+          "path": "src/components/fantasy/hero-screen.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/hero-screen.tsx"
+          "target": "components/fantasy/hero-screen.tsx"
         },
         {
-          "path": "src/components/fantasi/hero-figure.tsx",
+          "path": "src/components/fantasy/hero-figure.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/hero-figure.tsx"
+          "target": "components/fantasy/hero-figure.tsx"
         }
       ]
     },
@@ -2960,21 +2960,21 @@
       "description": "Tas dengan kategori, kisi barang bergradasi kelangkaan, dan kartu detail.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/fx",
-        "@fantasi/button",
-        "@fantasi/coin-purse",
-        "@fantasi/glyph",
-        "@fantasi/inventory",
-        "@fantasi/item-card",
-        "@fantasi/rarity-badge",
-        "@fantasi/scene"
+        "@fantasy/theme",
+        "@fantasy/fx",
+        "@fantasy/button",
+        "@fantasy/coin-purse",
+        "@fantasy/glyph",
+        "@fantasy/inventory",
+        "@fantasy/item-card",
+        "@fantasy/rarity-badge",
+        "@fantasy/scene"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/bag-screen.tsx",
+          "path": "src/components/fantasy/bag-screen.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/bag-screen.tsx"
+          "target": "components/fantasy/bag-screen.tsx"
         }
       ]
     },
@@ -2985,20 +2985,20 @@
       "description": "Lapak dengan penjual yang mengomentari belanjaanmu.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/fx",
-        "@fantasi/coin-purse",
-        "@fantasi/dialogue-box",
-        "@fantasi/glyph",
-        "@fantasi/merchant-stall",
-        "@fantasi/portrait",
-        "@fantasi/scene"
+        "@fantasy/theme",
+        "@fantasy/fx",
+        "@fantasy/coin-purse",
+        "@fantasy/dialogue-box",
+        "@fantasy/glyph",
+        "@fantasy/merchant-stall",
+        "@fantasy/portrait",
+        "@fantasy/scene"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/shop-screen.tsx",
+          "path": "src/components/fantasy/shop-screen.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/shop-screen.tsx"
+          "target": "components/fantasy/shop-screen.tsx"
         }
       ]
     },
@@ -3009,22 +3009,22 @@
       "description": "Peta, kompas, dan misi. Pilih tujuan lalu berangkat.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/fx",
-        "@fantasi/sfx",
-        "@fantasi/button",
-        "@fantasi/chapter-title",
-        "@fantasi/compass-bar",
-        "@fantasi/glyph",
-        "@fantasi/quest-log",
-        "@fantasi/scene",
-        "@fantasi/world-map"
+        "@fantasy/theme",
+        "@fantasy/fx",
+        "@fantasy/sfx",
+        "@fantasy/button",
+        "@fantasy/chapter-title",
+        "@fantasy/compass-bar",
+        "@fantasy/glyph",
+        "@fantasy/quest-log",
+        "@fantasy/scene",
+        "@fantasy/world-map"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/map-screen.tsx",
+          "path": "src/components/fantasy/map-screen.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/map-screen.tsx"
+          "target": "components/fantasy/map-screen.tsx"
         }
       ]
     },
@@ -3035,18 +3035,18 @@
       "description": "Percakapan sinematik dengan pilihan jawaban bercabang.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/fx",
-        "@fantasi/dialogue-box",
-        "@fantasi/ember-field",
-        "@fantasi/ribbon-banner",
-        "@fantasi/scene"
+        "@fantasy/theme",
+        "@fantasy/fx",
+        "@fantasy/dialogue-box",
+        "@fantasy/ember-field",
+        "@fantasy/ribbon-banner",
+        "@fantasy/scene"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/story-screen.tsx",
+          "path": "src/components/fantasy/story-screen.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/story-screen.tsx"
+          "target": "components/fantasy/story-screen.tsx"
         }
       ]
     },
@@ -3057,20 +3057,20 @@
       "description": "Ritual memanggil hadiah dengan mata uang pura-pura: bintang jatuh, kartu terbuka.",
       "dependencies": [],
       "registryDependencies": [
-        "@fantasi/theme",
-        "@fantasi/fx",
-        "@fantasi/sfx",
-        "@fantasi/button",
-        "@fantasi/ember-field",
-        "@fantasi/glyph",
-        "@fantasi/rarity-badge",
-        "@fantasi/scene"
+        "@fantasy/theme",
+        "@fantasy/fx",
+        "@fantasy/sfx",
+        "@fantasy/button",
+        "@fantasy/ember-field",
+        "@fantasy/glyph",
+        "@fantasy/rarity-badge",
+        "@fantasy/scene"
       ],
       "files": [
         {
-          "path": "src/components/fantasi/summon-screen.tsx",
+          "path": "src/components/fantasy/summon-screen.tsx",
           "type": "registry:component",
-          "target": "components/fantasi/summon-screen.tsx"
+          "target": "components/fantasy/summon-screen.tsx"
         }
       ]
     }

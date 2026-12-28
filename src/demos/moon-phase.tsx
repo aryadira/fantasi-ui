@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { Button } from "@/components/fantasi/button"
-import { MoonPhase } from "@/components/fantasi/moon-phase"
+import { Button } from "@/components/fantasy/button"
+import { MoonPhase } from "@/components/fantasy/moon-phase"
 
 const names = ["Bulan baru", "Sabit muda", "Paruh awal", "Cembung awal", "Purnama", "Cembung akhir", "Paruh akhir", "Sabit tua"]
 

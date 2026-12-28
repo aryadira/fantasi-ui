@@ -1,4 +1,4 @@
-import { Illuminated } from "@/components/fantasi/illuminated"
+import { Illuminated } from "@/components/fantasy/illuminated"
 
 export default function IlluminatedDemo() {
   return (

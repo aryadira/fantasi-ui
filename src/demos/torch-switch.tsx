@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { TorchSwitch } from "@/components/fantasi/torch-switch"
+import { TorchSwitch } from "@/components/fantasy/torch-switch"
 
 export default function TorchSwitchDemo() {
   const [lit, setLit] = React.useState(true)

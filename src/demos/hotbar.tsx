@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { Hotbar } from "@/components/fantasi/hotbar"
+import { Hotbar } from "@/components/fantasy/hotbar"
 
 export default function HotbarDemo() {
   const [potions, setPotions] = React.useState(3)

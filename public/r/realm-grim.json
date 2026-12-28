@@ -9,7 +9,7 @@
     "@fontsource/spectral"
   ],
   "registryDependencies": [
-    "@fantasi/theme"
+    "@fantasy/theme"
   ],
   "files": [],
   "css": {

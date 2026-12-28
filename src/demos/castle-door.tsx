@@ -1,4 +1,4 @@
-import { CastleDoor } from "@/components/fantasi/castle-door"
+import { CastleDoor } from "@/components/fantasy/castle-door"
 
 export default function CastleDoorDemo() {
   return (

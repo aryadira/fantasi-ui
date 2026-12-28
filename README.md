@@ -1,4 +1,4 @@
-# Fantasi UI
+# Fantasy UI
 
 Komponen React dan layar game bergaya fantasi dengan empat tema, dibangun dengan Tailwind CSS 4 dan Radix. Dipasang lewat shadcn CLI, jadi kodenya disalin ke proyekmu dan bebas kamu ubah.
 
@@ -13,7 +13,7 @@ Butuh proyek React dengan Tailwind CSS 4 dan shadcn yang sudah di-init.
    ```json
    {
      "registries": {
-       "@fantasi": "https://raw.githubusercontent.com/aryadira/fantasi-ui/main/public/r/{name}.json"
+       "@fantasy": "https://raw.githubusercontent.com/aryadira/fantasi-ui/main/public/r/{name}.json"
      }
    }
    ```
@@ -21,7 +21,7 @@ Butuh proyek React dengan Tailwind CSS 4 dan shadcn yang sudah di-init.
 2. Tambahkan komponen:
 
    ```bash
-   npx shadcn@latest add @fantasi/potion
+   npx shadcn@latest add @fantasy/potion
    ```
 
 ## Tema
@@ -31,9 +31,9 @@ Tema mengubah warna, huruf, bentuk sudut, hiasan, suara, dan tempo gerak. Kode k
 | Tema | Perintah | `data-realm` |
 | --- | --- | --- |
 | Celestial | bawaan | tidak perlu |
-| Manuskrip | `npx shadcn@latest add @fantasi/realm-manuscript` | `manuscript` |
-| Epic | `npx shadcn@latest add @fantasi/realm-epic` | `epic` |
-| Dark | `npx shadcn@latest add @fantasi/realm-grim` | `grim` |
+| Manuskrip | `npx shadcn@latest add @fantasy/realm-manuscript` | `manuscript` |
+| Epic | `npx shadcn@latest add @fantasy/realm-epic` | `epic` |
+| Dark | `npx shadcn@latest add @fantasy/realm-grim` | `grim` |
 
 Aktifkan untuk seluruh halaman, atau hanya sebagian:
 
@@ -45,15 +45,15 @@ Aktifkan untuk seluruh halaman, atau hanya sebagian:
 
 Id tema Dark adalah `grim` supaya tidak tertukar dengan mode gelap.
 
-Tema Celestial hanya menambah warna yang dibutuhkan komponen. Untuk mengganti warna dasar shadcn milikmu juga, jalankan `npx shadcn@latest add @fantasi/realm`.
+Tema Celestial hanya menambah warna yang dibutuhkan komponen. Untuk mengganti warna dasar shadcn milikmu juga, jalankan `npx shadcn@latest add @fantasy/realm`.
 
 ## Suara
 
 Komponen yang bisa disentuh punya efek suara, dan karakternya mengikuti tema. Suaranya dibuat dengan Web Audio, jadi tidak ada file audio. Suara menyala secara bawaan.
 
 ```tsx
-import { SoundToggle } from "@/components/fantasi/sound-toggle"
-import { playSfx, setSfxEnabled, setSfxVolume } from "@/lib/fantasi-sfx"
+import { SoundToggle } from "@/components/fantasy/sound-toggle"
+import { playSfx, setSfxEnabled, setSfxVolume } from "@/lib/fantasy-sfx"
 
 <SoundToggle />                          // tombol bisu untuk pengguna
 <Button sfx="cast">Rapal</Button>        // ganti suara tombol
@@ -70,7 +70,7 @@ playSfx("complete", element)             // putar sendiri, dengan suara tema di 
 ## Pakai
 
 ```tsx
-import { Potion } from "@/components/fantasi/potion"
+import { Potion } from "@/components/fantasy/potion"
 
 <Potion label="Progres unggahan" value={65} tone="mana" />
 ```
@@ -78,8 +78,8 @@ import { Potion } from "@/components/fantasi/potion"
 ## Efek dan ikon
 
 ```tsx
-import { Glyph } from "@/components/fantasi/glyph"
-import { playFx, shake } from "@/lib/fantasi-fx"
+import { Glyph } from "@/components/fantasy/glyph"
+import { playFx, shake } from "@/lib/fantasy-fx"
 
 <Button seal={<Glyph name="star" />}>Mulai</Button> // tombol dengan segel bulat
 <Button fx="burst">Rayakan</Button>                 // partikel saat ditekan
@@ -92,7 +92,7 @@ Bentuk partikel mengikuti tema. Semua efek berhenti kalau pengguna memilih gerak
 
 ## Layar game
 
-Layar utuh yang dirakit dari komponen satuan dan benar-benar jalan. Memasang satu layar ikut memasang semua komponennya, misalnya `npx shadcn@latest add @fantasi/battle-screen`.
+Layar utuh yang dirakit dari komponen satuan dan benar-benar jalan. Memasang satu layar ikut memasang semua komponennya, misalnya `npx shadcn@latest add @fantasy/battle-screen`.
 
 | Nama | Isi |
 | --- | --- |
@@ -259,9 +259,9 @@ npm run dev
 
 | Lokasi | Isi |
 | --- | --- |
-| `src/components/fantasi` | Kode komponen |
-| `src/lib/fantasi-sfx.ts` | Resep dan mesin suara |
-| `src/lib/fantasi-fx.ts` | Partikel, getaran, dan cahaya kursor |
+| `src/components/fantasy` | Kode komponen |
+| `src/lib/fantasy-sfx.ts` | Resep dan mesin suara |
+| `src/lib/fantasy-fx.ts` | Partikel, getaran, dan cahaya kursor |
 | `src/demos` | Contoh yang tampil di docs |
 | `scripts/theme.mjs` | Warna, bentuk, hiasan, dan animasi tiap tema |
 | `scripts/realms.json` | Daftar tema untuk docs dan registry |

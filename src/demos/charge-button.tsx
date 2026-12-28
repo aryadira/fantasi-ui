@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { ChargeButton } from "@/components/fantasi/charge-button"
-import { Glyph } from "@/components/fantasi/glyph"
+import { ChargeButton } from "@/components/fantasy/charge-button"
+import { Glyph } from "@/components/fantasy/glyph"
 
 export default function ChargeButtonDemo() {
   const [power, setPower] = React.useState<number | null>(null)

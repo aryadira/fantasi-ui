@@ -1,4 +1,4 @@
-import { DiceTray } from "@/components/fantasi/dice-tray"
+import { DiceTray } from "@/components/fantasy/dice-tray"
 
 export default function DiceTrayDemo() {
   return (

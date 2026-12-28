@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { CompassBar } from "@/components/fantasi/compass-bar"
+import { CompassBar } from "@/components/fantasy/compass-bar"
 
 export default function CompassBarDemo() {
   const [heading, setHeading] = React.useState(38)

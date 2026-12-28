@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "./styles/fantasi.css";
+@import "./styles/fantasy.css";
 
 @theme inline {
   --font-sans: var(--realm-font-body);

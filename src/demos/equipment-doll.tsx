@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { EquipmentDoll, type Equipment, type EquipmentSlot } from "@/components/fantasi/equipment-doll"
-import { Glyph } from "@/components/fantasi/glyph"
+import { EquipmentDoll, type Equipment, type EquipmentSlot } from "@/components/fantasy/equipment-doll"
+import { Glyph } from "@/components/fantasy/glyph"
 
 const wardrobe: Equipment = {
   head: { name: "Mahkota Fajar", icon: <Glyph name="crown" />, rarity: "legendary" },

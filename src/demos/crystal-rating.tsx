@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { CrystalRating } from "@/components/fantasi/crystal-rating"
+import { CrystalRating } from "@/components/fantasy/crystal-rating"
 
 const verdicts = ["Belum dinilai", "Kasurnya berisi jerami basah", "Ada tikus, tapi sopan", "Supnya lumayan", "Pemiliknya penyihir baik", "Aku menolak pulang"]
 

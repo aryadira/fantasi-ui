@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { Button } from "@/components/fantasi/button"
-import { LootDrop, type Loot } from "@/components/fantasi/loot-drop"
+import { Button } from "@/components/fantasy/button"
+import { LootDrop, type Loot } from "@/components/fantasy/loot-drop"
 
 const loot: Loot[] = [
   { id: "roti", name: "Roti keras", glyph: "bread", quantity: 2 },

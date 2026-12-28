@@ -1,4 +1,4 @@
-import { BestiaryEntry } from "@/components/fantasi/bestiary-entry"
+import { BestiaryEntry } from "@/components/fantasy/bestiary-entry"
 
 export default function BestiaryEntryDemo() {
   return (

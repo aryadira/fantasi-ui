@@ -1,4 +1,4 @@
-import { CrystalBall } from "@/components/fantasi/crystal-ball"
+import { CrystalBall } from "@/components/fantasy/crystal-ball"
 
 export default function CrystalBallDemo() {
   return (
