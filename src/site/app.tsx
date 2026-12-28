@@ -8,6 +8,7 @@ import { Scene } from "@/components/fantasy/scene"
 import { SoundToggle } from "@/components/fantasy/sound-toggle"
 import { TorchSwitch } from "@/components/fantasy/torch-switch"
 
+import { art } from "@/lib/fantasy-art"
 import { gleam } from "@/lib/fantasy-fx"
 
 import { Battle } from "./battle"
@@ -81,11 +82,11 @@ export function App() {
           <a href="#top" className="mr-auto whitespace-nowrap font-display text-(length:--brand-size) font-bold leading-none">
             Fantasy UI
           </a>
-          <a href="#set" className="hidden font-semibold hover:text-metal-ink md:block">Set</a>
-          <a href="#tema" className="hidden font-semibold hover:text-metal-ink md:block">Tema</a>
-          <a href="#pasang" className="hidden font-semibold hover:text-metal-ink sm:block">Pasang</a>
-          <a href="#komponen" className="hidden font-semibold hover:text-metal-ink sm:block">Komponen</a>
-          <a href={REPO} className="hidden font-semibold hover:text-metal-ink sm:block">GitHub</a>
+          <a href="#set" className="hidden font-semibold hover:text-metal-ink lg:block">Set</a>
+          <a href="#tema" className="hidden font-semibold hover:text-metal-ink lg:block">Tema</a>
+          <a href="#pasang" className="hidden font-semibold hover:text-metal-ink lg:block">Pasang</a>
+          <a href="#komponen" className="hidden font-semibold hover:text-metal-ink md:block">Komponen</a>
+          <a href={REPO} className="hidden font-semibold hover:text-metal-ink md:block">GitHub</a>
           <select
             aria-label="Tema"
             value={realm}
@@ -102,10 +103,15 @@ export function App() {
       </header>
 
       <main id="top">
-        <Scene onPointerMove={gleam}>
+        <Scene
+          image={art("dragon")}
+          onPointerMove={gleam}
+          className="bg-background max-lg:[&>img]:top-auto max-lg:[&>img]:bottom-0 max-lg:[&>img]:h-[27rem] sm:max-lg:[&>img]:h-[36rem] max-lg:[&>img]:[mask-image:linear-gradient(transparent,#000_45%)] [--scene-focus:92%_60%] lg:[--scene-focus:78%_60%]"
+        >
+          <div aria-hidden className="absolute inset-0 hidden lg:block bg-[linear-gradient(90deg,rgb(8_14_34/0.6),rgb(8_14_34/0.28)_38%,transparent_58%)]" />
           <EmberField className="absolute inset-0" />
-          <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-12 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-20">
-            <div>
+          <div className="relative mx-auto flex min-h-[54rem] max-w-7xl flex-col px-4 py-12 sm:min-h-[48rem] sm:px-8 lg:min-h-[min(52rem,calc(100svh-4rem))] lg:justify-center lg:py-20">
+            <div className="lg:max-w-[31rem] xl:max-w-[39rem]">
               <h1 className="text-balance font-display text-(length:--hero-size) font-bold leading-[0.95] [text-shadow:0_2px_24px_rgb(0_0_0/0.5)]">
                 Komponen React untuk aplikasi yang punya naga
               </h1>
@@ -122,11 +128,20 @@ export function App() {
                 </Button>
               </div>
             </div>
-            <Battle />
           </div>
         </Scene>
 
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
+          <section id="naga" className="grid items-center gap-10 pt-16 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <h2 className="font-display text-(length:--heading-size) font-bold leading-none">Naganya terbangun</h2>
+              <p className="mt-3 max-w-xl text-muted-foreground">
+                Pertarungan ini dirakit dari lima komponen: bingkai, dadu, bar nyawa, tombol mantra, dan slot
+                mantra. Lempar dadunya. Makin lemah naganya, makin berat matanya.
+              </p>
+            </div>
+            <Battle />
+          </section>
 
           {sets.length > 0 ? (
             <section id="set" className="py-16">
