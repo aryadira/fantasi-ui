@@ -132,6 +132,15 @@ const registry = {
       ],
     },
     {
+      name: "art",
+      type: "registry:lib",
+      title: "Fantasy artwork",
+      description: "The address of the painted heroes, boss and backdrops.",
+      files: [
+        { path: "src/lib/fantasy-art.ts", type: "registry:lib", target: "lib/fantasy-art.ts" },
+      ],
+    },
+    {
       name: "fx",
       type: "registry:lib",
       title: "Fantasy effects",

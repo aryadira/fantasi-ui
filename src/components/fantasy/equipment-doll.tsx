@@ -23,7 +23,7 @@ const anchors: Record<EquipmentSlot, [number, number]> = {
   head: [90, 34], weapon: [58, 120], ring: [66, 148], relic: [97, 84], cloak: [126, 90], body: [110, 104], shield: [142, 146], feet: [114, 246],
 }
 
-/** A hero who visibly wears what is in the slots. */
+/** A hero who visibly wears what is in the slots. Pass `figure` to show something else in the middle. */
 function EquipmentDoll({
   label,
   equipment,
@@ -31,6 +31,7 @@ function EquipmentDoll({
   defaultValue,
   onValueChange,
   labels,
+  figure: center,
   className,
   ...props
 }: Omit<React.ComponentProps<"div">, "children" | "defaultValue"> & {
@@ -41,6 +42,8 @@ function EquipmentDoll({
   defaultValue?: EquipmentSlot
   onValueChange?: (slot: EquipmentSlot) => void
   labels?: Partial<typeof defaultLabels>
+  /** Replaces the drawn hero, for example with an emblem or your own picture. */
+  figure?: React.ReactNode
 }) {
   const names = { ...defaultLabels, ...labels }
   const [inner, setInner] = React.useState(defaultValue)
@@ -109,11 +112,15 @@ function EquipmentDoll({
         <g fill="none" stroke="var(--metal)">
           <circle cx="100" cy="128" r="84" strokeWidth="0.8" strokeOpacity="0.7" />
           <circle cx="100" cy="128" r="78" strokeWidth="1.5" strokeOpacity="0.5" strokeDasharray="0.500 5" />
-          <ellipse cx="100" cy="266" rx="62" ry="12" strokeWidth="1" fill="var(--card)" />
-          <ellipse cx="100" cy="264" rx="48" ry="8" strokeWidth="0.6" fill="color-mix(in oklab, var(--gold) 28%, var(--card))" />
+          {center ? null : (
+            <>
+              <ellipse cx="100" cy="266" rx="62" ry="12" strokeWidth="1" fill="var(--card)" />
+              <ellipse cx="100" cy="264" rx="48" ry="8" strokeWidth="0.6" fill="color-mix(in oklab, var(--gold) 28%, var(--card))" />
+            </>
+          )}
         </g>
         {[...left, ...right].map((slot, i) => {
-          const [x, y] = anchors[slot]
+          const [x, y] = center ? [i < 4 ? 40 : 160, 92 + (i % 4) * 24] : anchors[slot]
           const start = i < 4 ? `-14 ${30 + i * 73}` : `214 ${30 + (i - 4) * 73}`
           const on = value === slot
           return (
@@ -122,7 +129,7 @@ function EquipmentDoll({
             </g>
           )
         })}
-        <g stroke="var(--ink)" strokeWidth="1.3">
+        {center ? null : <g stroke="var(--ink)" strokeWidth="1.3">
           {equipment.cloak ? (
             <g fill={color("cloak")}>
               <path d="M82 66C64 104 54 170 44 236c16-2 24 8 38 4s20 8 36 0 24 4 38 0C148 172 136 106 118 66Z" />
@@ -187,8 +194,9 @@ function EquipmentDoll({
             </g>
           ) : null}
           {equipment.ring ? <circle cx="67" cy="147" r="3" fill="none" stroke={color("ring")} strokeWidth="2.4" /> : null}
-        </g>
+        </g>}
       </svg>
+      {center ? <div className="pointer-events-none absolute left-1/2 top-[44%] -z-10 -translate-1/2">{center}</div> : null}
       {column(left)}
       {column(right)}
     </div>

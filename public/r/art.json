@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "art",
+  "title": "Fantasy artwork",
+  "description": "The address of the painted heroes, boss and backdrops.",
+  "files": [
+    {
+      "path": "src/lib/fantasy-art.ts",
+      "content": "/**\n * Where the painted artwork is loaded from. To host it yourself, copy the files\n * from https://github.com/aryadira/fantasy-ui/tree/main/public/art and change this.\n */\nconst ART = \"https://aryadira.github.io/fantasy-ui/art\"\n\nexport const art = (name: string) => `${ART}/${name}.webp`\n",
+      "type": "registry:lib",
+      "target": "lib/fantasy-art.ts"
+    }
+  ],
+  "type": "registry:lib"
+}
