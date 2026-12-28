@@ -3,7 +3,7 @@ import {
   GrimoireTabsContent,
   GrimoireTabsList,
   GrimoireTabsTrigger,
-} from "@/components/fantasi/grimoire-tabs"
+} from "@/components/fantasy/grimoire-tabs"
 
 export default function GrimoireTabsDemo() {
   return (

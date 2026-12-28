@@ -1,4 +1,4 @@
-import { Portrait } from "@/components/fantasi/portrait"
+import { Portrait } from "@/components/fantasy/portrait"
 
 export default function PortraitDemo() {
   return (

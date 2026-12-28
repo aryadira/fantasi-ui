@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { Bookshelf, type ShelfBook } from "@/components/fantasi/bookshelf"
+import { Bookshelf, type ShelfBook } from "@/components/fantasy/bookshelf"
 
 const books: (ShelfBook & { note: string })[] = [
   { value: "mantra", label: "Mantra Dasar", glyph: "star", tone: "lapis", note: "Halaman 12 pernah terbakar. Bukan salah bukunya." },

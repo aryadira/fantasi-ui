@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { Button } from "@/components/fantasi/button"
+import { Button } from "@/components/fantasy/button"
 import { cn } from "@/lib/utils"
 
 import { demos, groups, items, loadSource, sets, type Item } from "./catalog"
@@ -38,7 +38,7 @@ function Source({ name }: { name: string }) {
 }
 
 function Install({ item }: { item: Item }) {
-  const command = `npx shadcn@latest add @fantasi/${item.name}`
+  const command = `npx shadcn@latest add @fantasy/${item.name}`
   return (
     <div className="flex items-center justify-between gap-2 border-t border-border py-0.5 pl-4 pr-1">
       <code className="overflow-x-auto whitespace-nowrap font-mono text-[13px]">{command}</code>

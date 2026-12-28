@@ -1,8 +1,8 @@
 import * as React from "react"
 
-import { Button } from "@/components/fantasi/button"
-import { FogReveal } from "@/components/fantasi/fog-reveal"
-import { Frame, FrameDescription, FrameTitle } from "@/components/fantasi/frame"
+import { Button } from "@/components/fantasy/button"
+import { FogReveal } from "@/components/fantasy/fog-reveal"
+import { Frame, FrameDescription, FrameTitle } from "@/components/fantasy/frame"
 
 export default function FogRevealDemo() {
   const [round, setRound] = React.useState(0)

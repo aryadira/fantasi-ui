@@ -1,5 +1,5 @@
-import { Button } from "@/components/fantasi/button"
-import { RavenToastProvider, useRavenToast, type RavenMessage } from "@/components/fantasi/raven-toast"
+import { Button } from "@/components/fantasy/button"
+import { RavenToastProvider, useRavenToast, type RavenMessage } from "@/components/fantasy/raven-toast"
 
 const letters: RavenMessage[] = [
   { title: "Kabar dari utara", description: "Salju turun lebih awal. Kirim selimut, bukan pasukan." },

@@ -1,4 +1,4 @@
-import { GemRadio } from "@/components/fantasi/gem-radio"
+import { GemRadio } from "@/components/fantasy/gem-radio"
 
 export default function GemRadioDemo() {
   return (

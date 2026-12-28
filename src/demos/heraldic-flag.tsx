@@ -1,4 +1,4 @@
-import { HeraldicFlag } from "@/components/fantasi/heraldic-flag"
+import { HeraldicFlag } from "@/components/fantasy/heraldic-flag"
 
 export default function HeraldicFlagDemo() {
   return (

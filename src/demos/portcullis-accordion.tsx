@@ -1,4 +1,4 @@
-import { PortcullisAccordion, PortcullisItem } from "@/components/fantasi/portcullis-accordion"
+import { PortcullisAccordion, PortcullisItem } from "@/components/fantasy/portcullis-accordion"
 
 export default function PortcullisAccordionDemo() {
   return (

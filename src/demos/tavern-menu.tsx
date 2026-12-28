@@ -1,13 +1,13 @@
 import * as React from "react"
 
-import { Button } from "@/components/fantasi/button"
+import { Button } from "@/components/fantasy/button"
 import {
   TavernMenu,
   TavernMenuContent,
   TavernMenuItem,
   TavernMenuSeparator,
   TavernMenuTrigger,
-} from "@/components/fantasi/tavern-menu"
+} from "@/components/fantasy/tavern-menu"
 
 export default function TavernMenuDemo() {
   const [order, setOrder] = React.useState("Belum pesan apa-apa.")

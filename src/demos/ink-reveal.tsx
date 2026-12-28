@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { Button } from "@/components/fantasi/button"
-import { InkReveal } from "@/components/fantasi/ink-reveal"
+import { Button } from "@/components/fantasy/button"
+import { InkReveal } from "@/components/fantasy/ink-reveal"
 
 export default function InkRevealDemo() {
   const [round, setRound] = React.useState(0)

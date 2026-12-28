@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { RuneCode } from "@/components/fantasi/rune-code"
+import { RuneCode } from "@/components/fantasy/rune-code"
 
 const messages = {
   idle: "Coba 123456. Gagaknya kurang kreatif.",

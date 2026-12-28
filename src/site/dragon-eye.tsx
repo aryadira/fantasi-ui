@@ -172,7 +172,7 @@ export function DragonEye({ openness, hurt }: { openness: number; hurt: number }
       <rect width="400" height="240" fill={url("vignette")} />
       <g fill="var(--gold)">
         {[[34, 214], [92, 226], [308, 224], [364, 206], [344, 232]].map(([x, y], i) => (
-          <circle key={x} cx={x} cy={y} r={1.6 + (i % 3) * 0.5} className="animate-fantasi-rise motion-reduce:hidden" style={{ animationDelay: `${i * -0.7}s` }} />
+          <circle key={x} cx={x} cy={y} r={1.6 + (i % 3) * 0.5} className="animate-fantasy-rise motion-reduce:hidden" style={{ animationDelay: `${i * -0.7}s` }} />
         ))}
       </g>
     </svg>

@@ -1,4 +1,4 @@
-import { Constellation } from "@/components/fantasi/constellation"
+import { Constellation } from "@/components/fantasy/constellation"
 
 export default function ConstellationDemo() {
   return (

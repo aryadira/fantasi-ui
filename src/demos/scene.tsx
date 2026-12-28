@@ -1,5 +1,5 @@
-import { gleam } from "@/lib/fantasi-fx"
-import { Scene } from "@/components/fantasi/scene"
+import { gleam } from "@/lib/fantasy-fx"
+import { Scene } from "@/components/fantasy/scene"
 
 const places = [
   ["peaks", "Puncak"],

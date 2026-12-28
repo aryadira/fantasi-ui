@@ -8,7 +8,7 @@
     "@fontsource-variable/grenze-gotisch"
   ],
   "registryDependencies": [
-    "@fantasi/theme"
+    "@fantasy/theme"
   ],
   "files": [],
   "css": {

@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { BossBar } from "@/components/fantasi/boss-bar"
-import { Button } from "@/components/fantasi/button"
+import { BossBar } from "@/components/fantasy/boss-bar"
+import { Button } from "@/components/fantasy/button"
 
 export default function BossBarDemo() {
   const [health, setHealth] = React.useState(780)

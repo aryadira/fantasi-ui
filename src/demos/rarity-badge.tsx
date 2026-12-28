@@ -1,4 +1,4 @@
-import { RarityBadge } from "@/components/fantasi/rarity-badge"
+import { RarityBadge } from "@/components/fantasy/rarity-badge"
 
 export default function RarityBadgeDemo() {
   return (

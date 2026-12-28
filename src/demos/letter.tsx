@@ -1,4 +1,4 @@
-import { Letter } from "@/components/fantasi/letter"
+import { Letter } from "@/components/fantasy/letter"
 
 export default function LetterDemo() {
   return (

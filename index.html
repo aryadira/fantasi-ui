@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Komponen React bergaya fantasi dengan empat tema, untuk Tailwind CSS dan shadcn CLI." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <title>Fantasi UI</title>
+    <title>Fantasy UI</title>
     <script>
       try {
-        if (localStorage.getItem("fantasi-theme") === "light")
+        if (localStorage.getItem("fantasy-theme") === "light")
           document.documentElement.classList.remove("dark")
         document.documentElement.dataset.realm =
-          localStorage.getItem("fantasi-realm") || "celestial"
+          localStorage.getItem("fantasy-realm") || "celestial"
       } catch {}
     </script>
   </head>

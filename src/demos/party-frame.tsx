@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { Button } from "@/components/fantasi/button"
-import { PartyFrame, type PartyMember } from "@/components/fantasi/party-frame"
+import { Button } from "@/components/fantasy/button"
+import { PartyFrame, type PartyMember } from "@/components/fantasy/party-frame"
 
 const start: PartyMember[] = [
   { id: "sari", name: "Sari", level: 24, health: 82, energy: 60, glyph: "bow", tone: "verdigris" },

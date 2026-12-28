@@ -1,4 +1,4 @@
-import { Divider } from "@/components/fantasi/divider"
+import { Divider } from "@/components/fantasy/divider"
 
 export default function DividerDemo() {
   return (

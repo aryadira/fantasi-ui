@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { Button } from "@/components/fantasi/button"
-import { KeyLock } from "@/components/fantasi/key-lock"
+import { Button } from "@/components/fantasy/button"
+import { KeyLock } from "@/components/fantasy/key-lock"
 
 export default function KeyLockDemo() {
   const [open, setOpen] = React.useState(false)

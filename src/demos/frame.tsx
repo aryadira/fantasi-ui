@@ -1,11 +1,11 @@
-import { Button } from "@/components/fantasi/button"
+import { Button } from "@/components/fantasy/button"
 import {
   Frame,
   FrameDescription,
   FrameFooter,
   FrameHeader,
   FrameTitle,
-} from "@/components/fantasi/frame"
+} from "@/components/fantasy/frame"
 
 export default function FrameDemo() {
   return (

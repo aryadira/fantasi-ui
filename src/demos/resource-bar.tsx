@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { Button } from "@/components/fantasi/button"
-import { ResourceBar } from "@/components/fantasi/resource-bar"
+import { Button } from "@/components/fantasy/button"
+import { ResourceBar } from "@/components/fantasy/resource-bar"
 
 export default function ResourceBarDemo() {
   const [health, setHealth] = React.useState(82)

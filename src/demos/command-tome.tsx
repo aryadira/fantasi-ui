@@ -1,5 +1,5 @@
-import { CommandTome } from "@/components/fantasi/command-tome"
-import { Glyph } from "@/components/fantasi/glyph"
+import { CommandTome } from "@/components/fantasy/command-tome"
+import { Glyph } from "@/components/fantasy/glyph"
 
 export default function CommandTomeDemo() {
   return (

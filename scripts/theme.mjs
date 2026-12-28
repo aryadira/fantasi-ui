@@ -1,5 +1,5 @@
-// Single source of truth for every Fantasi realm (theme).
-// build-registry.mjs turns this into src/styles/fantasi.css (used by the docs)
+// Single source of truth for every Fantasy realm (theme).
+// build-registry.mjs turns this into src/styles/fantasy.css (used by the docs)
 // and into the `theme` and `realm*` registry items (used by the shadcn CLI).
 //
 // Each realm has:
@@ -462,21 +462,21 @@ export function baseTokens({ base, pigments }) {
 // These point at inherited --realm-* variables so a realm can change them.
 export const themeTokens = {
   "font-display": "var(--realm-font-display)",
-  "animate-fantasi-wave": "fantasi-wave calc(3.2s * var(--realm-tempo, 1)) linear infinite",
-  "animate-fantasi-bubble": "fantasi-bubble calc(2.8s * var(--realm-tempo, 1)) ease-in infinite",
-  "animate-fantasi-flame": "fantasi-flame calc(900ms * var(--realm-tempo, 1)) ease-in-out infinite alternate",
-  "animate-fantasi-float": "fantasi-float calc(3.6s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
-  "animate-fantasi-sway": "fantasi-sway calc(2.8s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
-  "animate-fantasi-turn": "fantasi-turn calc(24s * var(--realm-tempo, 1)) linear infinite",
-  "animate-fantasi-glow": "fantasi-glow calc(1.8s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
-  "animate-fantasi-rise": "fantasi-rise calc(2.6s * var(--realm-tempo, 1)) ease-out infinite",
-  "animate-fantasi-twinkle": "fantasi-twinkle calc(2.2s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
-  "animate-fantasi-arrive": "fantasi-arrive calc(420ms * var(--realm-tempo, 1)) cubic-bezier(0.2, 1.4, 0.4, 1) both",
-  "animate-fantasi-leave": "fantasi-leave calc(200ms * var(--realm-tempo, 1)) ease-in both",
-  "animate-fantasi-unfurl": "fantasi-unfurl calc(520ms * var(--realm-tempo, 1)) cubic-bezier(0.2, 1.1, 0.4, 1) both",
-  "animate-fantasi-gleam": "fantasi-gleam calc(5s * var(--realm-tempo, 1)) ease-in-out infinite",
+  "animate-fantasy-wave": "fantasy-wave calc(3.2s * var(--realm-tempo, 1)) linear infinite",
+  "animate-fantasy-bubble": "fantasy-bubble calc(2.8s * var(--realm-tempo, 1)) ease-in infinite",
+  "animate-fantasy-flame": "fantasy-flame calc(900ms * var(--realm-tempo, 1)) ease-in-out infinite alternate",
+  "animate-fantasy-float": "fantasy-float calc(3.6s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
+  "animate-fantasy-sway": "fantasy-sway calc(2.8s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
+  "animate-fantasy-turn": "fantasy-turn calc(24s * var(--realm-tempo, 1)) linear infinite",
+  "animate-fantasy-glow": "fantasy-glow calc(1.8s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
+  "animate-fantasy-rise": "fantasy-rise calc(2.6s * var(--realm-tempo, 1)) ease-out infinite",
+  "animate-fantasy-twinkle": "fantasy-twinkle calc(2.2s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
+  "animate-fantasy-arrive": "fantasy-arrive calc(420ms * var(--realm-tempo, 1)) cubic-bezier(0.2, 1.4, 0.4, 1) both",
+  "animate-fantasy-leave": "fantasy-leave calc(200ms * var(--realm-tempo, 1)) ease-in both",
+  "animate-fantasy-unfurl": "fantasy-unfurl calc(520ms * var(--realm-tempo, 1)) cubic-bezier(0.2, 1.1, 0.4, 1) both",
+  "animate-fantasy-gleam": "fantasy-gleam calc(5s * var(--realm-tempo, 1)) ease-in-out infinite",
   // Tailwind drops theme keyframes that no --animate-* token refers to.
-  "animate-fantasi-cooldown": "fantasi-cooldown 3s linear forwards",
+  "animate-fantasy-cooldown": "fantasy-cooldown 3s linear forwards",
 }
 
 const scoop = "calc(var(--notch, 8px) * var(--realm-scoop, 1))"
@@ -573,47 +573,47 @@ export const css = {
   "@utility realm-pip": { mask: "var(--realm-pip) center / contain no-repeat" },
   "@utility realm-ornament": { mask: "var(--realm-ornament) center / contain no-repeat" },
   "@utility realm-divider": { mask: "var(--realm-divider) center / contain no-repeat" },
-  "@keyframes fantasi-wave": {
+  "@keyframes fantasy-wave": {
     to: { transform: "translateX(-60px)" },
   },
-  "@keyframes fantasi-bubble": {
+  "@keyframes fantasy-bubble": {
     "0%": { transform: "translateY(0)", opacity: "0" },
     "20%": { opacity: "0.7" },
     "100%": { transform: "translateY(-46px)", opacity: "0" },
   },
-  "@keyframes fantasi-flame": {
+  "@keyframes fantasy-flame": {
     from: { transform: "scale(1, 1) skewX(-3deg)" },
     to: { transform: "scale(0.92, 1.1) skewX(4deg)" },
   },
-  "@keyframes fantasi-cooldown": {
+  "@keyframes fantasy-cooldown": {
     to: { "stroke-dashoffset": "-1" },
   },
-  "@keyframes fantasi-float": { from: { translate: "0 3px" }, to: { translate: "0 -5px" } },
-  "@keyframes fantasi-sway": { from: { rotate: "-2.5deg" }, to: { rotate: "2.5deg" } },
-  "@keyframes fantasi-turn": { to: { rotate: "360deg" } },
-  "@keyframes fantasi-glow": { from: { opacity: "0.35" }, to: { opacity: "1" } },
-  "@keyframes fantasi-rise": {
+  "@keyframes fantasy-float": { from: { translate: "0 3px" }, to: { translate: "0 -5px" } },
+  "@keyframes fantasy-sway": { from: { rotate: "-2.5deg" }, to: { rotate: "2.5deg" } },
+  "@keyframes fantasy-turn": { to: { rotate: "360deg" } },
+  "@keyframes fantasy-glow": { from: { opacity: "0.35" }, to: { opacity: "1" } },
+  "@keyframes fantasy-rise": {
     "0%": { translate: "0 0", opacity: "0" },
     "25%": { opacity: "1" },
     "100%": { translate: "0 -36px", opacity: "0" },
   },
-  "@keyframes fantasi-twinkle": {
+  "@keyframes fantasy-twinkle": {
     from: { scale: "0.5", opacity: "0.2" },
     to: { scale: "1", opacity: "1" },
   },
-  "@keyframes fantasi-arrive": {
+  "@keyframes fantasy-arrive": {
     from: { opacity: "0", scale: "0.86", translate: "0 10px" },
     to: { opacity: "1", scale: "1", translate: "0 0" },
   },
-  "@keyframes fantasi-leave": {
+  "@keyframes fantasy-leave": {
     from: { opacity: "1", scale: "1" },
     to: { opacity: "0", scale: "0.94" },
   },
-  "@keyframes fantasi-unfurl": {
+  "@keyframes fantasy-unfurl": {
     from: { "clip-path": "inset(0 0 100% 0)", translate: "0 -8px" },
     to: { "clip-path": "inset(0 -20% -20% -20%)", translate: "0 0" },
   },
-  "@keyframes fantasi-gleam": {
+  "@keyframes fantasy-gleam": {
     "0%, 55%": { "background-position": "160% 0" },
     "85%, 100%": { "background-position": "-60% 0" },
   },

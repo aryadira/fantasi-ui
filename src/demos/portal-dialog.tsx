@@ -1,4 +1,4 @@
-import { Button } from "@/components/fantasi/button"
+import { Button } from "@/components/fantasy/button"
 import {
   PortalDialog,
   PortalDialogClose,
@@ -7,7 +7,7 @@ import {
   PortalDialogFooter,
   PortalDialogTitle,
   PortalDialogTrigger,
-} from "@/components/fantasi/portal-dialog"
+} from "@/components/fantasy/portal-dialog"
 
 export default function PortalDialogDemo() {
   return (

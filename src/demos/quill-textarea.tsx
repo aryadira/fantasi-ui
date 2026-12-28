@@ -1,4 +1,4 @@
-import { QuillTextarea } from "@/components/fantasi/quill-textarea"
+import { QuillTextarea } from "@/components/fantasy/quill-textarea"
 
 export default function QuillTextareaDemo() {
   return (

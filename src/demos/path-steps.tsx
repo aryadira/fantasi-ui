@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { Button } from "@/components/fantasi/button"
-import { PathSteps, type PathStep } from "@/components/fantasi/path-steps"
+import { Button } from "@/components/fantasy/button"
+import { PathSteps, type PathStep } from "@/components/fantasy/path-steps"
 
 const steps: PathStep[] = [
   { label: "Desa", description: "Beli bekal", glyph: "bread" },

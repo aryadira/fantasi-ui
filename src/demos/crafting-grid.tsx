@@ -1,5 +1,5 @@
-import { CraftingGrid } from "@/components/fantasi/crafting-grid"
-import { Glyph } from "@/components/fantasi/glyph"
+import { CraftingGrid } from "@/components/fantasy/crafting-grid"
+import { Glyph } from "@/components/fantasy/glyph"
 
 const _ = null
 

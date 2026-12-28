@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { Glyph } from "@/components/fantasi/glyph"
-import { Inventory, type InventorySlots } from "@/components/fantasi/inventory"
+import { Glyph } from "@/components/fantasy/glyph"
+import { Inventory, type InventorySlots } from "@/components/fantasy/inventory"
 
 const initialSlots: InventorySlots = [
   { id: "sword", name: "Taring Senja", type: "Pedang", icon: <Glyph name="sword" />, rarity: "legendary", rarityLabel: "Legendaris", stats: [{ label: "Serangan", value: "42–58" }], description: "Terasa hangat menjelang malam." },

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "extends": "none",
   "name": "theme",
-  "title": "Fantasi foundation",
+  "title": "Fantasy foundation",
   "description": "Pigments, corner shapes, ornaments and keyframes used by every component.",
   "dependencies": [
     "@fontsource/philosopher",
@@ -30,20 +30,20 @@
       "color-ink": "var(--ink)",
       "color-wood": "var(--wood)",
       "font-display": "var(--realm-font-display)",
-      "animate-fantasi-wave": "fantasi-wave calc(3.2s * var(--realm-tempo, 1)) linear infinite",
-      "animate-fantasi-bubble": "fantasi-bubble calc(2.8s * var(--realm-tempo, 1)) ease-in infinite",
-      "animate-fantasi-flame": "fantasi-flame calc(900ms * var(--realm-tempo, 1)) ease-in-out infinite alternate",
-      "animate-fantasi-float": "fantasi-float calc(3.6s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
-      "animate-fantasi-sway": "fantasi-sway calc(2.8s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
-      "animate-fantasi-turn": "fantasi-turn calc(24s * var(--realm-tempo, 1)) linear infinite",
-      "animate-fantasi-glow": "fantasi-glow calc(1.8s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
-      "animate-fantasi-rise": "fantasi-rise calc(2.6s * var(--realm-tempo, 1)) ease-out infinite",
-      "animate-fantasi-twinkle": "fantasi-twinkle calc(2.2s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
-      "animate-fantasi-arrive": "fantasi-arrive calc(420ms * var(--realm-tempo, 1)) cubic-bezier(0.2, 1.4, 0.4, 1) both",
-      "animate-fantasi-leave": "fantasi-leave calc(200ms * var(--realm-tempo, 1)) ease-in both",
-      "animate-fantasi-unfurl": "fantasi-unfurl calc(520ms * var(--realm-tempo, 1)) cubic-bezier(0.2, 1.1, 0.4, 1) both",
-      "animate-fantasi-gleam": "fantasi-gleam calc(5s * var(--realm-tempo, 1)) ease-in-out infinite",
-      "animate-fantasi-cooldown": "fantasi-cooldown 3s linear forwards"
+      "animate-fantasy-wave": "fantasy-wave calc(3.2s * var(--realm-tempo, 1)) linear infinite",
+      "animate-fantasy-bubble": "fantasy-bubble calc(2.8s * var(--realm-tempo, 1)) ease-in infinite",
+      "animate-fantasy-flame": "fantasy-flame calc(900ms * var(--realm-tempo, 1)) ease-in-out infinite alternate",
+      "animate-fantasy-float": "fantasy-float calc(3.6s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
+      "animate-fantasy-sway": "fantasy-sway calc(2.8s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
+      "animate-fantasy-turn": "fantasy-turn calc(24s * var(--realm-tempo, 1)) linear infinite",
+      "animate-fantasy-glow": "fantasy-glow calc(1.8s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
+      "animate-fantasy-rise": "fantasy-rise calc(2.6s * var(--realm-tempo, 1)) ease-out infinite",
+      "animate-fantasy-twinkle": "fantasy-twinkle calc(2.2s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
+      "animate-fantasy-arrive": "fantasy-arrive calc(420ms * var(--realm-tempo, 1)) cubic-bezier(0.2, 1.4, 0.4, 1) both",
+      "animate-fantasy-leave": "fantasy-leave calc(200ms * var(--realm-tempo, 1)) ease-in both",
+      "animate-fantasy-unfurl": "fantasy-unfurl calc(520ms * var(--realm-tempo, 1)) cubic-bezier(0.2, 1.1, 0.4, 1) both",
+      "animate-fantasy-gleam": "fantasy-gleam calc(5s * var(--realm-tempo, 1)) ease-in-out infinite",
+      "animate-fantasy-cooldown": "fantasy-cooldown 3s linear forwards"
     },
     "light": {
       "realm-voice": "celestial",
@@ -216,12 +216,12 @@
     "@utility realm-divider": {
       "mask": "var(--realm-divider) center / contain no-repeat"
     },
-    "@keyframes fantasi-wave": {
+    "@keyframes fantasy-wave": {
       "to": {
         "transform": "translateX(-60px)"
       }
     },
-    "@keyframes fantasi-bubble": {
+    "@keyframes fantasy-bubble": {
       "0%": {
         "transform": "translateY(0)",
         "opacity": "0"
@@ -234,7 +234,7 @@
         "opacity": "0"
       }
     },
-    "@keyframes fantasi-flame": {
+    "@keyframes fantasy-flame": {
       "from": {
         "transform": "scale(1, 1) skewX(-3deg)"
       },
@@ -242,12 +242,12 @@
         "transform": "scale(0.92, 1.1) skewX(4deg)"
       }
     },
-    "@keyframes fantasi-cooldown": {
+    "@keyframes fantasy-cooldown": {
       "to": {
         "stroke-dashoffset": "-1"
       }
     },
-    "@keyframes fantasi-float": {
+    "@keyframes fantasy-float": {
       "from": {
         "translate": "0 3px"
       },
@@ -255,7 +255,7 @@
         "translate": "0 -5px"
       }
     },
-    "@keyframes fantasi-sway": {
+    "@keyframes fantasy-sway": {
       "from": {
         "rotate": "-2.5deg"
       },
@@ -263,12 +263,12 @@
         "rotate": "2.5deg"
       }
     },
-    "@keyframes fantasi-turn": {
+    "@keyframes fantasy-turn": {
       "to": {
         "rotate": "360deg"
       }
     },
-    "@keyframes fantasi-glow": {
+    "@keyframes fantasy-glow": {
       "from": {
         "opacity": "0.35"
       },
@@ -276,7 +276,7 @@
         "opacity": "1"
       }
     },
-    "@keyframes fantasi-rise": {
+    "@keyframes fantasy-rise": {
       "0%": {
         "translate": "0 0",
         "opacity": "0"
@@ -289,7 +289,7 @@
         "opacity": "0"
       }
     },
-    "@keyframes fantasi-twinkle": {
+    "@keyframes fantasy-twinkle": {
       "from": {
         "scale": "0.5",
         "opacity": "0.2"
@@ -299,7 +299,7 @@
         "opacity": "1"
       }
     },
-    "@keyframes fantasi-arrive": {
+    "@keyframes fantasy-arrive": {
       "from": {
         "opacity": "0",
         "scale": "0.86",
@@ -311,7 +311,7 @@
         "translate": "0 0"
       }
     },
-    "@keyframes fantasi-leave": {
+    "@keyframes fantasy-leave": {
       "from": {
         "opacity": "1",
         "scale": "1"
@@ -321,7 +321,7 @@
         "scale": "0.94"
       }
     },
-    "@keyframes fantasi-unfurl": {
+    "@keyframes fantasy-unfurl": {
       "from": {
         "clip-path": "inset(0 0 100% 0)",
         "translate": "0 -8px"
@@ -331,7 +331,7 @@
         "translate": "0 0"
       }
     },
-    "@keyframes fantasi-gleam": {
+    "@keyframes fantasy-gleam": {
       "0%, 55%": {
         "background-position": "160% 0"
       },

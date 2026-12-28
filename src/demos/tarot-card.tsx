@@ -1,4 +1,4 @@
-import { TarotCard } from "@/components/fantasi/tarot-card"
+import { TarotCard } from "@/components/fantasy/tarot-card"
 
 export default function TarotCardDemo() {
   return (

@@ -1,5 +1,5 @@
-import { Glyph } from "@/components/fantasi/glyph"
-import { ItemCard } from "@/components/fantasi/item-card"
+import { Glyph } from "@/components/fantasy/glyph"
+import { ItemCard } from "@/components/fantasy/item-card"
 
 export default function ItemCardDemo() {
   return (

@@ -1,5 +1,5 @@
-import { Button } from "@/components/fantasi/button"
-import type { SfxName } from "@/lib/fantasi-sfx"
+import { Button } from "@/components/fantasy/button"
+import type { SfxName } from "@/lib/fantasy-sfx"
 
 const sounds: [group: string, sounds: [name: SfxName, label: string][]][] = [
   ["Naskah", [["page", "Balik halaman"], ["unroll", "Buka gulungan"], ["quill", "Goresan pena"], ["scratch", "Coret"], ["stamp", "Stempel lilin"]]],

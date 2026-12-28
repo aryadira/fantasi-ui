@@ -1,4 +1,4 @@
-import { HallOfHeroes } from "@/components/fantasi/hall-of-heroes"
+import { HallOfHeroes } from "@/components/fantasy/hall-of-heroes"
 
 export default function HallOfHeroesDemo() {
   return (

@@ -1,4 +1,4 @@
-import { Chronicle } from "@/components/fantasi/chronicle"
+import { Chronicle } from "@/components/fantasy/chronicle"
 
 export default function ChronicleDemo() {
   return (

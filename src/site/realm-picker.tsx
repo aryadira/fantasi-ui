@@ -1,8 +1,8 @@
-import { Divider } from "@/components/fantasi/divider"
-import { Frame, FrameDescription, FrameTitle } from "@/components/fantasi/frame"
-import { Potion } from "@/components/fantasi/potion"
-import { RarityBadge } from "@/components/fantasi/rarity-badge"
-import { playSfx } from "@/lib/fantasi-sfx"
+import { Divider } from "@/components/fantasy/divider"
+import { Frame, FrameDescription, FrameTitle } from "@/components/fantasy/frame"
+import { Potion } from "@/components/fantasy/potion"
+import { RarityBadge } from "@/components/fantasy/rarity-badge"
+import { playSfx } from "@/lib/fantasy-sfx"
 import { cn } from "@/lib/utils"
 import realms from "../../scripts/realms.json"
 

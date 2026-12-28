@@ -1,4 +1,4 @@
-import { CompassDial } from "@/components/fantasi/compass-dial"
+import { CompassDial } from "@/components/fantasy/compass-dial"
 
 const winds = ["Utara", "Timur laut", "Timur", "Tenggara", "Selatan", "Barat daya", "Barat", "Barat laut"]
 

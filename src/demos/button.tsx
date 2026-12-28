@@ -1,5 +1,5 @@
-import { Glyph } from "@/components/fantasi/glyph"
-import { Button } from "@/components/fantasi/button"
+import { Glyph } from "@/components/fantasy/glyph"
+import { Button } from "@/components/fantasy/button"
 
 export default function ButtonDemo() {
   return (

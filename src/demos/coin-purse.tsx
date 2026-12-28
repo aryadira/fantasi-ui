@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { Button } from "@/components/fantasi/button"
-import { CoinPurse } from "@/components/fantasi/coin-purse"
+import { Button } from "@/components/fantasy/button"
+import { CoinPurse } from "@/components/fantasy/coin-purse"
 
 export default function CoinPurseDemo() {
   const [coins, setCoins] = React.useState(124837)

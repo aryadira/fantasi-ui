@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { DialogueBox } from "@/components/fantasi/dialogue-box"
+import { DialogueBox } from "@/components/fantasy/dialogue-box"
 
 const scenes: Record<string, string[]> = {
   start: [

@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { Hourglass } from "@/components/fantasi/hourglass"
+import { Hourglass } from "@/components/fantasy/hourglass"
 
 export default function HourglassDemo() {
   const [done, setDone] = React.useState(false)

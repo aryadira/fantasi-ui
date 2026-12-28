@@ -1,4 +1,4 @@
-import { SwordSlider } from "@/components/fantasi/sword-slider"
+import { SwordSlider } from "@/components/fantasy/sword-slider"
 
 export default function SwordSliderDemo() {
   return (

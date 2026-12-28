@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { Button } from "@/components/fantasi/button"
-import { MiniMap } from "@/components/fantasi/mini-map"
+import { Button } from "@/components/fantasy/button"
+import { MiniMap } from "@/components/fantasy/mini-map"
 
 export default function MiniMapDemo() {
   const [heading, setHeading] = React.useState(20)

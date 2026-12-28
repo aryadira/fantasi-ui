@@ -1,6 +1,6 @@
-import { BannerDrawer, BannerDrawerContent, BannerDrawerTrigger } from "@/components/fantasi/banner-drawer"
-import { Button } from "@/components/fantasi/button"
-import { Glyph, type GlyphName } from "@/components/fantasi/glyph"
+import { BannerDrawer, BannerDrawerContent, BannerDrawerTrigger } from "@/components/fantasy/banner-drawer"
+import { Button } from "@/components/fantasy/button"
+import { Glyph, type GlyphName } from "@/components/fantasy/glyph"
 
 const orders: [GlyphName, string, string][] = [
   ["tower", "Jaga menara timur", "Dua malam, bawa selimut."],

@@ -1,4 +1,4 @@
-import { WorldMap, type MapPlace } from "@/components/fantasi/world-map"
+import { WorldMap, type MapPlace } from "@/components/fantasy/world-map"
 
 const places: MapPlace[] = [
   { id: "harbor", name: "Pelabuhan Garam", x: 17, y: 34, icon: "anchor", note: "Ikan segar, kabar basi." },

@@ -1,4 +1,4 @@
-import { SkillTree, type Skill } from "@/components/fantasi/skill-tree"
+import { SkillTree, type Skill } from "@/components/fantasy/skill-tree"
 
 const skills: Skill[] = [
   { id: "bara", name: "Bara Pertama", glyph: "flame", x: 50, y: 88, tone: "vermilion", description: "Percik kecil dari ujung jari." },

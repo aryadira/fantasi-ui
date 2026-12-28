@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { Button } from "@/components/fantasi/button"
-import { ComboCounter } from "@/components/fantasi/combo-counter"
+import { Button } from "@/components/fantasy/button"
+import { ComboCounter } from "@/components/fantasy/combo-counter"
 
 const ranks = [
   { from: 1, name: "lumayan" },

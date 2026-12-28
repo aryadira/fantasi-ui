@@ -1,14 +1,14 @@
 import * as React from "react"
 
-import { Button } from "@/components/fantasi/button"
-import { EmberField } from "@/components/fantasi/ember-field"
-import { Divider } from "@/components/fantasi/divider"
-import { Glyph } from "@/components/fantasi/glyph"
-import { Scene } from "@/components/fantasi/scene"
-import { SoundToggle } from "@/components/fantasi/sound-toggle"
-import { TorchSwitch } from "@/components/fantasi/torch-switch"
+import { Button } from "@/components/fantasy/button"
+import { EmberField } from "@/components/fantasy/ember-field"
+import { Divider } from "@/components/fantasy/divider"
+import { Glyph } from "@/components/fantasy/glyph"
+import { Scene } from "@/components/fantasy/scene"
+import { SoundToggle } from "@/components/fantasy/sound-toggle"
+import { TorchSwitch } from "@/components/fantasy/torch-switch"
 
-import { gleam } from "@/lib/fantasi-fx"
+import { gleam } from "@/lib/fantasy-fx"
 
 import { Battle } from "./battle"
 import { items, sets } from "./catalog"
@@ -17,10 +17,10 @@ import { Gallery, Sets } from "./gallery"
 import { RealmPicker, realms } from "./realm-picker"
 import { Soundboard } from "./soundboard"
 
-const REPO = "https://github.com/aryadira/fantasi-ui"
+const REPO = "https://github.com/aryadira/fantasy-ui"
 const REGISTRY = `{
   "registries": {
-    "@fantasi": "https://raw.githubusercontent.com/aryadira/fantasi-ui/main/public/r/{name}.json"
+    "@fantasy": "https://raw.githubusercontent.com/aryadira/fantasy-ui/main/public/r/{name}.json"
   }
 }`
 
@@ -58,7 +58,7 @@ export function App() {
     setRealm(next)
     document.documentElement.dataset.realm = next
     try {
-      localStorage.setItem("fantasi-realm", next)
+      localStorage.setItem("fantasy-realm", next)
     } catch {
       // Private browsing: the realm just won't be remembered.
     }
@@ -68,7 +68,7 @@ export function App() {
     setLight(next)
     document.documentElement.classList.toggle("dark", !next)
     try {
-      localStorage.setItem("fantasi-theme", next ? "light" : "dark")
+      localStorage.setItem("fantasy-theme", next ? "light" : "dark")
     } catch {
       // Private browsing: the theme just won't be remembered.
     }
@@ -79,7 +79,7 @@ export function App() {
       <header className="sticky top-0 z-40 border-b border-border bg-background">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:gap-7 sm:px-8">
           <a href="#top" className="mr-auto whitespace-nowrap font-display text-(length:--brand-size) font-bold leading-none">
-            Fantasi UI
+            Fantasy UI
           </a>
           <a href="#set" className="hidden font-semibold hover:text-metal-ink md:block">Set</a>
           <a href="#tema" className="hidden font-semibold hover:text-metal-ink md:block">Tema</a>
@@ -168,13 +168,13 @@ export function App() {
             <ol className="grid min-w-0 gap-8">
               <li className="min-w-0">
                 <p className="mb-3">
-                  Daftarkan registry Fantasi di <code className="font-mono text-[0.85em]">components.json</code>.
+                  Daftarkan registry Fantasy di <code className="font-mono text-[0.85em]">components.json</code>.
                 </p>
                 <Code>{REGISTRY}</Code>
               </li>
               <li className="min-w-0">
                 <p className="mb-3">Tambahkan komponen yang kamu mau. Pigmen dan animasinya ikut terpasang.</p>
-                <Code>npx shadcn@latest add @fantasi/potion</Code>
+                <Code>npx shadcn@latest add @fantasy/potion</Code>
               </li>
               <li className="min-w-0">
                 <p className="mb-3">
@@ -182,7 +182,7 @@ export function App() {
                     ? "Mau seluruh palet tema Celestial juga? Langkah ini opsional dan mengganti warna dasar shadcn milikmu."
                     : "Pasang tema yang sedang kamu pilih, lalu aktifkan di elemen html atau di bagian halaman mana pun."}
                 </p>
-                <Code>{`npx shadcn@latest add @fantasi/${realm === "celestial" ? "realm" : realmItem}`}</Code>
+                <Code>{`npx shadcn@latest add @fantasy/${realm === "celestial" ? "realm" : realmItem}`}</Code>
                 {realm === "celestial" ? null : (
                   <Code className="mt-3">{`<html data-realm="${realm}">`}</Code>
                 )}
@@ -196,7 +196,7 @@ export function App() {
 
       <footer className="border-t border-border">
         <p className="mx-auto max-w-7xl px-4 py-8 text-muted-foreground sm:px-8">
-          Fantasi UI, lisensi MIT. Tidak ada naga yang terluka secara permanen.
+          Fantasy UI, lisensi MIT. Tidak ada naga yang terluka secara permanen.
         </p>
       </footer>
     </>

@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { Button } from "@/components/fantasi/button"
-import { WaxSeal } from "@/components/fantasi/wax-seal"
+import { Button } from "@/components/fantasy/button"
+import { WaxSeal } from "@/components/fantasy/wax-seal"
 
 export default function WaxSealDemo() {
   const [sealed, setSealed] = React.useState(false)

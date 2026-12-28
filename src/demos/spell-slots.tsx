@@ -1,4 +1,4 @@
-import { SpellSlots } from "@/components/fantasi/spell-slots"
+import { SpellSlots } from "@/components/fantasy/spell-slots"
 
 export default function SpellSlotsDemo() {
   return (

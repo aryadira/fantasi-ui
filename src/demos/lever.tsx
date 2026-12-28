@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { Lever } from "@/components/fantasi/lever"
+import { Lever } from "@/components/fantasy/lever"
 
 export default function LeverDemo() {
   const [open, setOpen] = React.useState(false)

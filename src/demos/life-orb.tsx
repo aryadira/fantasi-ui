@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { Button } from "@/components/fantasi/button"
-import { LifeOrb } from "@/components/fantasi/life-orb"
+import { Button } from "@/components/fantasy/button"
+import { LifeOrb } from "@/components/fantasy/life-orb"
 
 export default function LifeOrbDemo() {
   const [life, setLife] = React.useState(72)

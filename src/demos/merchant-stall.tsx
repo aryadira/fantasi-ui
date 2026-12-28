@@ -1,5 +1,5 @@
-import { Glyph } from "@/components/fantasi/glyph"
-import { MerchantStall } from "@/components/fantasi/merchant-stall"
+import { Glyph } from "@/components/fantasy/glyph"
+import { MerchantStall } from "@/components/fantasy/merchant-stall"
 
 export default function MerchantStallDemo() {
   return (

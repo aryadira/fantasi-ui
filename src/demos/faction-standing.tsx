@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { Button } from "@/components/fantasi/button"
-import { FactionStanding } from "@/components/fantasi/faction-standing"
+import { Button } from "@/components/fantasy/button"
+import { FactionStanding } from "@/components/fantasy/faction-standing"
 
 export default function FactionStandingDemo() {
   const [value, setValue] = React.useState(45)

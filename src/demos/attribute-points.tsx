@@ -1,4 +1,4 @@
-import { AttributePoints } from "@/components/fantasi/attribute-points"
+import { AttributePoints } from "@/components/fantasy/attribute-points"
 
 export default function AttributePointsDemo() {
   return (

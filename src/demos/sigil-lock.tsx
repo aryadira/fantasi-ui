@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { SigilLock } from "@/components/fantasi/sigil-lock"
+import { SigilLock } from "@/components/fantasy/sigil-lock"
 
 export default function SigilLockDemo() {
   const [message, setMessage] = React.useState("Tarik garis: kiri atas, tengah, kanan bawah.")

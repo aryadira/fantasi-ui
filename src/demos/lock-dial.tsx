@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { LockDial } from "@/components/fantasi/lock-dial"
+import { LockDial } from "@/components/fantasy/lock-dial"
 
 export default function LockDialDemo() {
   const [open, setOpen] = React.useState(false)

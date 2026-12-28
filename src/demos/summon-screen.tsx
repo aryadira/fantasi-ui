@@ -1,4 +1,4 @@
-import { SummonScreen } from "@/components/fantasi/summon-screen"
+import { SummonScreen } from "@/components/fantasy/summon-screen"
 
 export default function SummonScreenDemo() {
   return <SummonScreen className="w-full" />

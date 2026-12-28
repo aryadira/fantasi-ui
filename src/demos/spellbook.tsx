@@ -1,5 +1,5 @@
-import { Glyph } from "@/components/fantasi/glyph"
-import { Spellbook, SpellbookTitle } from "@/components/fantasi/spellbook"
+import { Glyph } from "@/components/fantasy/glyph"
+import { Spellbook, SpellbookTitle } from "@/components/fantasy/spellbook"
 
 const pages = [
   <>

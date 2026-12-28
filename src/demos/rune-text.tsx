@@ -1,4 +1,4 @@
-import { RuneText } from "@/components/fantasi/rune-text"
+import { RuneText } from "@/components/fantasy/rune-text"
 
 export default function RuneTextDemo() {
   return (

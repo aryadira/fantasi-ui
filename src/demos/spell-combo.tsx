@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { SpellCombo } from "@/components/fantasi/spell-combo"
+import { SpellCombo } from "@/components/fantasy/spell-combo"
 
 export default function SpellComboDemo() {
   const [casts, setCasts] = React.useState(0)

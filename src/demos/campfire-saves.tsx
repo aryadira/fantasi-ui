@@ -1,4 +1,4 @@
-import { CampfireSaves } from "@/components/fantasi/campfire-saves"
+import { CampfireSaves } from "@/components/fantasy/campfire-saves"
 
 export default function CampfireSavesDemo() {
   return (
