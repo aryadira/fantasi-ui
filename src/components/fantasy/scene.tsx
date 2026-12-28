@@ -74,7 +74,7 @@ function Scene({
             alt=""
             draggable={false}
             className={cn(
-              "absolute inset-0 -z-10 size-full scale-[1.06] select-none object-cover object-[50%_70%] transition-transform duration-500 ease-out motion-reduce:transition-none",
+              "absolute inset-0 -z-10 size-full scale-[1.06] select-none object-cover object-(--scene-focus,50%_70%) transition-transform duration-500 ease-out motion-reduce:transition-none",
               grades[realm ?? ""]
             )}
             style={{ transform: "translate(calc(var(--tilt-x, 0) * -14px), calc(var(--tilt-y, 0) * -7px))" }}

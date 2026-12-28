@@ -35,12 +35,13 @@ const terrainPaths: Record<MapTerrain["type"], { line: string; shade?: string }>
   wave: { line: "M-10 0q3-4 6 0t6 0 6 0M-5 5q3-4 6 0t6 0" },
 }
 
-/** An engraved chart. A star travels to the place that is selected. */
+/** An engraved chart, or your own through `image`. A star travels to the place that is selected. */
 function WorldMap({
   label,
   places,
   routes = [],
   terrain = defaultTerrain,
+  image,
   value: valueProp,
   defaultValue = places[0]?.id,
   onValueChange,
@@ -53,6 +54,8 @@ function WorldMap({
   /** Pairs of place ids joined by a road. */
   routes?: [from: string, to: string][]
   terrain?: MapTerrain[]
+  /** A 3:2 picture that replaces the drawn sea, land and terrain. */
+  image?: string
   value?: string
   defaultValue?: string
   onValueChange?: (id: string) => void
@@ -83,6 +86,9 @@ function WorldMap({
       {...props}
     >
       <div className="notch mat-metal aspect-[3/2] w-full [--edge-w:var(--realm-frame-w,3px)] [--edge:var(--metal)] [--fill:var(--card)] [--notch:18px]">
+        {image ? (
+          <img src={image} alt="" draggable={false} className="realm-round absolute inset-(--realm-frame-w) size-[calc(100%-2*var(--realm-frame-w))] select-none object-cover [--notch:17px] [[data-realm=epic]_&]:sepia-[0.25] [[data-realm=manuscript]_&]:sepia-[0.4] [[data-realm=grim]_&]:brightness-[0.62] [[data-realm=grim]_&]:saturate-[0.45]" />
+        ) : null}
         <svg aria-hidden viewBox="0 0 300 200" className="realm-round absolute inset-(--realm-frame-w) size-[calc(100%-2*var(--realm-frame-w))] [--notch:17px]" strokeLinecap="round" strokeLinejoin="round">
           <defs>
             <radialGradient id={`${id}sea`} cx="0.3" cy="0.1" r="1.1">
@@ -94,6 +100,7 @@ function WorldMap({
               <stop offset="1" stopColor="color-mix(in oklab, var(--verdigris) 34%, var(--card))" />
             </linearGradient>
           </defs>
+          {image ? null : <>
           <rect width="300" height="200" fill={`url(#${id}sea)`} />
           <g stroke="var(--metal)" strokeWidth="0.35" opacity="0.4">
             <path d="M0 50h300M0 100h300M0 150h300M60 0v200M120 0v200M180 0v200M240 0v200" />
@@ -125,6 +132,7 @@ function WorldMap({
               ) : null}
             </g>
           ))}
+          </>}
           {routes.map(([from, to]) => {
             const a = find(from)
             const b = find(to)
@@ -136,8 +144,8 @@ function WorldMap({
                 key={from + to}
                 d={`M${a.x * 3} ${a.y * 2}Q${bend} ${b.x * 3} ${b.y * 2}`}
                 fill="none"
-                stroke={lit ? "var(--gold-ink)" : "var(--foreground)"}
-                strokeOpacity={lit ? 1 : 0.35}
+                stroke={image ? (lit ? "#fff" : "#2b3a55") : lit ? "var(--gold-ink)" : "var(--foreground)"}
+                strokeOpacity={lit ? 1 : image ? 0.6 : 0.35}
                 strokeWidth={lit ? 1.7 : 1.1}
                 strokeDasharray="0.1 4"
               />
@@ -178,7 +186,7 @@ function WorldMap({
               <span
                 aria-hidden
                 className={cn(
-                  "pointer-events-none absolute top-full mt-0.5 whitespace-nowrap rounded-full bg-[color-mix(in_oklab,var(--ink)_78%,#0008)] px-2 py-0.5 text-[11px] font-semibold leading-tight text-white sm:text-sm",
+                  "pointer-events-none absolute top-full mt-0.5 hidden group-focus-visible:block group-aria-pressed:block sm:block whitespace-nowrap rounded-full bg-[color-mix(in_oklab,var(--ink)_78%,#0008)] px-2 py-0.5 text-[11px] font-semibold leading-tight text-white sm:text-sm",
                   place.x > 80 ? "right-0" : place.x < 20 ? "left-0" : ""
                 )}
               >

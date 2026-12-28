@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { art } from "@/lib/fantasy-art"
 import { playFx } from "@/lib/fantasy-fx"
 import { playSfx } from "@/lib/fantasy-sfx"
 import { cn } from "@/lib/utils"
@@ -27,11 +28,12 @@ function TitleScreen({ className, ...props }: Omit<React.ComponentProps<"div">, 
   }
 
   return (
-    <Scene place="peaks" onPointerMove={gleam} data-slot="fantasy-title-screen" className={cn("min-h-[42rem]", className)} {...props}>
+    <Scene image={art("gate")} onPointerMove={gleam} data-slot="fantasy-title-screen" className={cn("min-h-[42rem] [--scene-focus:50%_12%]", className)} {...props}>
+      <div aria-hidden className="absolute inset-0 [--shade:color-mix(in_oklab,var(--background)_58%,transparent)] bg-[linear-gradient(180deg,var(--shade),transparent_58%),linear-gradient(0deg,var(--shade),transparent_32%)]" />
       <EmberField className="absolute inset-0" />
       {stage === "title" ? (
         <div className="absolute inset-0 flex flex-col items-center justify-between px-6 py-12 text-center">
-          <div className="mt-[9%] animate-fantasy-arrive motion-reduce:animate-none">
+          <div className="mt-[3%] animate-fantasy-arrive motion-reduce:animate-none">
             <p className="tracking-wide text-[color-mix(in_oklab,var(--gold)_70%,white)]">Kisah Penjaga Cakrawala</p>
             <h2 className="mt-2 font-display text-[clamp(2.75rem,11cqw,6.5rem)] font-bold leading-[0.95] text-white [text-shadow:0_2px_0_rgb(0_0_0/0.25),0_0_40px_color-mix(in_oklab,var(--gold)_60%,transparent)]">
               Langit Kesembilan
@@ -51,7 +53,7 @@ function TitleScreen({ className, ...props }: Omit<React.ComponentProps<"div">, 
       ) : stage === "saves" ? (
         <div className="relative mx-auto grid max-w-2xl animate-fantasy-arrive gap-5 px-5 py-10 motion-reduce:animate-none">
           <h2 className="text-center font-display text-3xl font-bold">Lanjutkan dari mana?</h2>
-          <CampfireSaves label="Simpanan" saves={saves} defaultValue="a" emptyLabel="Perjalanan baru" />
+          <CampfireSaves className="mx-auto" label="Simpanan" saves={saves} image={art("campfire")} defaultValue="a" emptyLabel="Perjalanan baru" />
           <div className="flex flex-wrap justify-center gap-3">
             <Button variant="outline" onClick={() => setStage("title")}>Kembali</Button>
             <Button seal={<Glyph name="star" />} sfx={false} onClick={go("enter")}>Masuk ke dunia</Button>

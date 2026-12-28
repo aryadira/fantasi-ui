@@ -1,12 +1,12 @@
 import * as React from "react"
 
+import { art } from "@/lib/fantasy-art"
 import { gleam } from "@/lib/fantasy-fx"
 import { cn } from "@/lib/utils"
 import { CoinPurse } from "@/components/fantasy/coin-purse"
 import { DialogueBox } from "@/components/fantasy/dialogue-box"
 import { Glyph } from "@/components/fantasy/glyph"
 import { MerchantStall, type Ware } from "@/components/fantasy/merchant-stall"
-import { Portrait } from "@/components/fantasy/portrait"
 import { Scene } from "@/components/fantasy/scene"
 
 const wares: Ware[] = [
@@ -34,14 +34,22 @@ function ShopScreen({ className, ...props }: Omit<React.ComponentProps<"div">, "
   }
 
   return (
-    <Scene place="hall" onPointerMove={gleam} data-slot="fantasy-shop-screen" className={cn("min-h-[44rem]", className)} {...props}>
+    <Scene image={art("shop")} onPointerMove={gleam} data-slot="fantasy-shop-screen" className={cn("min-h-[44rem]", className)} {...props}>
       <div className="grid gap-6 p-5 @4xl:grid-cols-[20rem_minmax(0,1fr)] @4xl:items-end @4xl:p-8">
         <div className="grid gap-5 @4xl:sticky @4xl:bottom-8">
           <CoinPurse label="Dompet" value={coins * 100} names={{ gold: "emas", silver: "perak", copper: "tembaga" }} sound className="justify-self-start" />
-          <Portrait name="Mbok Rongsok" glyph="bag" tone="amethyst" size="lg" className="hidden justify-self-center @4xl:block" />
-          <DialogueBox key={talk.id} speaker="Mbok Rongsok" lines={talk.lines} nextLabel="Lanjut" skipLabel="Lewati" />
+          <img
+            src={art("merchant")}
+            alt="Mbok Rongsok"
+            width={864}
+            height={1152}
+            draggable={false}
+            className="-mb-24 h-80 w-full select-none object-contain drop-shadow-[0_14px_12px_rgb(12_20_36/0.45)] @4xl:-mb-36 @4xl:h-[34rem] @4xl:max-w-none"
+          />
+          <DialogueBox key={talk.id} className="relative" speaker="Mbok Rongsok" lines={talk.lines} nextLabel="Lanjut" skipLabel="Lewati" />
         </div>
         <MerchantStall
+          className="justify-self-center"
           title="Lapak Mbok Rongsok"
           coins={coins}
           wares={wares}

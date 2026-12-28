@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { art } from "@/lib/fantasy-art"
 import { gleam, playFx, prefersReducedMotion } from "@/lib/fantasy-fx"
 import { playSfx } from "@/lib/fantasy-sfx"
 import { cn } from "@/lib/utils"
@@ -9,7 +10,7 @@ import { Glyph, type GlyphName } from "@/components/fantasy/glyph"
 import { rarityGems, rarityPigment, type Rarity } from "@/components/fantasy/rarity-badge"
 import { Scene } from "@/components/fantasy/scene"
 
-type Prize = { name: string; glyph: GlyphName; rarity: Rarity }
+type Prize = { name: string; glyph: GlyphName; rarity: Rarity; art?: string }
 
 const pool: Record<"rare" | "epic" | "legendary", Prize[]> = {
   rare: [
@@ -20,13 +21,13 @@ const pool: Record<"rare" | "epic" | "legendary", Prize[]> = {
     { name: "Sepatu Kurir", glyph: "boots", rarity: "rare" },
   ],
   epic: [
-    { name: "Bagas", glyph: "axe", rarity: "epic" },
-    { name: "Sekar", glyph: "leaf", rarity: "epic" },
+    { name: "Bagas", glyph: "axe", rarity: "epic", art: "hero-bagas" },
+    { name: "Sekar", glyph: "leaf", rarity: "epic", art: "hero-sekar" },
     { name: "Tongkat Beku", glyph: "staff", rarity: "epic" },
   ],
   legendary: [
-    { name: "Kirana", glyph: "wing", rarity: "legendary" },
-    { name: "Wulan", glyph: "moon", rarity: "legendary" },
+    { name: "Kirana", glyph: "wing", rarity: "legendary", art: "hero-kirana" },
+    { name: "Wulan", glyph: "moon", rarity: "legendary", art: "hero-wulan" },
     { name: "Taring Senja", glyph: "sword", rarity: "legendary" },
   ],
 }
@@ -67,7 +68,12 @@ function PrizeCard({ prize, index }: { prize: Prize; index: number }) {
       }}
     >
       <span aria-hidden className="absolute left-1/2 top-1/3 size-60 -translate-x-1/2 -translate-y-1/2 bg-[repeating-conic-gradient(rgb(255_255_255/0.2)_0_8deg,transparent_8deg_22deg)] [mask:radial-gradient(#000,transparent_65%)]" style={{ opacity: gems / 5 }} />
-      <Glyph name={prize.glyph} className="absolute left-1/2 top-1/3 size-16 -translate-x-1/2 -translate-y-1/2 text-[color-mix(in_oklab,var(--gold)_35%,white)] drop-shadow-[0_6px_6px_rgb(0_0_0/0.5)]" />
+      {prize.art ? (
+        <>
+          <img src={art(prize.art)} alt="" draggable={false} className="absolute left-1/2 top-[9%] h-[130%] max-w-none -translate-x-[56%] select-none" />
+          <span aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-[#0c1020] to-transparent" />
+        </>
+      ) : <Glyph name={prize.glyph} className="absolute left-1/2 top-1/3 size-16 -translate-x-1/2 -translate-y-1/2 text-[color-mix(in_oklab,var(--gold)_35%,white)] drop-shadow-[0_6px_6px_rgb(0_0_0/0.5)]" />}
       <span className="relative px-1 text-sm font-bold leading-tight [text-shadow:0_1px_3px_rgb(0_0_0/0.9)]">{prize.name}</span>
       <span role="img" aria-label={`${gems} bintang`} className="relative mt-1.5 flex">
         {Array.from({ length: gems }, (_, i) => (
@@ -102,7 +108,7 @@ function SummonScreen({ className, ...props }: Omit<React.ComponentProps<"div">,
   const best = prizes[0] ? `var(--${rarityPigment[prizes[0].rarity]})` : "var(--gold)"
 
   return (
-    <Scene place="peaks" onPointerMove={gleam} data-slot="fantasy-summon-screen" className={cn("min-h-[42rem]", className)} {...props}>
+    <Scene image={art("observatory")} onPointerMove={gleam} data-slot="fantasy-summon-screen" className={cn("min-h-[42rem]", className)} {...props}>
       <style href="fantasy-summon-screen" precedence="default">{`
         @keyframes fantasy-starfall { from { translate: 38cqw -46cqh; scale: 0.3; opacity: 0 } 25% { opacity: 1 } to { translate: 0 0; scale: 1.5; opacity: 1 } }
         @keyframes fantasy-flash { from { opacity: 1 } to { opacity: 0 } }
@@ -137,12 +143,12 @@ function SummonScreen({ className, ...props }: Omit<React.ComponentProps<"div">,
               <span className="absolute bottom-1/2 left-1/2 h-14 w-[34rem] origin-bottom-left -rotate-[33deg] [clip-path:polygon(0_50%,100%_0,100%_100%)]" style={{ background: `linear-gradient(to right, white, ${best}, transparent)` }} />
             </span>
           ) : (
-            <div className="grid max-w-xl justify-items-center gap-4 text-center">
-              <span aria-hidden className="grid size-40 animate-fantasy-float place-items-center rounded-full bg-[radial-gradient(color-mix(in_oklab,var(--gold)_45%,transparent),transparent_68%)] motion-reduce:animate-none">
-                <span className="realm-pip size-24 bg-[color-mix(in_oklab,var(--gold)_70%,white)]" />
-              </span>
+            <div className="grid max-w-3xl items-center justify-items-center gap-4 text-center @3xl:grid-cols-[auto_minmax(0,1fr)] @3xl:text-left">
+              <img src={art("hero-kirana")} alt="Kirana" width={864} height={1152} draggable={false} className="h-64 w-auto max-w-none animate-fantasy-float select-none drop-shadow-[0_0_28px_color-mix(in_oklab,var(--gold)_55%,transparent)] motion-reduce:animate-none @3xl:h-96" />
+              <div className="grid gap-4 bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--background)_80%,transparent),transparent)] p-6 @3xl:-ml-6">
               <p className="font-display text-4xl font-bold leading-tight [text-shadow:0_2px_10px_rgb(0_0_0/0.8)]">Angin memilih penunggangnya</p>
               <p className="text-lg [text-shadow:0_1px_6px_rgb(0_0_0/0.95)]">Peluang Kirana, Wulan, atau Taring Senja 6%. Sepuluh panggilan pasti memuat minimal satu bintang empat.</p>
+              </div>
             </div>
           )}
         </div>
