@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { art } from "@/lib/fantasy-art"
 import { gleam, playFx, prefersReducedMotion, shake } from "@/lib/fantasy-fx"
 import { playSfx } from "@/lib/fantasy-sfx"
 import { cn } from "@/lib/utils"
@@ -113,8 +114,9 @@ function BattleScreen({ className, ...props }: Omit<React.ComponentProps<"div">,
   }
 
   return (
-    <Scene place="cavern" onPointerMove={gleam} data-slot="fantasy-battle-screen" className={cn("min-h-[44rem]", className)} {...props}>
-      <div className="flex min-h-[inherit] flex-col gap-4 p-4 @3xl:p-6">
+    <Scene image={art("ruins")} onPointerMove={gleam} data-slot="fantasy-battle-screen" className={cn("min-h-[44rem]", className)} {...props}>
+      <div aria-hidden className="absolute inset-0 [--shade:color-mix(in_oklab,var(--background)_74%,transparent)] bg-[linear-gradient(180deg,var(--shade),transparent_32%),linear-gradient(0deg,var(--shade)_45%,transparent_65%)] @md:bg-[linear-gradient(180deg,var(--shade),transparent_32%),linear-gradient(0deg,var(--shade),transparent_30%),linear-gradient(270deg,var(--shade),transparent_30%)]" />
+      <div className="relative flex min-h-[inherit] flex-col gap-4 p-4 @3xl:p-6">
         <div className="grid items-start gap-4 @3xl:grid-cols-[9rem_minmax(0,1fr)_9rem]">
           <MiniMap label="Peta sekitar" north="U" heading={24} blips={[{ id: "boss", x: 0.1, y: -0.45, label: "Penjaga batu di depan" }]} className="hidden size-32 @3xl:block" />
           <BossBar name="Penjaga Batu Lonceng" epithet="Ia lupa apa yang dijaganya" level="Tk. 52" value={boss} max={BOSS} phases={3} phaseLabel={(phase, total) => `fase ${phase} dari ${total}`} className="mx-auto w-full max-w-2xl" />
@@ -129,7 +131,7 @@ function BattleScreen({ className, ...props }: Omit<React.ComponentProps<"div">,
             ranks={[{ from: 1, name: "bagus" }, { from: 6, name: "ganas" }, { from: 12, name: "melegenda" }]}
             className={cn("hidden justify-self-center @3xl:inline-grid", combo === 0 && "opacity-0")}
           />
-          <div className="grid h-56 place-items-center @md:h-72 @3xl:h-80">
+          <div className="grid h-64 place-items-center @md:h-80 @3xl:h-96">
             {won ? (
               <LootDrop
                 label="Jarahan"
@@ -142,7 +144,7 @@ function BattleScreen({ className, ...props }: Omit<React.ComponentProps<"div">,
               />
             ) : (
               <div ref={foe} className="h-full animate-fantasy-float motion-reduce:animate-none">
-                <StoneGuardian aria-hidden health={boss / BOSS} className="h-full drop-shadow-[0_24px_18px_rgb(0_0_0/0.5)]" />
+                <StoneGuardian aria-hidden health={boss / BOSS} className="h-full scale-115 drop-shadow-[0_22px_18px_rgb(12_20_36/0.5)]" />
               </div>
             )}
           </div>

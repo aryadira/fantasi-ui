@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { art } from "@/lib/fantasy-art"
 import { gleam, playFx, pop } from "@/lib/fantasy-fx"
 import { playSfx } from "@/lib/fantasy-sfx"
 import { cn } from "@/lib/utils"
@@ -9,7 +10,7 @@ import { Constellation } from "@/components/fantasy/constellation"
 import { EmberField } from "@/components/fantasy/ember-field"
 import { EquipmentDoll, type Equipment } from "@/components/fantasy/equipment-doll"
 import { Glyph, type GlyphName } from "@/components/fantasy/glyph"
-import { HeroFigure, type HeroName } from "@/components/fantasy/hero-figure"
+import { HeroFigure, heroArt, type HeroName } from "@/components/fantasy/hero-figure"
 import { MagicCircle } from "@/components/fantasy/magic-circle"
 import { Portrait } from "@/components/fantasy/portrait"
 import { ResourceBar } from "@/components/fantasy/resource-bar"
@@ -60,6 +61,11 @@ function HeroScreen({ className, ...props }: Omit<React.ComponentProps<"div">, "
   const hero = heroes.find((entry) => entry.id === id)!
   const level = hero.level + (levels[id] ?? 0)
 
+  // Fetch the other heroes early, so switching shows them at once.
+  React.useEffect(() => {
+    for (const { id } of heroes) new Image().src = heroArt(id)
+  }, [])
+
   function train() {
     setLevels({ ...levels, [id]: (levels[id] ?? 0) + 1 })
     playSfx("complete", stage.current)
@@ -68,11 +74,11 @@ function HeroScreen({ className, ...props }: Omit<React.ComponentProps<"div">, "
   }
 
   return (
-    <Scene place="peaks" onPointerMove={gleam} data-slot="fantasy-hero-screen" className={cn("min-h-[44rem]", className)} {...props}>
-      <div className="absolute inset-0 bg-[color-mix(in_oklab,var(--background)_55%,transparent)]" />
+    <Scene image={art("peaks")} onPointerMove={gleam} data-slot="fantasy-hero-screen" className={cn("min-h-[44rem]", className)} {...props}>
+      <div className="absolute inset-0 [--shade:color-mix(in_oklab,var(--background)_84%,transparent)] bg-[linear-gradient(180deg,var(--shade)_10rem,transparent_18rem),linear-gradient(0deg,var(--shade)_35%,transparent_75%)] @4xl:bg-[linear-gradient(90deg,color-mix(in_oklab,var(--background)_68%,transparent),transparent_36%,transparent_46%,var(--shade)_74%)]" />
       <EmberField className="absolute inset-0" density={0.7} />
-      <div className="relative grid gap-6 p-5 @4xl:grid-cols-[12rem_minmax(0,1fr)_23rem] @4xl:p-8">
-        <div role="group" aria-label="Pilih karakter" className="flex flex-wrap justify-center gap-3 @4xl:col-span-3">
+      <div className="relative grid grid-cols-[minmax(0,1fr)] gap-6 p-5 @4xl:grid-cols-[12rem_minmax(0,1fr)_23rem] @4xl:p-8">
+        <div role="group" aria-label="Pilih karakter" className="flex flex-wrap justify-center gap-1 @md:gap-3 @4xl:col-span-3">
           {heroes.map((entry) => (
             <button
               key={entry.id}
@@ -104,7 +110,7 @@ function HeroScreen({ className, ...props }: Omit<React.ComponentProps<"div">, "
                 setPage(value)
               }}
               className={cn(
-                "group relative cursor-pointer rounded-md px-3 py-2 text-left text-lg outline-none transition-[translate,color] duration-200 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
+                "group relative cursor-pointer rounded-md px-2 py-2 text-left @md:px-3 @md:text-lg outline-none transition-[translate,color] duration-200 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
                 page === value ? "font-bold text-metal-ink @4xl:translate-x-2" : "text-muted-foreground hover:text-foreground"
               )}
             >
@@ -118,10 +124,9 @@ function HeroScreen({ className, ...props }: Omit<React.ComponentProps<"div">, "
           <MagicCircle aria-hidden className="absolute -bottom-32 size-80 opacity-60 [transform:perspective(600px)_rotateX(62deg)]" />
           <HeroFigure
             key={hero.id}
-            role="img"
-            aria-label={hero.name}
+            alt={hero.name}
             name={hero.id}
-            className="relative h-full shrink-0 animate-fantasy-arrive drop-shadow-[0_18px_16px_rgb(0_0_0/0.5)] motion-reduce:animate-none"
+            className="relative -mt-[8%] h-[116%] shrink-0 animate-fantasy-arrive drop-shadow-[0_16px_14px_rgb(12_20_36/0.45)] motion-reduce:animate-none"
           />
         </div>
 
@@ -151,6 +156,7 @@ function HeroScreen({ className, ...props }: Omit<React.ComponentProps<"div">, "
             <EquipmentDoll
               label="Perlengkapan"
               equipment={worn}
+              figure={<Glyph key={id} name={hero.glyph} className="size-28 animate-fantasy-arrive drop-shadow-[0_0_18px_var(--gold)] motion-reduce:animate-none" />}
               onValueChange={(slot) => setWorn({ ...worn, [slot]: worn[slot] ? null : equipment[slot] })}
               labels={{ head: "Kepala", weapon: "Senjata", ring: "Cincin", relic: "Jimat", cloak: "Jubah", body: "Badan", shield: "Perisai", feet: "Kaki", empty: "kosong" }}
               className="mt-5"

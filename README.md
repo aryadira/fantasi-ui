@@ -105,6 +105,18 @@ Layar utuh yang dirakit dari komponen satuan dan benar-benar jalan. Memasang sat
 | `story-screen` | Percakapan sinematik dengan pilihan jawaban bercabang. |
 | `summon-screen` | Ritual memanggil hadiah dengan mata uang pura-pura: bintang jatuh, kartu terbuka. |
 
+### Pakai gambarmu sendiri
+
+`hero-screen` dan `battle-screen` memakai ilustrasi dari [`public/art`](public/art), dimuat dari situs docs. Untuk aplikasi sungguhan, salin gambarnya ke proyekmu lalu ganti alamat di `lib/fantasy-art.ts`. Tiap gambar juga bisa diganti satu per satu:
+
+```tsx
+<Scene image="/art/pantai.webp">…</Scene>
+<HeroFigure name="kirana" src="/art/tokohku.webp" className="h-96" />
+<StoneGuardian health={0.4} src="/art/bos.webp" brokenSrc="/art/bos-retak.webp" className="h-80" />
+```
+
+Latar ikut berubah suasana mengikuti tema. Untuk tokoh dan bos, pakai gambar berlatar transparan.
+
 ## Komponen
 
 101 komponen satuan.
@@ -248,7 +260,7 @@ Layar utuh yang dirakit dari komponen satuan dan benar-benar jalan. Memasang sat
 | `coat-of-arms` | Lambang keluarga yang dirakit dari pembagian perisai, warna, simbol, dan semboyan. |
 | `faction-standing` | Timbangan reputasi yang miring dari dibenci sampai dihormati. |
 | `chronicle` | Garis waktu dari untaian medali. Buka satu medali untuk membaca kisahnya. |
-| `scene` | Latar lukisan untuk layar game: puncak, hutan, gua, dan balai. Lapisannya bergeser mengikuti kursor. |
+| `scene` | Latar lukisan untuk layar game: puncak, hutan, gua, balai, atau gambarmu sendiri lewat `image`. Lapisannya bergeser mengikuti kursor. |
 
 ## Pengembangan
 
@@ -262,6 +274,8 @@ npm run dev
 | `src/components/fantasy` | Kode komponen |
 | `src/lib/fantasy-sfx.ts` | Resep dan mesin suara |
 | `src/lib/fantasy-fx.ts` | Partikel, getaran, dan cahaya kursor |
+| `src/lib/fantasy-art.ts` | Alamat ilustrasi |
+| `public/art` | Ilustrasi tokoh, bos, dan latar |
 | `src/demos` | Contoh yang tampil di docs |
 | `scripts/theme.mjs` | Warna, bentuk, hiasan, dan animasi tiap tema |
 | `scripts/realms.json` | Daftar tema untuk docs dan registry |

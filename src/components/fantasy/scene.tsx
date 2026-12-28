@@ -26,6 +26,13 @@ function Layer({ depth, fill, d, className }: { depth: number; fill: string; d: 
   )
 }
 
+/** Bends one painting toward the light of each realm. */
+const grades: Record<string, string> = {
+  manuscript: "sepia-[0.35] saturate-[0.9]",
+  epic: "sepia-[0.18] saturate-[0.75] brightness-90",
+  grim: "saturate-[0.45] brightness-[0.62] contrast-110",
+}
+
 /** Finds the realm around an element, so a night-time scene can restate it. */
 function useRealm(ref: React.RefObject<HTMLElement | null>) {
   const [realm, setRealm] = React.useState<string>()
@@ -40,16 +47,18 @@ function useRealm(ref: React.RefObject<HTMLElement | null>) {
 }
 
 /**
- * A painted backdrop for game screens. Its layers shift with the pointer when
+ * A backdrop for game screens: a drawn `place`, or your own painting through
+ * `image`. It shifts with the pointer when
  * it has onPointerMove={gleam}. The scene is always dark, so everything on it
  * uses the dark side of the realm.
  */
 function Scene({
   place = "peaks",
+  image,
   className,
   children,
   ...props
-}: React.ComponentProps<"div"> & { place?: keyof typeof places }) {
+}: React.ComponentProps<"div"> & { place?: keyof typeof places; image?: string }) {
   const id = React.useId()
   const root = React.useRef<HTMLDivElement>(null)
   const realm = useRealm(root)
@@ -58,7 +67,23 @@ function Scene({
 
   return (
     <div ref={root} data-slot="fantasy-scene" data-realm={realm} className={cn("dark @container relative text-foreground isolate overflow-hidden", className)} {...props}>
-      <svg
+      {image ? (
+        <>
+          <img
+            src={image}
+            alt=""
+            draggable={false}
+            className={cn(
+              "absolute inset-0 -z-10 size-full scale-[1.06] select-none object-cover object-[50%_70%] transition-transform duration-500 ease-out motion-reduce:transition-none",
+              grades[realm ?? ""]
+            )}
+            style={{ transform: "translate(calc(var(--tilt-x, 0) * -14px), calc(var(--tilt-y, 0) * -7px))" }}
+          />
+          <div aria-hidden className="absolute -inset-x-1/4 bottom-0 -z-10 h-1/2 origin-bottom animate-fantasy-sway bg-[radial-gradient(45%_40%_at_30%_75%,rgb(255_255_255/0.22),transparent),radial-gradient(40%_34%_at_72%_62%,rgb(255_255_255/0.16),transparent)] motion-reduce:animate-none" />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,color-mix(in_oklab,var(--background)_70%,transparent),transparent_38%)]" />
+        </>
+      ) : null}
+      {image ? null : <svg
         aria-hidden
         viewBox="0 0 1000 500"
         preserveAspectRatio="xMidYMax slice"
@@ -150,8 +175,8 @@ function Scene({
         {place === "hall" ? null : (
           <Layer depth={32} fill={d} d="M-40 520v-46c40-6 60-20 90-10l10-22 8 20c60-4 120 22 200 20l12-18 6 16c160 8 260 6 420 0l8-22 10 20c70-4 110-24 170-20l10-24 10 22c40-6 70 0 126 12v72Z" />
         )}
-      </svg>
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(120%_100%_at_50%_45%,transparent_45%,rgb(0_0_0/0.55))]" />
+      </svg>}
+      {image ? null : <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(120%_100%_at_50%_45%,transparent_45%,rgb(0_0_0/0.55))]" />}
       {children}
     </div>
   )

@@ -3,7 +3,7 @@
     "name": "scene",
     "title": "Scene",
     "group": "Dunia",
-    "description": "Latar lukisan untuk layar game: puncak, hutan, gua, dan balai. Lapisannya bergeser mengikuti kursor.",
+    "description": "Latar lukisan untuk layar game: puncak, hutan, gua, balai, atau gambarmu sendiri. Lapisannya bergeser mengikuti kursor.",
     "wide": true
   },
   {
@@ -30,6 +30,7 @@
     "description": "Pertarungan yang bisa dimainkan: jurus, ganti karakter, bar bos, combo, dan jarahan.",
     "set": true,
     "uses": [
+      "art",
       "fx",
       "sfx",
       "boss-bar",
@@ -56,6 +57,7 @@
     "description": "Ganti karakter, lihat atribut, atur perlengkapan, dan nyalakan rasi bintang.",
     "set": true,
     "uses": [
+      "art",
       "fx",
       "sfx",
       "attribute-radar",
