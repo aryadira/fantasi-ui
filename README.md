@@ -2,7 +2,7 @@
 
 Komponen React dan layar game bergaya fantasi dengan empat tema, dibangun dengan Tailwind CSS 4 dan Radix. Dipasang lewat shadcn CLI, jadi kodenya disalin ke proyekmu dan bebas kamu ubah.
 
-**[Lihat semua komponen](https://aryadira.github.io/fantasi-ui/)**
+**[Lihat semua komponen](https://aryadira.github.io/fantasy-ui/)**
 
 ## Pasang
 
@@ -13,7 +13,7 @@ Butuh proyek React dengan Tailwind CSS 4 dan shadcn yang sudah di-init.
    ```json
    {
      "registries": {
-       "@fantasy": "https://raw.githubusercontent.com/aryadira/fantasi-ui/main/public/r/{name}.json"
+       "@fantasy": "https://raw.githubusercontent.com/aryadira/fantasy-ui/main/public/r/{name}.json"
      }
    }
    ```

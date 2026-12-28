@@ -78,7 +78,7 @@ const fontImports = (fonts) =>
 const registry = {
   $schema: "https://ui.shadcn.com/schema/registry.json",
   name: "fantasy",
-  homepage: "https://github.com/aryadira/fantasi-ui",
+  homepage: "https://github.com/aryadira/fantasy-ui",
   items: [
     {
       name: "theme",

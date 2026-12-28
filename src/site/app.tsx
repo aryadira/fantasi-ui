@@ -17,10 +17,10 @@ import { Gallery, Sets } from "./gallery"
 import { RealmPicker, realms } from "./realm-picker"
 import { Soundboard } from "./soundboard"
 
-const REPO = "https://github.com/aryadira/fantasi-ui"
+const REPO = "https://github.com/aryadira/fantasy-ui"
 const REGISTRY = `{
   "registries": {
-    "@fantasy": "https://raw.githubusercontent.com/aryadira/fantasi-ui/main/public/r/{name}.json"
+    "@fantasy": "https://raw.githubusercontent.com/aryadira/fantasy-ui/main/public/r/{name}.json"
   }
 }`
 
