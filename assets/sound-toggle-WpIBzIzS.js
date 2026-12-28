@@ -1,0 +1,1 @@
+import{t}from"./sound-toggle-0yuINgsu.js";import{n}from"./fantasy-sfx-CAdYuaM4.js";import{t as e}from"./jsx-runtime-b0fGhdPW.js";var r=e();function i(){let[e]=n();return r.jsxs(`div`,{className:`flex items-center gap-3 text-xl font-semibold`,children:[r.jsx(t,{label:`Efek suara`}),e?`Terompet siap ditiup`:`Sunyi senyap`]})}export{i as default};

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parchment-tooltip",
+  "title": "Parchment Tooltip",
+  "description": "Secarik perkamen berpin bintang untuk penjelasan singkat.",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "@fantasy/theme",
+    "@fantasy/sfx"
+  ],
+  "files": [
+    {
+      "path": "src/components/fantasy/parchment-tooltip.tsx",
+      "content": "import * as React from \"react\"\nimport { Tooltip } from \"radix-ui\"\n\nimport { playSfx } from \"@/lib/fantasy-sfx\"\nimport { cn } from \"@/lib/utils\"\n\n/** A slip of parchment pinned next to whatever it explains. */\nfunction ParchmentTooltip({\n  content,\n  title,\n  side = \"top\",\n  delay = 200,\n  open: openProp,\n  defaultOpen = false,\n  onOpenChange,\n  className,\n  children,\n}: {\n  content: React.ReactNode\n  title?: React.ReactNode\n  side?: \"top\" | \"right\" | \"bottom\" | \"left\"\n  /** Milliseconds of hovering before it appears. */\n  delay?: number\n  open?: boolean\n  defaultOpen?: boolean\n  onOpenChange?: (open: boolean) => void\n  className?: string\n  /** The element being explained. It must be focusable and accept a ref. */\n  children: React.ReactElement\n}) {\n  const [innerOpen, setInnerOpen] = React.useState(defaultOpen)\n  const [realm, setRealm] = React.useState<string>()\n  const anchor = React.useRef<HTMLSpanElement>(null)\n  const open = openProp ?? innerOpen\n\n  // The slip leaves the page's flow, so it has to bring its realm along.\n  React.useLayoutEffect(() => {\n    if (open) setRealm(anchor.current?.closest(\"[data-realm]\")?.getAttribute(\"data-realm\") ?? undefined)\n  }, [open])\n\n  return (\n    <Tooltip.Provider delayDuration={delay}>\n      <span ref={anchor} hidden />\n      <Tooltip.Root\n        open={open}\n        onOpenChange={(next) => {\n          if (next) playSfx(\"page\", anchor.current?.parentElement)\n          setInnerOpen(next)\n          onOpenChange?.(next)\n        }}\n      >\n        <Tooltip.Trigger asChild>{children}</Tooltip.Trigger>\n        <Tooltip.Portal>\n          <Tooltip.Content\n            data-realm={realm}\n            data-slot=\"fantasy-parchment-tooltip\"\n            side={side}\n            sideOffset={8}\n            collisionPadding={10}\n            className={cn(\"z-50 max-w-72 text-center text-ink drop-shadow-[0_8px_12px_rgb(0_0_0/0.35)]\", className)}\n          >\n            <style href=\"fantasy-parchment-tooltip\" precedence=\"default\">{`\n              @keyframes fantasy-parchment-pin {\n                0% { opacity: 0; transform: rotate(-9deg) translateY(-8px) scale(0.8) }\n                45% { opacity: 1; transform: rotate(3deg) }\n                75% { transform: rotate(-1.5deg) }\n                100% { transform: none }\n              }\n            `}</style>\n            <div className=\"relative origin-top motion-safe:[animation:fantasy-parchment-pin_360ms_ease-out]\">\n              <div className=\"realm-round relative bg-vellum bg-(image:--realm-grain) px-6 pb-4 pt-5 leading-snug [--notch:5px]\">\n                <span aria-hidden className=\"realm-round pointer-events-none absolute inset-1 border border-metal [--notch:4px]\" />\n                {title ? (\n                  <p className=\"mb-1.5 border-b border-metal/70 pb-1.5 font-display text-lg font-semibold leading-tight\">{title}</p>\n                ) : null}\n                {content}\n              </div>\n              <span aria-hidden className=\"absolute left-1/2 top-0 size-6 -translate-1/2 drop-shadow-[0_2px_1px_rgb(0_0_0/0.35)]\">\n                <span className=\"realm-pip absolute inset-0 bg-metal-ink\" />\n                <span className=\"realm-pip absolute inset-[2px] bg-gold bg-(image:--realm-sheen)\" />\n              </span>\n            </div>\n            <Tooltip.Arrow width={16} height={8} className=\"fill-vellum\" />\n          </Tooltip.Content>\n        </Tooltip.Portal>\n      </Tooltip.Root>\n    </Tooltip.Provider>\n  )\n}\n\nexport { ParchmentTooltip }\n",
+      "type": "registry:component",
+      "target": "components/fantasy/parchment-tooltip.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

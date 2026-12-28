@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shop-screen",
+  "title": "Toko",
+  "description": "Lapak dengan penjual yang mengomentari belanjaanmu.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@fantasy/theme",
+    "@fantasy/art",
+    "@fantasy/fx",
+    "@fantasy/coin-purse",
+    "@fantasy/dialogue-box",
+    "@fantasy/glyph",
+    "@fantasy/merchant-stall",
+    "@fantasy/scene"
+  ],
+  "files": [
+    {
+      "path": "src/components/fantasy/shop-screen.tsx",
+      "content": "import * as React from \"react\"\n\nimport { art } from \"@/lib/fantasy-art\"\nimport { gleam } from \"@/lib/fantasy-fx\"\nimport { cn } from \"@/lib/utils\"\nimport { CoinPurse } from \"@/components/fantasy/coin-purse\"\nimport { DialogueBox } from \"@/components/fantasy/dialogue-box\"\nimport { Glyph } from \"@/components/fantasy/glyph\"\nimport { MerchantStall, type Ware } from \"@/components/fantasy/merchant-stall\"\nimport { Scene } from \"@/components/fantasy/scene\"\n\nconst wares: Ware[] = [\n  { id: \"bow\", name: \"Busur Angin\", price: 820, stock: 1, rarity: \"legendary\", note: \"Bekas elf, terawat.\", icon: <Glyph name=\"bow\" />, className: \"text-vellum\" },\n  { id: \"ring\", name: \"Cincin Pudar\", price: 460, stock: 1, rarity: \"epic\", note: \"Jangan dipakai saat purnama.\", icon: <Glyph name=\"ring\" />, className: \"text-vellum\" },\n  { id: \"potion\", name: \"Ramuan Fajar\", price: 45, rarity: \"rare\", note: \"Rasa ceri. Mungkin.\", icon: <Glyph name=\"potion\" />, className: \"text-vermilion\" },\n  { id: \"lantern\", name: \"Lentera Arwah\", price: 130, rarity: \"rare\", note: \"Arwahnya sudah termasuk.\", icon: <Glyph name=\"lantern\" /> },\n  { id: \"map\", name: \"Peta Robek\", price: 60, stock: 2, rarity: \"uncommon\", note: \"Separuh lagi dijual terpisah.\", icon: <Glyph name=\"map\" />, className: \"text-vellum\" },\n  { id: \"bread\", name: \"Roti Perjalanan\", price: 5, note: \"Tahan seratus tahun.\", icon: <Glyph name=\"bread\" />, className: \"text-gold\" },\n]\nconst greeting = [\"Selamat datang! Pegang boleh, gigit bayar.\", \"Barang bagus semua. Yang bersuara itu normal.\"]\n\n/** A shop where the keeper comments on what you buy. */\nfunction ShopScreen({ className, ...props }: Omit<React.ComponentProps<\"div\">, \"children\">) {\n  const [coins, setCoins] = React.useState(1000)\n  const [talk, setTalk] = React.useState({ id: 0, lines: greeting })\n\n  function buy(ware: Ware) {\n    const left = coins - ware.price\n    setCoins(left)\n    setTalk({\n      id: talk.id + 1,\n      lines: [left < 50 ? `${ware.name}, pilihan berani untuk orang yang hampir bangkrut.` : `${ware.name}! Seleramu bagus. Tidak ada garansi.`],\n    })\n  }\n\n  return (\n    <Scene image={art(\"shop\")} onPointerMove={gleam} data-slot=\"fantasy-shop-screen\" className={cn(\"min-h-[44rem]\", className)} {...props}>\n      <div className=\"grid gap-6 p-5 @4xl:grid-cols-[20rem_minmax(0,1fr)] @4xl:items-end @4xl:p-8\">\n        <div className=\"grid gap-5 @4xl:sticky @4xl:bottom-8\">\n          <CoinPurse label=\"Dompet\" value={coins * 100} names={{ gold: \"emas\", silver: \"perak\", copper: \"tembaga\" }} sound className=\"justify-self-start\" />\n          <img\n            src={art(\"merchant\")}\n            alt=\"Mbok Rongsok\"\n            width={864}\n            height={1152}\n            draggable={false}\n            className=\"-mb-24 h-80 w-full select-none object-contain drop-shadow-[0_14px_12px_rgb(12_20_36/0.45)] @4xl:-mb-36 @4xl:h-[34rem] @4xl:max-w-none\"\n          />\n          <DialogueBox key={talk.id} className=\"relative\" speaker=\"Mbok Rongsok\" lines={talk.lines} nextLabel=\"Lanjut\" skipLabel=\"Lewati\" />\n        </div>\n        <MerchantStall\n          className=\"justify-self-center\"\n          title=\"Lapak Mbok Rongsok\"\n          coins={coins}\n          wares={wares}\n          onBuy={buy}\n          messages={{ buy: \"Beli\", soldOut: \"Sudah habis\", tooPoor: \"Koinmu belum cukup\", coins: \"Koinmu\", bought: (name) => `${name} terbeli` }}\n        />\n      </div>\n    </Scene>\n  )\n}\n\nexport { ShopScreen }\n",
+      "type": "registry:component",
+      "target": "components/fantasy/shop-screen.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

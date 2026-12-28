@@ -1,0 +1,1 @@
+import{t}from"./chapter-title-BFRW_-Bd.js";import{t as e}from"./jsx-runtime-b0fGhdPW.js";var n=e();function r(){return n.jsx(t,{className:`@container max-w-2xl`,act:`Babak Tiga`,title:`Kota di Bawah Bulan`,subtitle:`Lampunya menyala, tapi tidak ada yang pulang.`,replayLabel:`Putar lagi`})}export{r as default};

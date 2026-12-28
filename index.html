@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="id" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Komponen React bergaya fantasi dengan empat tema, untuk Tailwind CSS dan shadcn CLI." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Fantasy UI</title>
+    <script>
+      try {
+        if (localStorage.getItem("fantasy-theme") === "light")
+          document.documentElement.classList.remove("dark")
+        document.documentElement.dataset.realm =
+          localStorage.getItem("fantasy-realm") || "celestial"
+      } catch {}
+    </script>
+    <script type="module" crossorigin src="./assets/index-CHV8qMtj.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/jsx-runtime-b0fGhdPW.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-dom-DAf17Rw1.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-Tajvzt7p.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-bt-hg4bL.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

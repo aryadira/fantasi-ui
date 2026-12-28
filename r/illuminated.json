@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "illuminated",
+  "title": "Illuminated",
+  "description": "Paragraf dengan huruf awal berhias seperti naskah kuno.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@fantasy/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/fantasy/illuminated.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst tones = {\n  lapis: \"fill-lapis\",\n  vermilion: \"fill-vermilion\",\n  verdigris: \"fill-verdigris\",\n  amethyst: \"fill-amethyst\",\n}\n\nfunction Illuminated({\n  tone = \"lapis\",\n  className,\n  children,\n  ...props\n}: Omit<React.ComponentProps<\"p\">, \"children\"> & {\n  tone?: keyof typeof tones\n  children: string\n}) {\n  const leaf = React.useId()\n  const [initial = \"\", ...rest] = Array.from(children)\n\n  return (\n    <p\n      data-slot=\"fantasy-illuminated\"\n      className={cn(\"text-lg leading-relaxed after:block after:clear-both\", className)}\n      {...props}\n    >\n      <span className=\"sr-only\">{children}</span>\n      <span aria-hidden>\n        <svg viewBox=\"0 0 96 96\" className=\"float-left mr-4 mt-1.5 size-28 drop-shadow-[0_3px_4px_rgb(0_0_0/0.3)]\">\n          <linearGradient id={leaf} x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n            <stop offset=\"0\" stopColor=\"var(--gold)\" />\n            <stop offset=\"0.35\" stopColor=\"color-mix(in oklab, var(--gold) 45%, white)\" />\n            <stop offset=\"0.55\" stopColor=\"var(--gold)\" />\n            <stop offset=\"1\" stopColor=\"color-mix(in oklab, var(--gold) 70%, black)\" />\n          </linearGradient>\n          <rect width=\"96\" height=\"96\" fill={`url(#${leaf})`} />\n          <rect x=\"5\" y=\"5\" width=\"86\" height=\"86\" className={tones[tone]} />\n          <g fill=\"none\" stroke={`url(#${leaf})`} strokeWidth=\"1.8\" strokeLinecap=\"round\">\n            <path d=\"M9 87C9 60 11 38 22 26s20-8 18 0-13 6-10-1\" />\n            <path d=\"M87 9c0 27-2 49-13 61s-20 8-18 0 13-6 10 1\" />\n            <path d=\"M9 87c22 0 34 0 44-7M87 9C65 9 53 9 43 16\" />\n            <path d=\"M12 52c8 0 12 5 9 10s-9 1-6-3M84 44c-8 0-12-5-9-10s9-1 6 3\" />\n          </g>\n          <g className=\"fill-vermilion stroke-gold\" strokeWidth=\"1\">\n            <circle cx=\"14\" cy=\"14\" r=\"3.5\" />\n            <circle cx=\"82\" cy=\"82\" r=\"3.5\" />\n          </g>\n          <text\n            x=\"48\"\n            y=\"68\"\n            textAnchor=\"middle\"\n            className=\"fill-[#fbf4dc] font-display text-[62px] font-bold\"\n          >\n            {initial.toUpperCase()}\n          </text>\n        </svg>\n        {rest.join(\"\")}\n      </span>\n    </p>\n  )\n}\n\nexport { Illuminated }\n",
+      "type": "registry:component",
+      "target": "components/fantasy/illuminated.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

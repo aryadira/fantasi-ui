@@ -1,0 +1,344 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "theme",
+  "title": "Fantasy foundation",
+  "description": "Pigments, corner shapes, ornaments and keyframes used by every component.",
+  "dependencies": [
+    "@fontsource/philosopher",
+    "@fontsource/philosopher",
+    "@fontsource-variable/nunito"
+  ],
+  "files": [],
+  "cssVars": {
+    "theme": {
+      "color-button": "var(--button)",
+      "color-button-ink": "var(--button-ink)",
+      "color-metal": "var(--metal)",
+      "color-metal-ink": "var(--metal-ink)",
+      "color-gold": "var(--gold)",
+      "color-gold-ink": "var(--gold-ink)",
+      "color-vermilion": "var(--vermilion)",
+      "color-vermilion-ink": "var(--vermilion-ink)",
+      "color-verdigris": "var(--verdigris)",
+      "color-verdigris-ink": "var(--verdigris-ink)",
+      "color-lapis": "var(--lapis)",
+      "color-lapis-ink": "var(--lapis-ink)",
+      "color-amethyst": "var(--amethyst)",
+      "color-amethyst-ink": "var(--amethyst-ink)",
+      "color-vellum": "var(--vellum)",
+      "color-ink": "var(--ink)",
+      "color-wood": "var(--wood)",
+      "font-display": "var(--realm-font-display)",
+      "animate-fantasy-wave": "fantasy-wave calc(3.2s * var(--realm-tempo, 1)) linear infinite",
+      "animate-fantasy-bubble": "fantasy-bubble calc(2.8s * var(--realm-tempo, 1)) ease-in infinite",
+      "animate-fantasy-flame": "fantasy-flame calc(900ms * var(--realm-tempo, 1)) ease-in-out infinite alternate",
+      "animate-fantasy-float": "fantasy-float calc(3.6s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
+      "animate-fantasy-sway": "fantasy-sway calc(2.8s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
+      "animate-fantasy-turn": "fantasy-turn calc(24s * var(--realm-tempo, 1)) linear infinite",
+      "animate-fantasy-glow": "fantasy-glow calc(1.8s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
+      "animate-fantasy-rise": "fantasy-rise calc(2.6s * var(--realm-tempo, 1)) ease-out infinite",
+      "animate-fantasy-twinkle": "fantasy-twinkle calc(2.2s * var(--realm-tempo, 1)) ease-in-out infinite alternate",
+      "animate-fantasy-arrive": "fantasy-arrive calc(420ms * var(--realm-tempo, 1)) cubic-bezier(0.2, 1.4, 0.4, 1) both",
+      "animate-fantasy-leave": "fantasy-leave calc(200ms * var(--realm-tempo, 1)) ease-in both",
+      "animate-fantasy-unfurl": "fantasy-unfurl calc(520ms * var(--realm-tempo, 1)) cubic-bezier(0.2, 1.1, 0.4, 1) both",
+      "animate-fantasy-gleam": "fantasy-gleam calc(5s * var(--realm-tempo, 1)) ease-in-out infinite",
+      "animate-fantasy-cooldown": "fantasy-cooldown 3s linear forwards"
+    },
+    "light": {
+      "realm-voice": "celestial",
+      "realm-frame-w": "2px",
+      "realm-sheen": "linear-gradient(180deg, rgb(255 255 255 / 0.6), #fff0 58%)",
+      "realm-grain": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' seed='6' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.03'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E\")",
+      "realm-panel": "radial-gradient(90% 60% at 20% 0%, rgb(255 255 255 / 0.2), #fff0), radial-gradient(70% 60% at 100% 100%, rgb(150 190 255 / 0.16), #fff0), url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23fff' opacity='.4'%3E%3Cpath transform='translate(20 26) scale(.8)' d='M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z'/%3E%3Cpath transform='translate(112 14) scale(.45)' d='M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z'/%3E%3Cpath transform='translate(74 88) scale(.6)' d='M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z'/%3E%3Cpath transform='translate(136 120) scale(.9)' d='M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z'/%3E%3Ccircle cx='50' cy='60' r='1'/%3E%3Ccircle cx='130' cy='66' r='1'/%3E%3Ccircle cx='30' cy='128' r='1.2'/%3E%3Ccircle cx='96' cy='144' r='.8'/%3E%3C/g%3E%3C/svg%3E\")",
+      "realm-lit": "0.75",
+      "realm-shade": "0.13",
+      "realm-glow": "var(--gold)",
+      "realm-font-display": "\"Philosopher\", \"Trebuchet MS\", sans-serif",
+      "realm-font-body": "\"Nunito Variable\", \"Trebuchet MS\", sans-serif",
+      "realm-scoop": "0",
+      "realm-round-a": "3",
+      "realm-round-b": "3",
+      "realm-round-max": "22px",
+      "realm-cut-a": "0",
+      "realm-cut-b": "0",
+      "realm-point": "0px",
+      "realm-banner": "0px",
+      "realm-tempo": "0.85",
+      "realm-pip": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z'/%3E%3C/svg%3E\")",
+      "realm-ornament": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0C5.5 3.4 6.6 4.5 10 5 6.6 5.5 5.5 6.6 5 10 4.5 6.6 3.4 5.5 0 5 3.4 4.5 4.5 3.4 5 0Z'/%3E%3C/svg%3E\")",
+      "realm-ornament-size": "24px",
+      "realm-ornament-inset": "-5.5px",
+      "realm-divider": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 16'%3E%3Cpath d='M36 0c.8 5.5 2.5 7.2 8 8-5.5.8-7.2 2.5-8 8-.8-5.5-2.5-7.2-8-8 5.5-.8 7.2-2.5 8-8ZM0 7.5h14v1H0zM58 7.5h14v1H58z'/%3E%3Ccircle cx='20' cy='8' r='2.2'/%3E%3Ccircle cx='52' cy='8' r='2.2'/%3E%3C/svg%3E\")",
+      "realm-line-end": "transparent",
+      "button": "#f1ece0",
+      "button-ink": "#33405a",
+      "metal": "#d3bf93",
+      "metal-ink": "#695230",
+      "gold": "#ddbe80",
+      "gold-ink": "#6d5220",
+      "vermilion": "#a9503f",
+      "vermilion-ink": "#8f3c2c",
+      "verdigris": "#2f7977",
+      "verdigris-ink": "#1f605f",
+      "lapis": "#3a73b3",
+      "lapis-ink": "#28588d",
+      "amethyst": "#6d65a8",
+      "amethyst-ink": "#575091",
+      "vellum": "#f5f1e4",
+      "ink": "#33405a",
+      "wood": "#6f5a48"
+    },
+    "dark": {
+      "button": "#f1ece0",
+      "button-ink": "#33405a",
+      "metal": "#d3c197",
+      "metal-ink": "#e8dab5",
+      "gold": "#e0c48a",
+      "gold-ink": "#eed9a6",
+      "vermilion": "#b05946",
+      "vermilion-ink": "#f7b3a1",
+      "verdigris": "#347d7b",
+      "verdigris-ink": "#8fd6d0",
+      "lapis": "#4077b6",
+      "lapis-ink": "#a9cff5",
+      "amethyst": "#726bb0",
+      "amethyst-ink": "#c8c2f5",
+      "vellum": "#f0ebdd",
+      "ink": "#33405a",
+      "wood": "#7d6653"
+    }
+  },
+  "css": {
+    "@import \"@fontsource/philosopher/400.css\"": {},
+    "@import \"@fontsource/philosopher/700.css\"": {},
+    "@import \"@fontsource-variable/nunito\"": {},
+    "@utility mat-metal": {
+      "background-image": "var(--realm-sheen)",
+      "box-shadow": "inset 0 1px 0 rgb(255 255 255 / var(--realm-lit, 0.5)), inset 0 -2px 0 rgb(0 0 0 / var(--realm-shade, 0.24))"
+    },
+    "@utility notch-metal": {
+      "&::before": {
+        "background-image": "var(--realm-sheen)",
+        "box-shadow": "inset 0 1px 0 rgb(255 255 255 / var(--realm-lit, 0.5)), inset 0 -2px 0 rgb(0 0 0 / var(--realm-shade, 0.24))"
+      }
+    },
+    "@utility mat-enamel": {
+      "background-image": "linear-gradient(#0000 35%, rgb(0 0 0 / 0.24)), var(--realm-grain)",
+      "box-shadow": "inset 0 1.5px 0 rgb(255 255 255 / 0.38), inset 0 -2px 0 rgb(0 0 0 / var(--realm-shade, 0.24))"
+    },
+    "@utility notch-enamel": {
+      "&::before": {
+        "background-image": "linear-gradient(#0000 35%, rgb(0 0 0 / 0.24)), var(--realm-grain)",
+        "box-shadow": "inset 0 1.5px 0 rgb(255 255 255 / 0.38), inset 0 -2px 0 rgb(0 0 0 / var(--realm-shade, 0.24))"
+      }
+    },
+    "@utility mat-stone": {
+      "background-image": "linear-gradient(160deg, rgb(255 255 255 / 0.12), #0000 45%, rgb(0 0 0 / 0.14)), var(--realm-grain)",
+      "box-shadow": "inset 0 2px 0 rgb(255 255 255 / 0.2), inset 0 -4px 0 rgb(0 0 0 / var(--realm-shade, 0.24))"
+    },
+    "@utility notch-stone": {
+      "&::before": {
+        "background-image": "linear-gradient(160deg, rgb(255 255 255 / 0.12), #0000 45%, rgb(0 0 0 / 0.14)), var(--realm-grain)",
+        "box-shadow": "inset 0 2px 0 rgb(255 255 255 / 0.2), inset 0 -4px 0 rgb(0 0 0 / var(--realm-shade, 0.24))"
+      }
+    },
+    "@utility mat-panel": {
+      "background-image": "var(--realm-panel)"
+    },
+    "@utility notch-panel": {
+      "&::before": {
+        "background-image": "var(--realm-panel)"
+      }
+    },
+    "@utility mat-wood": {
+      "background-image": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.22' numOctaves='4' seed='12' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.16'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E\")",
+      "box-shadow": "inset 0 2px 0 rgb(255 255 255 / 0.14), inset 0 -4px 0 rgb(0 0 0 / 0.28)"
+    },
+    "@utility notch-wood": {
+      "&::before": {
+        "background-image": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.22' numOctaves='4' seed='12' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 0.16'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E\")",
+        "box-shadow": "inset 0 2px 0 rgb(255 255 255 / 0.14), inset 0 -4px 0 rgb(0 0 0 / 0.28)"
+      }
+    },
+    "@utility mat-pit": {
+      "background-image": "linear-gradient(rgb(0 0 0 / 0.18), #0000 60%)",
+      "box-shadow": "inset 0 2px 5px rgb(0 0 0 / 0.38), inset 0 -1px 0 rgb(255 255 255 / 0.14)"
+    },
+    "@utility notch-pit": {
+      "&::before": {
+        "background-image": "linear-gradient(rgb(0 0 0 / 0.18), #0000 60%)",
+        "box-shadow": "inset 0 2px 5px rgb(0 0 0 / 0.38), inset 0 -1px 0 rgb(255 255 255 / 0.14)"
+      }
+    },
+    "@utility realm-gleam": {
+      "&::after": {
+        "content": "\"\"",
+        "position": "absolute",
+        "inset": "0",
+        "pointer-events": "none",
+        "background": "radial-gradient(circle at var(--gleam-x, 50%) var(--gleam-y, 50%), color-mix(in oklab, var(--realm-glow) 45%, #fff8), #fff0 45%)",
+        "mix-blend-mode": "soft-light",
+        "opacity": "0",
+        "transition": "opacity 250ms"
+      },
+      "&:hover::after": {
+        "opacity": "1"
+      }
+    },
+    "@utility notch": {
+      "position": "relative",
+      "isolation": "isolate",
+      "background-color": "var(--edge, currentColor)",
+      "border-radius": "min(calc(var(--notch, 8px) * var(--realm-round-a, 0)), var(--realm-round-max, 999px)) min(calc(var(--notch, 8px) * var(--realm-round-b, 0)), var(--realm-round-max, 999px))",
+      "clip-path": "polygon(calc(var(--notch, 8px) * var(--realm-cut-a, 0)) 0, calc(100% - calc(var(--notch, 8px) * var(--realm-cut-b, 0))) 0, 100% calc(var(--notch, 8px) * var(--realm-cut-b, 0)), 100% calc(100% - calc(var(--notch, 8px) * var(--realm-cut-a, 0))), calc(100% - calc(var(--notch, 8px) * var(--realm-cut-a, 0))) 100%, calc(var(--notch, 8px) * var(--realm-cut-b, 0)) 100%, 0 calc(100% - calc(var(--notch, 8px) * var(--realm-cut-b, 0))), 0 calc(var(--notch, 8px) * var(--realm-cut-a, 0)))",
+      "mask": "radial-gradient(circle at 0 0, #0000 calc(var(--notch, 8px) * var(--realm-scoop, 1)), #000 calc((var(--notch, 8px) + 0.6px) * var(--realm-scoop, 1))) 0 0 / 51% 51% no-repeat, radial-gradient(circle at 100% 0, #0000 calc(var(--notch, 8px) * var(--realm-scoop, 1)), #000 calc((var(--notch, 8px) + 0.6px) * var(--realm-scoop, 1))) 100% 0 / 51% 51% no-repeat, radial-gradient(circle at 0 100%, #0000 calc(var(--notch, 8px) * var(--realm-scoop, 1)), #000 calc((var(--notch, 8px) + 0.6px) * var(--realm-scoop, 1))) 0 100% / 51% 51% no-repeat, radial-gradient(circle at 100% 100%, #0000 calc(var(--notch, 8px) * var(--realm-scoop, 1)), #000 calc((var(--notch, 8px) + 0.6px) * var(--realm-scoop, 1))) 100% 100% / 51% 51% no-repeat",
+      "&::before": {
+        "content": "\"\"",
+        "position": "absolute",
+        "inset": "var(--edge-w, 1px)",
+        "z-index": "-1",
+        "background-color": "var(--fill, transparent)",
+        "border-radius": "max(0px, calc(min(calc(var(--notch, 8px) * var(--realm-round-a, 0)), var(--realm-round-max, 999px)) - var(--edge-w, 1px))) max(0px, calc(min(calc(var(--notch, 8px) * var(--realm-round-b, 0)), var(--realm-round-max, 999px)) - var(--edge-w, 1px)))",
+        "clip-path": "polygon(calc(var(--notch, 8px) * var(--realm-cut-a, 0)) 0, calc(100% - calc(var(--notch, 8px) * var(--realm-cut-b, 0))) 0, 100% calc(var(--notch, 8px) * var(--realm-cut-b, 0)), 100% calc(100% - calc(var(--notch, 8px) * var(--realm-cut-a, 0))), calc(100% - calc(var(--notch, 8px) * var(--realm-cut-a, 0))) 100%, calc(var(--notch, 8px) * var(--realm-cut-b, 0)) 100%, 0 calc(100% - calc(var(--notch, 8px) * var(--realm-cut-b, 0))), 0 calc(var(--notch, 8px) * var(--realm-cut-a, 0)))",
+        "mask": "radial-gradient(circle at 0 0, #0000 calc(var(--notch, 8px) * var(--realm-scoop, 1)), #000 calc((var(--notch, 8px) + 0.6px) * var(--realm-scoop, 1))) 0 0 / 51% 51% no-repeat, radial-gradient(circle at 100% 0, #0000 calc(var(--notch, 8px) * var(--realm-scoop, 1)), #000 calc((var(--notch, 8px) + 0.6px) * var(--realm-scoop, 1))) 100% 0 / 51% 51% no-repeat, radial-gradient(circle at 0 100%, #0000 calc(var(--notch, 8px) * var(--realm-scoop, 1)), #000 calc((var(--notch, 8px) + 0.6px) * var(--realm-scoop, 1))) 0 100% / 51% 51% no-repeat, radial-gradient(circle at 100% 100%, #0000 calc(var(--notch, 8px) * var(--realm-scoop, 1)), #000 calc((var(--notch, 8px) + 0.6px) * var(--realm-scoop, 1))) 100% 100% / 51% 51% no-repeat"
+      }
+    },
+    "@utility realm-round": {
+      "border-radius": "min(calc(var(--notch, 8px) * var(--realm-round-a, 0)), var(--realm-round-max, 999px)) min(calc(var(--notch, 8px) * var(--realm-round-b, 0)), var(--realm-round-max, 999px))"
+    },
+    "@utility realm-pip": {
+      "mask": "var(--realm-pip) center / contain no-repeat"
+    },
+    "@utility realm-ornament": {
+      "mask": "var(--realm-ornament) center / contain no-repeat"
+    },
+    "@utility realm-divider": {
+      "mask": "var(--realm-divider) center / contain no-repeat"
+    },
+    "@keyframes fantasy-wave": {
+      "to": {
+        "transform": "translateX(-60px)"
+      }
+    },
+    "@keyframes fantasy-bubble": {
+      "0%": {
+        "transform": "translateY(0)",
+        "opacity": "0"
+      },
+      "20%": {
+        "opacity": "0.7"
+      },
+      "100%": {
+        "transform": "translateY(-46px)",
+        "opacity": "0"
+      }
+    },
+    "@keyframes fantasy-flame": {
+      "from": {
+        "transform": "scale(1, 1) skewX(-3deg)"
+      },
+      "to": {
+        "transform": "scale(0.92, 1.1) skewX(4deg)"
+      }
+    },
+    "@keyframes fantasy-cooldown": {
+      "to": {
+        "stroke-dashoffset": "-1"
+      }
+    },
+    "@keyframes fantasy-float": {
+      "from": {
+        "translate": "0 3px"
+      },
+      "to": {
+        "translate": "0 -5px"
+      }
+    },
+    "@keyframes fantasy-sway": {
+      "from": {
+        "rotate": "-2.5deg"
+      },
+      "to": {
+        "rotate": "2.5deg"
+      }
+    },
+    "@keyframes fantasy-turn": {
+      "to": {
+        "rotate": "360deg"
+      }
+    },
+    "@keyframes fantasy-glow": {
+      "from": {
+        "opacity": "0.35"
+      },
+      "to": {
+        "opacity": "1"
+      }
+    },
+    "@keyframes fantasy-rise": {
+      "0%": {
+        "translate": "0 0",
+        "opacity": "0"
+      },
+      "25%": {
+        "opacity": "1"
+      },
+      "100%": {
+        "translate": "0 -36px",
+        "opacity": "0"
+      }
+    },
+    "@keyframes fantasy-twinkle": {
+      "from": {
+        "scale": "0.5",
+        "opacity": "0.2"
+      },
+      "to": {
+        "scale": "1",
+        "opacity": "1"
+      }
+    },
+    "@keyframes fantasy-arrive": {
+      "from": {
+        "opacity": "0",
+        "scale": "0.86",
+        "translate": "0 10px"
+      },
+      "to": {
+        "opacity": "1",
+        "scale": "1",
+        "translate": "0 0"
+      }
+    },
+    "@keyframes fantasy-leave": {
+      "from": {
+        "opacity": "1",
+        "scale": "1"
+      },
+      "to": {
+        "opacity": "0",
+        "scale": "0.94"
+      }
+    },
+    "@keyframes fantasy-unfurl": {
+      "from": {
+        "clip-path": "inset(0 0 100% 0)",
+        "translate": "0 -8px"
+      },
+      "to": {
+        "clip-path": "inset(0 -20% -20% -20%)",
+        "translate": "0 0"
+      }
+    },
+    "@keyframes fantasy-gleam": {
+      "0%, 55%": {
+        "background-position": "160% 0"
+      },
+      "85%, 100%": {
+        "background-position": "-60% 0"
+      }
+    }
+  },
+  "type": "registry:style"
+}

@@ -1,0 +1,1 @@
+import{b as e}from"./dist-BbbJnR6B.js";import{i,n}from"./jsx-runtime-b0fGhdPW.js";var r=i(n(),1),t=Object.defineProperty,a=r.useInsertionEffect;function o(i){let n=r.useRef(i);return typeof a==`function`?a(()=>{n.current=i}):e(()=>{n.current=i}),r.useMemo(()=>((...e)=>n.current?.(...e)),[])}((e,i)=>t(e,`name`,{value:i,configurable:!0}))(o,`useCallbackRef`);export{o as t};

@@ -1,0 +1,1 @@
+import{t}from"./divider-rZEdX2ZV.js";import{t as e}from"./jsx-runtime-b0fGhdPW.js";var n=e();function r(){return n.jsxs(`div`,{className:`grid w-full max-w-lg gap-10`,children:[n.jsx(t,{}),n.jsx(t,{variant:`sword`})]})}export{r as default};

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "story-screen",
+  "title": "Percakapan",
+  "description": "Percakapan sinematik dengan pilihan jawaban bercabang.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@fantasy/theme",
+    "@fantasy/art",
+    "@fantasy/fx",
+    "@fantasy/dialogue-box",
+    "@fantasy/ember-field",
+    "@fantasy/ribbon-banner",
+    "@fantasy/scene"
+  ],
+  "files": [
+    {
+      "path": "src/components/fantasy/story-screen.tsx",
+      "content": "import * as React from \"react\"\n\nimport { art } from \"@/lib/fantasy-art\"\nimport { gleam } from \"@/lib/fantasy-fx\"\nimport { cn } from \"@/lib/utils\"\nimport { DialogueBox, type DialogueChoice } from \"@/components/fantasy/dialogue-box\"\nimport { EmberField } from \"@/components/fantasy/ember-field\"\nimport { RibbonBanner } from \"@/components/fantasy/ribbon-banner\"\nimport { Scene } from \"@/components/fantasy/scene\"\n\nconst scenes: Record<string, { lines: string[]; choices: DialogueChoice[] }> = {\n  start: {\n    lines: [\"Kamu mendengarnya juga? Lonceng itu tidak punya bandul.\", \"Sudah sembilan malam ia berbunyi sendiri. Tiap malam satu bintang hilang.\"],\n    choices: [\n      { label: \"Bintang mana yang hilang?\", value: \"stars\" },\n      { label: \"Aku akan memeriksa menaranya.\", value: \"accept\" },\n      { label: \"Mungkin cuma angin.\", value: \"wind\" },\n    ],\n  },\n  stars: {\n    lines: [\"Yang kecil-kecil dulu. Kemarin giliran yang biasa kupakai untuk pulang.\", \"Jadi secara teknis, sekarang aku tersesat.\"],\n    choices: [\n      { label: \"Kalau begitu aku ikut mencari.\", value: \"accept\" },\n      { label: \"Ulangi dari awal.\", value: \"start\" },\n    ],\n  },\n  wind: {\n    lines: [\"Angin tidak tahu lagu nina bobo. Lonceng itu tahu.\"],\n    choices: [\n      { label: \"Baik, itu memang aneh. Aku periksa.\", value: \"accept\" },\n      { label: \"Ulangi dari awal.\", value: \"start\" },\n    ],\n  },\n  accept: {\n    lines: [\"Bawa lentera ini. Kalau apinya membungkuk, kamu ikut membungkuk.\", \"Sampai jumpa di bawah bintang yang tersisa.\"],\n    choices: [{ label: \"Ulangi dari awal.\", value: \"start\" }],\n  },\n}\n\n/** The lantern keeper, with a light that breathes. */\nfunction Keeper() {\n  return (\n    <div className=\"relative aspect-[3/4] h-full animate-fantasy-float motion-reduce:animate-none\">\n      <img src={art(\"keeper\")} alt=\"\" width={864} height={1152} draggable={false} className=\"size-full max-w-none select-none object-contain drop-shadow-[0_16px_16px_rgb(12_20_36/0.5)]\" />\n      <span className=\"absolute left-[70%] top-[41%] size-3/5 -translate-1/2 animate-fantasy-glow bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--gold)_65%,transparent),transparent)] mix-blend-screen motion-reduce:animate-none\" />\n    </div>\n  )\n}\n\n/** A cinematic conversation with branching answers. */\nfunction StoryScreen({ className, ...props }: Omit<React.ComponentProps<\"div\">, \"children\">) {\n  const [scene, setScene] = React.useState(\"start\")\n\n  return (\n    <Scene image={art(\"forest\")} onPointerMove={gleam} data-slot=\"fantasy-story-screen\" className={cn(\"flex min-h-[42rem] flex-col\", className)} {...props}>\n      <EmberField className=\"absolute inset-0\" />\n      {scene === \"accept\" ? (\n        <div className=\"absolute inset-x-0 top-6 z-10 mx-auto w-full max-w-md animate-fantasy-arrive px-4 motion-reduce:animate-none\">\n          <RibbonBanner as=\"p\" className=\"text-xl\">Misi baru: Lonceng Tanpa Suara</RibbonBanner>\n        </div>\n      ) : null}\n      <div className=\"relative -mb-44 grid min-h-72 flex-1 place-items-end justify-center pt-8 @3xl:justify-start @3xl:pl-[10%]\">\n        <div aria-hidden className=\"h-[34rem] [mask-image:linear-gradient(#000_55%,transparent_82%)]\">\n          <Keeper />\n        </div>\n      </div>\n      <DialogueBox key={scene} variant=\"cinematic\" speaker=\"Penjaga Lentera\" lines={scenes[scene].lines} choices={scenes[scene].choices} onChoice={setScene} nextLabel=\"Lanjut\" skipLabel=\"Lewati\" />\n    </Scene>\n  )\n}\n\nexport { StoryScreen }\n",
+      "type": "registry:component",
+      "target": "components/fantasy/story-screen.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

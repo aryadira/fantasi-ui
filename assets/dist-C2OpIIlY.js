@@ -1,0 +1,1 @@
+import{i,n,t}from"./jsx-runtime-b0fGhdPW.js";var r=i(n(),1);t();var e=Object.defineProperty,a={LTR:`ltr`,RTL:`rtl`},o=r.createContext(void 0);function s(i){let n=r.useContext(o);return i||n||a.LTR}((i,n)=>e(i,`name`,{value:n,configurable:!0}))(s,`useDirection`);export{s as t};

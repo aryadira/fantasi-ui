@@ -1,0 +1,51 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "realm",
+  "title": "Celestial",
+  "description": "Petualangan di langit luas. Panel kaca, garis emas tipis, dan bintang.",
+  "files": [],
+  "cssVars": {
+    "light": {
+      "background": "#dfe8f2",
+      "foreground": "#35425a",
+      "card": "#f3f3ef",
+      "popover": "#fafaf7",
+      "primary": "#e9e3d4",
+      "secondary": "#dfe5eb",
+      "muted": "#dde4ea",
+      "muted-foreground": "#4f5d74",
+      "accent": "#d0dae5",
+      "border": "#bac6d4",
+      "input": "#7b8aa0",
+      "ring": "#2f67a8",
+      "radius": "0.75rem",
+      "card-foreground": "#35425a",
+      "popover-foreground": "#35425a",
+      "primary-foreground": "#33405a",
+      "secondary-foreground": "#35425a",
+      "accent-foreground": "#35425a",
+      "destructive": "#a9503f"
+    },
+    "dark": {
+      "background": "#1d2a3f",
+      "foreground": "#eff1f0",
+      "card": "#2b3b54",
+      "popover": "#344662",
+      "primary": "#ece7da",
+      "secondary": "#3a4d6a",
+      "muted": "#364862",
+      "muted-foreground": "#bdc9d9",
+      "accent": "#45597a",
+      "border": "#566b8b",
+      "input": "#8a9dbb",
+      "ring": "#ead9b0",
+      "card-foreground": "#eff1f0",
+      "popover-foreground": "#eff1f0",
+      "primary-foreground": "#33405a",
+      "secondary-foreground": "#eff1f0",
+      "accent-foreground": "#eff1f0",
+      "destructive": "#b05946"
+    }
+  },
+  "type": "registry:theme"
+}

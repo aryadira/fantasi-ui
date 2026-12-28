@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spell-slots",
+  "title": "Spell Slots",
+  "description": "Slot mantra yang bisa dipakai dan dipulihkan.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@fantasy/theme",
+    "@fantasy/sfx",
+    "@fantasy/fx"
+  ],
+  "files": [
+    {
+      "path": "src/components/fantasy/spell-slots.tsx",
+      "content": "import * as React from \"react\"\n\nimport { playFx, pop } from \"@/lib/fantasy-fx\"\nimport { playSfx } from \"@/lib/fantasy-sfx\"\nimport { cn } from \"@/lib/utils\"\n\nfunction SpellSlots({\n  label,\n  total,\n  value: valueProp,\n  defaultValue = total,\n  onValueChange,\n  readOnly = false,\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"div\">, \"children\" | \"defaultValue\"> & {\n  label: string\n  total: number\n  /** Slots still available. */\n  value?: number\n  defaultValue?: number\n  onValueChange?: (value: number) => void\n  readOnly?: boolean\n}) {\n  const [innerValue, setInnerValue] = React.useState(defaultValue)\n  const value = valueProp ?? innerValue\n\n  function toggle(index: number, element: Element) {\n    const next = index < value ? index : index + 1\n    playSfx(next > value ? \"restore\" : \"spend\", element)\n    playFx(next > value ? \"motes\" : \"sparks\", element, { color: \"lapis-ink\", amount: 0.6 })\n    pop(element, 0.2)\n    setInnerValue(next)\n    onValueChange?.(next)\n  }\n\n  const gem = (filled: boolean) => (\n    <span\n      aria-hidden\n      className={cn(\n        \"relative block transition-[filter] duration-500\",\n        filled && \"drop-shadow-[0_0_6px_var(--lapis-ink)]\",\n        \"size-9\"\n      )}\n    >\n      <span className=\"realm-pip absolute inset-0 bg-metal bg-(image:--realm-sheen)\" />\n      <span className=\"realm-pip absolute inset-[3px] bg-[color-mix(in_oklab,var(--ink)_80%,var(--lapis))]\" />\n      <span\n        className={cn(\n          \"realm-pip absolute inset-[4.5px] bg-lapis bg-[linear-gradient(135deg,rgb(255_255_255/0.75)_0_30%,rgb(255_255_255/0.2)_30%_50%,rgb(0_0_0/0.12)_50%_72%,rgb(0_0_0/0.4)_72%)] transition-[scale,opacity] duration-300 ease-out motion-reduce:transition-none\",\n          filled ? \"scale-100 opacity-100\" : \"scale-0 opacity-0\"\n        )}\n      />\n    </span>\n  )\n\n  return (\n    <div\n      role={readOnly ? \"img\" : \"group\"}\n      aria-label={readOnly ? `${label}: ${value} / ${total}` : label}\n      data-slot=\"fantasy-spell-slots\"\n      className={cn(\"inline-flex\", className)}\n      {...props}\n    >\n      {Array.from({ length: total }, (_, i) =>\n        readOnly ? (\n          <span key={i} className=\"p-0.5\">\n            {gem(i < value)}\n          </span>\n        ) : (\n          <button\n            key={i}\n            type=\"button\"\n            aria-label={`${label} ${i + 1}`}\n            aria-pressed={i < value}\n            onClick={(event) => toggle(i, event.currentTarget)}\n            className=\"cursor-pointer rounded-sm p-0.5 outline-none hover:brightness-110 focus-visible:ring-2 focus-visible:ring-ring\"\n          >\n            {gem(i < value)}\n          </button>\n        )\n      )}\n    </div>\n  )\n}\n\nexport { SpellSlots }\n",
+      "type": "registry:component",
+      "target": "components/fantasy/spell-slots.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

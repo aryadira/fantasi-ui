@@ -1,0 +1,1 @@
+import{i,n,t}from"./jsx-runtime-b0fGhdPW.js";import{t as r}from"./torch-switch-CUJWZEgk.js";var e=i(n(),1),a=t();function o(){let[i,n]=e.useState(!0);return a.jsxs(`label`,{className:`flex items-center gap-4 text-xl font-semibold`,children:[a.jsx(r,{checked:i,onCheckedChange:n}),i?`Obor menyala`:`Obor padam`]})}export{o as default};
